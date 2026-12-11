@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /images/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /api/
+Disallow: /search?
+Disallow: /*?sort=
+Disallow: /*?sector=
+Disallow: /*?material=
+Disallow: /*?utm_
+Disallow: /*?*&*
+
+Sitemap: https://www.vfurniture.in/sitemap.xml

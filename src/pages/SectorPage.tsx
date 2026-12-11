@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { CATEGORIES, SECTOR_SOLUTIONS } from '../data/categories';
 import { PRODUCTS, ProductCategorySlug, ProductItem } from '../data/products';
 import { ProductCard } from '../components/common/ProductCard';
 import { QuickSpecModal } from '../components/common/QuickSpecModal';
+import { SeoHead } from '../components/seo/SeoHead';
+import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { RelatedLinksBlock } from '../components/seo/RelatedLinksBlock';
+import { getStaticPageMeta } from '../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '../lib/seo/schemas';
 
 export const SectorPage: React.FC = () => {
   const { sector } = useParams<{ sector: string }>();
@@ -14,51 +19,88 @@ export const SectorPage: React.FC = () => {
   const cat = CATEGORIES.find((c) => c.slug === sector) || CATEGORIES[0];
   const items = PRODUCTS.filter((p) => p.category === (cat.slug as ProductCategorySlug));
 
+  const path = `/solutions/${sol.slug}`;
+  const meta = getStaticPageMeta(
+    path,
+    `${sol.title} Furniture — Visakhapatnam`,
+    sol.summary,
+    sol.heroImage
+  );
+  const schemas = useMemo(
+    () => [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'For Businesses', path: '/business' },
+        { name: sol.title, path },
+      ]),
+      buildCollectionSchema(sol.title, sol.summary, path, items),
+    ],
+    [sol, path, items]
+  );
+
   return (
     <div>
+      <SeoHead
+        title={meta.title}
+        description={meta.description}
+        canonical={meta.canonical}
+        ogType={meta.ogType}
+        ogImage={meta.ogImage}
+        schemas={schemas}
+      />
       <section className="bg-[#0E2C68] text-white py-14 lg:py-20">
-        <div className="max-w-[1400px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E8C57B]">
-              Sector Solution
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">{sol.title}</h1>
-            <p className="text-base text-white/85 mt-3 max-w-2xl leading-relaxed">{sol.summary}</p>
+            <Breadcrumbs
+              theme="dark"
+              items={[
+                { name: 'Home', path: '/' },
+                { name: 'Solutions', path: '/business' },
+                { name: sol.title },
+              ]}
+              className="mb-3"
+            />
+            <p className="text-sm font-medium text-[#E8C57B]">Sector solution</p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium mt-2 tracking-[-0.02em] leading-tight">
+              {sol.title}
+            </h1>
+            <p className="text-base text-white/80 mt-3 max-w-2xl leading-relaxed">{sol.summary}</p>
             <ul className="mt-5 space-y-2">
               {sol.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2 text-sm text-white/90">
-                  <CheckCircle2 className="w-4 h-4 text-[#FF5D55] shrink-0 mt-1" />
+                  <Check className="w-4 h-4 text-[#E8C57B] shrink-0 mt-1" strokeWidth={1.5} />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex gap-3">
-              <Link to="/contact" className="px-6 py-3 text-sm font-bold inline-flex items-center gap-2 btn-interio-primary">
-                <span>Request Sector BOQ Quote</span>
-                <ArrowRight className="w-4 h-4" />
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/contact" className="h-11 px-6 text-sm btn-primary">
+                <span>Request sector BOQ</span>
+                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               </Link>
-              <Link
-                to={`/category/${cat.slug}`}
-                className="px-5 py-3 text-sm font-bold rounded-[20px_3px_3px_3px] bg-white/15 hover:bg-white hover:text-[#0E2C68]"
-              >
-                Filter Catalog
+              <Link to={`/category/${cat.slug}`} className="h-11 px-5 text-sm btn-ghost-dark">
+                Filter catalog
               </Link>
             </div>
           </div>
           <div className="lg:col-span-5">
             <img
               src={sol.heroImage}
-              alt={sol.title}
-              className="rounded-2xl shadow-2xl border border-white/20 w-full h-72 object-cover"
+              alt={`${sol.title} — ${sol.subtitle}`}
+              width={640}
+              height={420}
+              loading="eager"
+              fetchPriority="high"
+              className="rounded-[14px] border border-white/15 w-full h-72 object-cover"
             />
           </div>
         </div>
       </section>
 
-      <section className="py-14 bg-[#FAF8F5]">
-        <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl font-bold text-[#2F2B28] mb-6">
-            Recommended Models for {sol.title}
+      <section className="py-16 bg-[#F7F4EE]">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
+          <h2 className="text-2xl font-medium text-[#1F1B16] mb-6">
+            Recommended models for {sol.title}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {items.map((p) => (
@@ -67,6 +109,8 @@ export const SectorPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <RelatedLinksBlock excludePath={path} />
 
       <QuickSpecModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
     </div>

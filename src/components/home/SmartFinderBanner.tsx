@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 export const SmartFinderBanner: React.FC = () => {
@@ -20,9 +20,9 @@ export const SmartFinderBanner: React.FC = () => {
         <div className="rounded-[16px] bg-[#0E2C68] text-white p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-[#E8C57B] mb-1.5">Smart specification finder</p>
-            <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] leading-tight">
+            <h2 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] leading-tight">
               Find the right steel furniture for your facility
-            </h3>
+            </h2>
             <p className="text-sm text-white/80 mt-2 leading-relaxed">
               Filter our 57 models by sector and steel grade — fabricated from TATA, JSW, and Jindal raw materials.
             </p>
@@ -68,6 +68,27 @@ export const SmartFinderBanner: React.FC = () => {
               </button>
             </div>
           </form>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5E554A]">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#7B7266]">
+            Direct Space Hubs:
+          </span>
+          <Link to="/shop-by-space/educational-campuses" className="hover:text-[#0E2C68] underline underline-offset-2">
+            Educational Campuses
+          </Link>
+          <Link to="/shop-by-space/corporate-workspaces" className="hover:text-[#0E2C68] underline underline-offset-2">
+            Corporate Workspaces
+          </Link>
+          <Link to="/shop-by-space/industrial-warehouses" className="hover:text-[#0E2C68] underline underline-offset-2">
+            Industrial Warehouses
+          </Link>
+          <Link to="/shop-by-space/hospital-and-pharma-cleanrooms" className="hover:text-[#0E2C68] underline underline-offset-2">
+            SS 316 Pharma &amp; Hospitals
+          </Link>
+          <Link to="/furniture-in-vizag" className="hover:text-[#0E2C68] underline underline-offset-2">
+            Furniture in Vizag
+          </Link>
         </div>
       </div>
     </section>

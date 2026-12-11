@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileSpreadsheet, Building2 } from 'lucide-react';
+import { ArrowRight, Check, FileSpreadsheet } from 'lucide-react';
 import { ProductItem, PRODUCTS } from '../data/products';
 import { SECTOR_SOLUTIONS } from '../data/categories';
 import { ProductCard } from '../components/common/ProductCard';
@@ -10,56 +10,88 @@ import { StatsBand } from '../components/home/StatsBand';
 import { MachineryShowcase } from '../components/home/MachineryShowcase';
 import { FactoryVisitCTA } from '../components/home/FactoryVisitCTA';
 import { COMPANY } from '../data/company';
+import { SeoHead } from '../components/seo/SeoHead';
+import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { RelatedLinksBlock } from '../components/seo/RelatedLinksBlock';
+import { getBusinessMeta } from '../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildFurnitureStoreSchema } from '../lib/seo/schemas';
 
 export const BusinessPage: React.FC = () => {
   const [quickViewProduct, setQuickViewProduct] = useState<ProductItem | null>(null);
   const institutionalTop = PRODUCTS.filter((p) =>
     ['VEF 001', 'VEF 007', 'VOF 001', 'VOF 005', 'VOF 006', 'VIF 003', 'VIF 004', 'VPH 001'].includes(p.sku)
   );
+  const meta = getBusinessMeta();
+  const schemas = useMemo(
+    () => [
+      buildFurnitureStoreSchema(),
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'For Businesses', path: '/business' },
+      ]),
+    ],
+    []
+  );
 
   return (
     <>
-      {/* B2B Hero mirroring interio.com/business/ */}
+      <SeoHead
+        title={meta.title}
+        description={meta.description}
+        canonical={meta.canonical}
+        ogType={meta.ogType}
+        ogImage={meta.ogImage}
+        schemas={schemas}
+      />
       <section className="relative bg-[#091E4A] text-white py-16 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-25">
-          <img src="/images/hero/hero-office-workstation.jpg" alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 opacity-20">
+          <img
+            src="/images/hero/hero-office-workstation.jpg"
+            alt="Venkatadri Industries B2B office and campus steel furniture fabrication"
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            className="w-full h-full object-cover"
+          />
         </div>
-        <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-[#E8C57B] mb-4">
-              <Building2 className="w-4 h-4" />
-              <span>B2B & Institutional Procurement Portal</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
-              Workspaces, Campuses & Plants Reimagined with Steel Precision.
+            <Breadcrumbs
+              theme="dark"
+              items={[{ name: 'Home', path: '/' }, { name: 'For Businesses & Tenders' }]}
+              className="mb-4"
+            />
+            <p className="text-sm font-medium text-[#E8C57B] mb-3">
+              B2B & institutional procurement
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
+              Workspaces, campuses, and plants engineered in steel.
             </h1>
-            <p className="text-sm sm:text-lg text-white/85 mt-4 leading-relaxed max-w-2xl">
-              Direct factory partner for Universities, Schools, Corporate Offices, Pharma Labs, Hospitals, and Steel Plants. Tender-ready specifications with ISO, BIFMA, GreenGuard, MSME & GST ({COMPANY.gstNo}).
+            <p className="text-sm sm:text-base text-white/80 mt-4 leading-relaxed max-w-2xl">
+              Direct factory partner for universities, schools, corporate offices, pharma labs, hospitals, and steel plants. Tender-ready specifications with ISO, BIFMA, GreenGuard, MSME, and GST ({COMPANY.gstNo}).
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/contact" className="px-6 py-3.5 text-sm font-bold inline-flex items-center gap-2 btn-interio-primary">
-                <FileSpreadsheet className="w-4 h-4" />
-                <span>Submit Tender / Bulk BOQ</span>
+              <Link to="/contact" className="h-11 px-6 text-sm btn-primary">
+                <FileSpreadsheet className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                <span>Submit bulk BOQ</span>
               </Link>
-              <Link
-                to="/products"
-                className="px-6 py-3.5 text-sm font-bold rounded-[20px_3px_3px_3px] bg-white text-[#0E2C68] hover:bg-[#F5F0EA]"
-              >
-                Browse All 57+ SKUs
+              <Link to="/products" className="h-11 px-6 text-sm btn-secondary">
+                Browse 57 models
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-3">
-            <h2 className="text-lg font-bold text-[#E8C57B]">4-Stage B2B Execution Advantage</h2>
+          <div className="lg:col-span-5 bg-white/8 border border-white/15 rounded-[16px] p-6 space-y-3">
+            <h2 className="text-base font-medium text-[#E8C57B]">4-stage B2B execution</h2>
             {[
-              'Planning with Purpose — Site feasibility, layout measurements & sample prototypes',
-              'Precision CNC Engineering — Bystronic laser cutting & Amada zero-tolerance bending',
-              'Anti-Corrosion Protection — Chemical pre-treatment & 40–60 micron powder coating',
-              'Turnkey Installation — Rayal-peg wall mounting, compactor rail setup & post-sale care',
+              'Site feasibility, layout measurements, and prototype samples',
+              'Bystronic fiber laser cutting & Amada CNC press brake forming',
+              'Multi-tank chemical anti-rust treatment & 40–60 micron curing',
+              'On-site rayal-peg wall mounting, compactor tracks & handover',
             ].map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" />
+              <div key={item} className="flex items-start gap-2.5 text-sm text-white/85">
+                <Check className="w-4 h-4 text-[#E8C57B] shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>{item}</span>
               </div>
             ))}
@@ -67,36 +99,39 @@ export const BusinessPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Sector Cards */}
-      <section className="py-14 bg-[#F5F0EA]">
-        <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#2F2B28] mb-8">
-            B2B Solutions for Every Institutional Sector
+      <section className="py-16 bg-[#F7F4EE]">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] mb-8 tracking-[-0.015em]">
+            Solutions for every institutional sector
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {SECTOR_SOLUTIONS.map((sec) => (
               <Link
                 key={sec.id}
                 to={`/solutions/${sec.slug}`}
-                className="group bg-white rounded-2xl border border-[#E3DDD6] overflow-hidden flex flex-col hover:shadow-lg transition-all"
+                className="group bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] overflow-hidden flex flex-col hover:border-[#0E2C68]/40 transition-colors p-3"
               >
-                <div className="aspect-[16/10] bg-white overflow-hidden">
+                <div className="aspect-[16/10] bg-white rounded-[8px] overflow-hidden">
                   <img
                     src={sec.heroImage}
-                    alt={sec.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    alt={`${sec.title} — ${sec.subtitle}`}
+                    width={480}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="p-2.5 pt-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-bold text-[#0E2C68] group-hover:text-[#FF5D55]">
+                    <h3 className="text-base font-medium text-[#1F1B16] group-hover:text-[#0E2C68]">
                       {sec.title}
                     </h3>
-                    <p className="text-xs text-[#6B645E] mt-1.5 leading-relaxed">{sec.summary}</p>
+                    <p className="text-xs text-[#5E554A] mt-1.5 leading-relaxed">{sec.summary}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0E2C68]">
-                    <span>Explore Solution</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0E2C68]">
+                    <span>Explore solution</span>
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </span>
                 </div>
               </Link>
@@ -105,20 +140,17 @@ export const BusinessPage: React.FC = () => {
         </div>
       </section>
 
-      {/* High-Volume B2B Models */}
-      <section className="py-14 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-8">
+      <section className="py-16 bg-white">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5D55]">
-                Tender-Grade Specs
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#2F2B28] mt-1">
-                High-Volume B2B & Government Models
+              <p className="text-sm font-medium text-[#5E554A]">Tender-grade specs</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] mt-1 tracking-[-0.015em]">
+                High-volume B2B models
               </h2>
             </div>
-            <Link to="/products" className="text-sm font-bold text-[#0E2C68] hover:text-[#FF5D55]">
-              All Products →
+            <Link to="/products" className="text-sm font-medium text-[#0E2C68] hover:text-[#C93B32] whitespace-nowrap">
+              All products →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -133,6 +165,7 @@ export const BusinessPage: React.FC = () => {
       <StatsBand />
       <MachineryShowcase />
       <FactoryVisitCTA />
+      <RelatedLinksBlock excludePath="/business" />
 
       <QuickSpecModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
     </>

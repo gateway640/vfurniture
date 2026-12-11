@@ -100,7 +100,10 @@ export const Navbar: React.FC = () => {
           <Link to="/" className="flex items-center shrink-0">
             <img
               src="/images/brand/venkatadri-logo.png"
-              alt="Venkatadri Industries"
+              alt="M/s. Venkatadri Industries — vfurniture.in"
+              width={200}
+              height={40}
+              loading="eager"
               className="h-9 sm:h-10 w-auto object-contain"
             />
           </Link>
@@ -188,7 +191,7 @@ export const Navbar: React.FC = () => {
             <div className="max-w-[1440px] mx-auto px-8 py-7 grid grid-cols-12 gap-8">
               <div className="col-span-4 border-r border-[rgba(31,27,22,0.09)] pr-6">
                 <p className="font-mono text-xs text-[#7B7266]">{activeCategory.skuPrefix} Series</p>
-                <h3 className="text-xl font-medium text-[#1F1B16] mt-1">{activeCategory.name}</h3>
+                <p className="text-xl font-medium text-[#1F1B16] mt-1">{activeCategory.name}</p>
                 <p className="text-sm text-[#5E554A] mt-2 leading-relaxed">
                   {activeCategory.description}
                 </p>
@@ -227,7 +230,11 @@ export const Navbar: React.FC = () => {
                     <div className="aspect-[6/5] bg-white rounded-[8px] overflow-hidden flex items-center justify-center p-2">
                       <img
                         src={prod.image}
-                        alt={prod.name}
+                        alt={`${prod.sku} ${prod.name} — ${prod.categoryLabel}`}
+                        width={240}
+                        height={180}
+                        loading="lazy"
+                        decoding="async"
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>

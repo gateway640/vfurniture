@@ -36,7 +36,7 @@ export const QuoteDrawer: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <ClipboardList className="w-5 h-5 text-[#0E2C68]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-base font-medium text-[#1F1B16]">BOQ Quote List</h2>
+              <p className="text-base font-medium text-[#1F1B16]">BOQ Quote List</p>
               <p className="text-xs text-[#5E554A] tabular-nums">
                 {items.length} Model(s) • {totalUnits} Units
               </p>
@@ -55,7 +55,7 @@ export const QuoteDrawer: React.FC = () => {
           {items.length === 0 ? (
             <div className="text-center py-16 px-4">
               <ClipboardList className="w-10 h-10 text-[#7B7266] mx-auto mb-3" strokeWidth={1.5} />
-              <h3 className="text-base font-medium text-[#1F1B16]">Your Quote List is empty</h3>
+              <p className="text-base font-medium text-[#1F1B16]">Your Quote List is empty</p>
               <p className="text-sm text-[#5E554A] mt-1.5">
                 Add student benches, steel almirahs, racks, or hospital cots to build an instant quotation request.
               </p>
@@ -75,7 +75,11 @@ export const QuoteDrawer: React.FC = () => {
               >
                 <img
                   src={item.product.image}
-                  alt={item.product.name}
+                  alt={`${item.product.sku} ${item.product.name}`}
+                  width={80}
+                  height={80}
+                  loading="lazy"
+                  decoding="async"
                   className="w-20 h-20 object-contain rounded-[8px] border border-[rgba(31,27,22,0.08)] bg-white p-1 shrink-0"
                 />
                 <div className="flex-1 min-w-0">

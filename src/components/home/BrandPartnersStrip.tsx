@@ -4,12 +4,12 @@ import { SectionHeader } from '../common/SectionHeader';
 
 export const BrandPartnersStrip: React.FC = () => {
   return (
-    <section className="py-14 bg-white border-y border-[#EAE1D5]">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
+    <section className="py-16 bg-white border-y border-[rgba(31,27,22,0.09)]">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
         <SectionHeader
-          eyebrow="Our Brand Partners"
-          title="Prime Raw Materials, Coatings & Architectural Hardware"
-          subtitle="We build exclusively with India’s most trusted steel mills, powder coating leaders, fastener brands, and ISI laminated board manufacturers."
+          eyebrow="Our brand partners"
+          title="Certified steel, coatings & hardware"
+          subtitle="We manufacture exclusively with verified raw material coils, powder finishes, fasteners, and ISI laminated boards."
           align="center"
         />
 
@@ -17,18 +17,21 @@ export const BrandPartnersStrip: React.FC = () => {
           {BRAND_PARTNERS.map((bp) => (
             <div
               key={bp.id}
-              className="rounded-xl border border-[#E3DDD6] bg-white p-4 flex flex-col items-center text-center hover:border-[#0E2C68] hover:shadow-md transition-all"
+              className="rounded-[12px] border border-[rgba(31,27,22,0.09)] bg-[#F7F4EE]/50 p-4 flex flex-col items-center text-center hover:border-[#0E2C68]/40 transition-colors"
             >
-              <div className="h-16 w-full flex items-center justify-center">
+              <div className="h-14 w-full bg-white rounded-[8px] border border-[rgba(31,27,22,0.06)] p-2 flex items-center justify-center">
                 <img
                   src={bp.logo}
-                  alt={bp.name}
+                  alt={`${bp.name} — ${bp.category} supplied to Venkatadri Industries`}
+                  width={180}
+                  height={56}
                   loading="lazy"
+                  decoding="async"
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
-              <p className="text-xs font-bold text-[#2F2B28] mt-3">{bp.name}</p>
-              <p className="text-[11px] text-[#78716A] mt-0.5 line-clamp-2">{bp.category}</p>
+              <p className="text-xs font-medium text-[#1F1B16] mt-3">{bp.name}</p>
+              <p className="text-[11px] text-[#7B7266] mt-0.5 line-clamp-2">{bp.category}</p>
             </div>
           ))}
         </div>

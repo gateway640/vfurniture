@@ -16,7 +16,10 @@ export const QuickCategoryStrip: React.FC = () => {
               <div className="w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-white flex items-center justify-center p-1.5">
                 <img
                   src={cat.heroImage}
-                  alt={cat.name}
+                  alt={`${cat.name} (${cat.skuPrefix}) manufactured in Visakhapatnam`}
+                  width={240}
+                  height={180}
+                  loading="lazy"
                   decoding="async"
                   className="max-h-full max-w-full object-contain"
                 />

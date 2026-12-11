@@ -21,7 +21,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
       >
         <img
           src={product.image}
-          alt={`${product.sku} ${product.name}`}
+          alt={`${product.sku} ${product.name} — ${product.materialGrade}, ${product.dimensions}`}
+          width={480}
+          height={400}
+          loading="lazy"
           decoding="async"
           className="max-h-full max-w-full object-contain"
         />

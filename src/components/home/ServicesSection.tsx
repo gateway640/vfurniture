@@ -1,18 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { SERVICES } from '../../data/services';
 import { SectionHeader } from '../common/SectionHeader';
 
 export const ServicesSection: React.FC = () => {
   return (
-    <section className="py-14 lg:py-20 bg-[#FAF8F5]">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
+    <section className="py-16 lg:py-20 bg-[#F7F4EE]">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
         <SectionHeader
-          eyebrow="Manufacturing & After-Purchase Services"
-          title="End-to-End Fabrication, Refurbishing & Installation Care"
-          subtitle="From CAD-based custom manufacturing to multi-stage powder coat renewal and on-site rayal-peg or compactor installation."
-          ctaLabel="View All Services"
+          eyebrow="Fabrication & after-purchase care"
+          title="Custom manufacturing, coating & installation"
+          subtitle="From CAD sheet-metal customization to multi-stage powder coat renewal and on-site rayal-peg mounting."
+          ctaLabel="View all services"
           ctaTo="/services"
         />
 
@@ -20,29 +20,30 @@ export const ServicesSection: React.FC = () => {
           {SERVICES.map((svc) => (
             <div
               key={svc.id}
-              className="bg-white rounded-2xl border border-[#E3DDD6] overflow-hidden flex flex-col hover:shadow-lg transition-shadow"
+              className="bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] overflow-hidden flex flex-col p-3"
             >
-              <div className="aspect-[16/10] bg-white border-b border-[#EAE1D5] overflow-hidden flex items-center justify-center p-4">
+              <div className="aspect-[16/10] bg-white rounded-[8px] border border-[rgba(31,27,22,0.06)] overflow-hidden flex items-center justify-center p-3">
                 <img
                   src={svc.image}
-                  alt={svc.title}
+                  alt={`${svc.title} — ${svc.subtitle}`}
+                  width={480}
+                  height={300}
                   loading="lazy"
-                  className="w-full h-full object-contain rounded-lg"
+                  decoding="async"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-3 pt-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5D55]">
-                    {svc.subtitle}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#2F2B28] mt-1">{svc.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#6B645E] mt-2 leading-relaxed">
+                  <p className="text-xs font-medium text-[#5E554A]">{svc.subtitle}</p>
+                  <h3 className="text-lg font-medium text-[#1F1B16] mt-1">{svc.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#5E554A] mt-2 leading-relaxed">
                     {svc.description}
                   </p>
                   <ul className="mt-4 space-y-1.5">
                     {svc.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-xs text-[#4A4541]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0E2C68] shrink-0 mt-0.5" />
+                      <li key={f} className="flex items-start gap-2 text-xs text-[#1F1B16]">
+                        <Check className="w-3.5 h-3.5 text-[#0E2C68] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -51,10 +52,10 @@ export const ServicesSection: React.FC = () => {
 
                 <Link
                   to="/services"
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0E2C68] hover:text-[#FF5D55]"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#0E2C68] hover:text-[#C93B32] whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Read more</span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>

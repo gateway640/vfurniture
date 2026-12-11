@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ShieldCheck, Quote } from 'lucide-react';
+import { Award, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '../../data/company';
 
 const TESTIMONIALS = [
   {
     quote:
-      'Every classroom bench supplied to our campus features sturdy 16G galvanized frames and clean laser-perforated branding. Installation was completed neatly before semester start.',
+      'Every classroom bench supplied to our campus features sturdy 16G galvanized frames and clean laser-perforated branding. Installation was completed cleanly before semester start.',
     author: 'Institutional Procurement Head',
     org: 'Engineering Campus — Visakhapatnam Region',
   },
@@ -26,26 +26,23 @@ const TESTIMONIALS = [
 
 export const TestimonialsAndValues: React.FC = () => {
   return (
-    <section className="py-14 lg:py-20 bg-white">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 space-y-14">
-        {/* Core Design Philosophy Banner (Interio "Our Design Philosophy" equivalent) */}
-        <div className="rounded-3xl bg-[#F5F0EA] border border-[#E3DDD6] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section className="py-16 lg:py-20 bg-white">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-8 space-y-14">
+        <div className="rounded-[18px] bg-[#F7F4EE] border border-[rgba(31,27,22,0.09)] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5D55]">
-              Our Design Philosophy
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2F2B28] mt-2 leading-tight">
-              Durability. Quality. Long Life.
+            <p className="text-sm font-medium text-[#5E554A]">Our design philosophy</p>
+            <h2 className="text-3xl sm:text-4xl font-medium text-[#1F1B16] mt-1.5 leading-tight tracking-[-0.015em]">
+              Durability. Quality. Long life.
             </h2>
-            <p className="text-sm sm:text-base text-[#5C554F] mt-3 leading-relaxed">
-              {COMPANY.motto} Every product leaves our 10,000 sq. ft. Autonagar plant after raw-material verification, chemical anti-corrosion treatment, and powder coat curing.
+            <p className="text-sm sm:text-[15px] text-[#5E554A] mt-3 leading-relaxed">
+              {COMPANY.motto} Every product leaves our 10,000 sq. ft. Autonagar plant after raw-material checks, chemical anti-corrosion treatment, and powder coat curing.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/about" className="px-6 py-3 text-xs font-bold btn-interio-navy">
-                Our Story & Leadership
+              <Link to="/about" className="h-10 px-5 text-xs btn-navy">
+                Our story & leadership
               </Link>
-              <Link to="/machinery" className="px-6 py-3 text-xs font-bold btn-interio-outline">
-                See Our Facility
+              <Link to="/machinery" className="h-10 px-5 text-xs btn-secondary">
+                See our facility
               </Link>
             </div>
           </div>
@@ -54,43 +51,35 @@ export const TestimonialsAndValues: React.FC = () => {
             {COMPANY.coreValues.map((val, idx) => (
               <div
                 key={val.title}
-                className="bg-white rounded-2xl border border-[#E3DDD6] p-5 flex flex-col justify-between shadow-xs"
+                className="bg-white rounded-[12px] border border-[rgba(31,27,22,0.09)] p-5"
               >
-                <div>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0E2C68]/10 text-[#0E2C68] mb-3">
-                    {idx === 0 ? <ShieldCheck className="w-5 h-5" /> : <Award className="w-5 h-5" />}
-                  </span>
-                  <h3 className="text-base font-bold text-[#2F2B28]">{val.title}</h3>
-                  <p className="text-xs text-[#6B645E] mt-2 leading-relaxed">{val.description}</p>
+                <div className="w-8 h-8 rounded-[8px] bg-[#F7F4EE] text-[#0E2C68] flex items-center justify-center mb-3">
+                  {idx === 0 ? <ShieldCheck className="w-4 h-4" strokeWidth={1.5} /> : <Award className="w-4 h-4" strokeWidth={1.5} />}
                 </div>
+                <h3 className="text-base font-medium text-[#1F1B16]">{val.title}</h3>
+                <p className="text-xs text-[#5E554A] mt-1.5 leading-relaxed">{val.description}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Client Voices */}
         <div>
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF5D55]">
-              Client Confidence
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#2F2B28] mt-1">
-              Built for Real Workspaces Across Sectors
+          <div className="max-w-xl mb-8">
+            <p className="text-sm font-medium text-[#5E554A]">Client confidence</p>
+            <h3 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] mt-1 tracking-[-0.015em]">
+              Built for real workspaces across sectors
             </h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.org}
-                className="rounded-2xl border border-[#E3DDD6] bg-[#FAF8F5] p-6 flex flex-col justify-between"
+                className="rounded-[14px] border border-[rgba(31,27,22,0.09)] bg-[#F7F4EE] p-6 flex flex-col justify-between"
               >
-                <div>
-                  <Quote className="w-7 h-7 text-[#0E2C68]/30 mb-3" />
-                  <p className="text-sm text-[#4A4541] leading-relaxed">“{t.quote}”</p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#E3DDD6]">
-                  <p className="text-xs font-bold text-[#2F2B28]">{t.author}</p>
-                  <p className="text-[11px] text-[#78716A]">{t.org}</p>
+                <p className="text-sm text-[#1F1B16] leading-relaxed">“{t.quote}”</p>
+                <div className="mt-5 pt-4 border-t border-[rgba(31,27,22,0.08)]">
+                  <p className="text-xs font-medium text-[#1F1B16]">{t.author}</p>
+                  <p className="text-xs text-[#7B7266] mt-0.5">{t.org}</p>
                 </div>
               </div>
             ))}

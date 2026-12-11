@@ -59,7 +59,12 @@ export const HeroSlider: React.FC = () => {
         >
           <img
             src={s.image}
-            alt={s.title}
+            alt={`${s.title} — ${s.eyebrow}`}
+            width={1600}
+            height={900}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            fetchPriority={idx === 0 ? 'high' : 'auto'}
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0C1322]/90 via-[#0C1322]/65 to-[#0C1322]/25" />

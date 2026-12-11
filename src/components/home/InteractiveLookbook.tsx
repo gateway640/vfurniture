@@ -53,7 +53,11 @@ export const InteractiveLookbook: React.FC = () => {
           <div className="lg:col-span-8 relative rounded-[16px] overflow-hidden border border-[rgba(31,27,22,0.09)] bg-white min-h-[320px] sm:min-h-[440px]">
             <img
               src={scene.image}
-              alt={scene.title}
+              alt={`${scene.title} — ${scene.sector}`}
+              width={900}
+              height={540}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
@@ -96,7 +100,11 @@ export const InteractiveLookbook: React.FC = () => {
                   <div className="aspect-[6/5] my-4 bg-white rounded-[8px] border border-[rgba(31,27,22,0.08)] p-3 flex items-center justify-center">
                     <img
                       src={linkedProduct.image}
-                      alt={linkedProduct.name}
+                      alt={`${linkedProduct.sku} ${linkedProduct.name}`}
+                      width={320}
+                      height={266}
+                      loading="lazy"
+                      decoding="async"
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>

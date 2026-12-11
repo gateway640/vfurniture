@@ -30,7 +30,11 @@ export const Footer: React.FC = () => {
             <div className="inline-block bg-white rounded-[10px] px-3.5 py-2">
               <img
                 src="/images/brand/venkatadri-logo.png"
-                alt="Venkatadri Industries"
+                alt="M/s. Venkatadri Industries steel furniture manufacturer Visakhapatnam"
+                width={220}
+                height={56}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-auto object-contain"
               />
             </div>
@@ -52,7 +56,7 @@ export const Footer: React.FC = () => {
 
           {/* Company Links */}
           <div className="lg:col-span-2">
-            <h4 className="text-sm font-medium text-white mb-4">Company</h4>
+            <p className="text-sm font-medium text-white mb-4">Company</p>
             <ul className="space-y-2.5 text-sm text-white/70">
               <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/about#philosophy" className="hover:text-white transition-colors">Design Philosophy</Link></li>
@@ -65,7 +69,7 @@ export const Footer: React.FC = () => {
 
           {/* Services Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-medium text-white mb-4">Services & Catalog</h4>
+            <p className="text-sm font-medium text-white mb-4">Services &amp; Catalog</p>
             <ul className="space-y-2.5 text-sm text-white/70">
               <li><Link to="/services" className="hover:text-white transition-colors">Custom Sheet-Metal Fabrication</Link></li>
               <li><Link to="/services" className="hover:text-white transition-colors">In-House Powder Coating</Link></li>
@@ -78,7 +82,7 @@ export const Footer: React.FC = () => {
 
           {/* Facility & Direct Contacts */}
           <div className="lg:col-span-3 space-y-3 text-sm text-white/75">
-            <h4 className="text-sm font-medium text-white mb-4">Plant & Contact</h4>
+            <p className="text-sm font-medium text-white mb-4">Plant &amp; Contact</p>
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-white/60 shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
@@ -150,7 +154,7 @@ export const Footer: React.FC = () => {
             <Link to="/product/vof-010" className="hover:text-white">16-Seater Conference Table</Link>
           </p>
           <p>
-            <Link to="/category/industrial" className="text-white hover:underline">Industrial & Medical:</Link>{' '}
+            <Link to="/category/industrial" className="text-white hover:underline">Industrial &amp; Medical:</Link>{' '}
             <Link to="/product/vif-001" className="hover:text-white">Slotted Angular Racks</Link> ·{' '}
             <Link to="/product/vif-003" className="hover:text-white">Heavy-Duty Racks</Link> ·{' '}
             <Link to="/product/vif-004" className="hover:text-white">15/18 Door Lockers</Link> ·{' '}
@@ -158,11 +162,40 @@ export const Footer: React.FC = () => {
             <Link to="/product/vcf-004" className="hover:text-white">Hospital Patient Beds</Link> ·{' '}
             <Link to="/product/vph-001" className="hover:text-white">Pharma Lab Tables</Link>
           </p>
+          <p>
+            <Link to="/furniture-in-vizag" className="text-white hover:underline">Popular Searches in Vizag:</Link>{' '}
+            <Link to="/furniture-in-vizag" className="hover:text-white">Furniture in Vizag</Link> ·{' '}
+            <Link to="/steel-furniture-visakhapatnam" className="hover:text-white">Steel Furniture Visakhapatnam</Link> ·{' '}
+            <Link to="/office-furniture-vizag" className="hover:text-white">Office Furniture Vizag</Link> ·{' '}
+            <Link to="/institutional-furniture-visakhapatnam" className="hover:text-white">Institutional &amp; College Desks</Link> ·{' '}
+            <Link to="/furniture-near-gajuwaka-autonagar" className="hover:text-white">Gajuwaka &amp; Autonagar Factory</Link> ·{' '}
+            <Link to="/furniture-mvp-colony-madhurawada-dwaraka-nagar" className="hover:text-white">MVP Colony &amp; Madhurawada</Link>
+          </p>
+          <p>
+            <Link to="/guides" className="text-white hover:underline">Spaces &amp; Buying Guides:</Link>{' '}
+            <Link to="/shop-by-space/educational-campuses" className="hover:text-white">Educational Campuses</Link> ·{' '}
+            <Link to="/shop-by-space/corporate-workspaces" className="hover:text-white">Corporate Workspaces</Link> ·{' '}
+            <Link to="/shop-by-space/hospital-and-pharma-cleanrooms" className="hover:text-white">SS 316 Cleanrooms</Link> ·{' '}
+            <Link to="/collections/space-saving-compactors-and-bunks" className="hover:text-white">Movable Compactors &amp; Bunks</Link> ·{' '}
+            <Link to="/collections/rust-proof-coastal-steel-furniture" className="hover:text-white">Rust-Proof Coastal Steel</Link> ·{' '}
+            <Link to="/guides/steel-vs-wood-furniture-coastal-weather-vizag" className="hover:text-white">Steel vs Wood Coastal Guide</Link>
+          </p>
           <div className="pt-2">
             <span className="text-white">Regions served: </span>
             {SERVICE_CITIES.map((city, i) => (
               <span key={city}>
-                <Link to="/contact" className="hover:text-white">{city}</Link>
+                <Link
+                  to={
+                    city === 'Visakhapatnam'
+                      ? '/furniture-in-vizag'
+                      : city === 'Gajuwaka'
+                        ? '/furniture-near-gajuwaka-autonagar'
+                        : '/contact'
+                  }
+                  className="hover:text-white"
+                >
+                  {city}
+                </Link>
                 {i < SERVICE_CITIES.length - 1 ? ' · ' : ''}
               </span>
             ))}

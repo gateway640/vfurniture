@@ -11,13 +11,13 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({ onQuickV
   const bestSellers = PRODUCTS.filter((p) => p.isBestSeller).slice(0, 8);
 
   return (
-    <section className="py-14 lg:py-20 bg-white">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
+    <section className="py-16 lg:py-20 bg-white">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
         <SectionHeader
-          eyebrow="Most Requested Models"
-          title="Best-Selling Institutional & Office Specifications"
-          subtitle="High-demand steel furniture models ordered repeatedly by engineering colleges, corporate offices, hospitals, and factories."
-          ctaLabel="View All 57+ Models"
+          eyebrow="Most requested models"
+          title="Best-selling institutional specifications"
+          subtitle="High-demand steel furniture ordered by engineering colleges, corporate offices, hospitals, and plants."
+          ctaLabel="View all 57 models"
           ctaTo="/products"
         />
 
