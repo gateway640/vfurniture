@@ -38,12 +38,12 @@ export const TestimonialsAndValues: React.FC = () => {
                   onClick={() => setActiveIdx(idx)}
                   className={`text-center transition-all cursor-pointer ${
                     isCenter
-                      ? 'bg-[#F6F2EC] p-8 sm:p-10 min-h-[260px] flex flex-col justify-center'
-                      : 'bg-white border border-[#D8D1C7] p-7 min-h-[210px] flex flex-col justify-center opacity-75 hover:opacity-100'
+                      ? 'bg-[#F6F4EF] p-8 sm:p-10 min-h-[260px] flex flex-col justify-center'
+                      : 'bg-white border border-[#D1D6DE] p-7 min-h-[210px] flex flex-col justify-center opacity-75 hover:opacity-100'
                   }`}
                 >
                   <div
-                    className="text-4xl font-serif leading-none mb-2 text-[#DFD7CE] select-none"
+                    className="text-4xl font-serif leading-none mb-2 text-[#D8C39A] select-none"
                     aria-hidden="true"
                   >
                     &ldquo;&rdquo;
@@ -51,15 +51,15 @@ export const TestimonialsAndValues: React.FC = () => {
                   <p
                     className={`leading-relaxed ${
                       isCenter
-                        ? 'text-[#FF5D55] text-base sm:text-lg font-medium'
-                        : 'text-[#9B948D] text-sm'
+                        ? 'text-[#082462] text-base sm:text-lg font-medium'
+                        : 'text-[#7A808B] text-sm'
                     }`}
                   >
                     &ldquo;{t.quote}&rdquo;
                   </p>
                   <p
                     className={`text-xs mt-5 ${
-                      isCenter ? 'text-[#4A4541] font-medium' : 'text-[#9B948D]'
+                      isCenter ? 'text-[#1E222B] font-medium' : 'text-[#7A808B]'
                     }`}
                   >
                     {t.author}
@@ -69,9 +69,9 @@ export const TestimonialsAndValues: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-8 max-w-3xl mx-auto h-[2px] bg-[#DFD8CE] overflow-hidden">
+          <div className="mt-8 max-w-3xl mx-auto h-[2px] bg-[#D8DCE3] overflow-hidden">
             <div
-              className="h-full bg-[#FF5D55] transition-all duration-300"
+              className="h-full bg-[#082462] transition-all duration-300"
               style={{
                 width: '33.33%',
                 marginLeft: `${activeIdx * 33.33}%`,
@@ -81,30 +81,30 @@ export const TestimonialsAndValues: React.FC = () => {
         </div>
 
         {/* Clean 3-Pillar Engineering Value Strip */}
-        <div className="bg-[#F6F2EC] border border-[#E2DDD4] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#F6F4EF] border border-[#DCE0E6] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5D55]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#082462]">
               Our Design Philosophy
             </p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mt-1 leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mt-1 leading-tight">
               Durability. Quality. Long life.
             </h2>
-            <p className="text-xs sm:text-sm text-[#78716A] mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5C626E] mt-2 leading-relaxed">
               {COMPANY.motto} Every unit undergoes raw-material verification and chemical phosphating in Visakhapatnam.
             </p>
             <Link
               to="/about"
-              className="mt-4 inline-block text-xs font-semibold text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] pb-0.5"
+              className="mt-4 inline-block text-xs font-semibold text-[#1E222B] hover:text-[#082462] border-b border-[#1E222B] pb-0.5"
             >
               Read our story &amp; credentials
             </Link>
           </div>
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {COMPANY.coreValues.map((val) => (
-              <div key={val.title} className="bg-white border border-[#E2DDD4] p-5">
-                <h3 className="text-base font-medium text-[#4A4541]">{val.title}</h3>
-                <span className="block w-6 h-[2px] bg-[#FF5D55] mt-1 mb-2.5" />
-                <p className="text-xs text-[#78716A] leading-relaxed">{val.description}</p>
+              <div key={val.title} className="bg-white border border-[#DCE0E6] p-5">
+                <h3 className="text-base font-medium text-[#1E222B]">{val.title}</h3>
+                <span className="block w-6 h-[2px] bg-[#082462] mt-1 mb-2.5" />
+                <p className="text-xs text-[#5C626E] leading-relaxed">{val.description}</p>
               </div>
             ))}
           </div>

@@ -71,16 +71,16 @@ export const QuickCategoryStrip: React.FC = () => {
   const catMeta = CATEGORIES.find((c) => c.slug === current.id);
 
   return (
-    <section className="py-14 bg-[#F6F2EC]">
+    <section className="py-14 bg-[#F6F4EF]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <h2 className="text-[28px] sm:text-[34px] font-medium text-[#4A4541] tracking-[-0.015em]">
+          <h2 className="text-[28px] sm:text-[34px] font-medium text-[#1E222B] tracking-[-0.015em]">
             How can we help you?
           </h2>
           {catMeta && (
             <Link
               to={`/category/${catMeta.slug}`}
-              className="text-xs font-medium text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] hover:border-[#FF5D55] pb-0.5 whitespace-nowrap self-start sm:self-auto"
+              className="text-xs font-medium text-[#1E222B] hover:text-[#082462] border-b border-[#1E222B] hover:border-[#082462] pb-0.5 whitespace-nowrap self-start sm:self-auto"
             >
               Explore {catMeta.shortName}
             </Link>
@@ -88,7 +88,7 @@ export const QuickCategoryStrip: React.FC = () => {
         </div>
 
         {/* Interio Partitioned Sharp Tab Bar (Single Outer Box, Divided Columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border border-[#C9C1B7] divide-y sm:divide-y-0 sm:divide-x divide-[#C9C1B7] mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border border-[#C4CBD5] divide-y sm:divide-y-0 sm:divide-x divide-[#C4CBD5] mb-8">
           {HELP_GROUPS.map((grp, idx) => {
             const isActive = idx === activeIdx;
             return (
@@ -97,8 +97,8 @@ export const QuickCategoryStrip: React.FC = () => {
                 onClick={() => setActiveIdx(idx)}
                 className={`py-3.5 px-4 text-center text-[13px] font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-white text-[#4A4541] font-semibold'
-                    : 'bg-[#F6F2EC] text-[#78716A] hover:text-[#4A4541]'
+                    ? 'bg-white text-[#1E222B] font-semibold'
+                    : 'bg-[#F6F4EF] text-[#5C626E] hover:text-[#1E222B]'
                 }`}
               >
                 {grp.label}
@@ -107,11 +107,11 @@ export const QuickCategoryStrip: React.FC = () => {
           })}
         </div>
 
-        {/* 4-Up Sharp Landscape Photo Cards + Short Coral Left Underline */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4-Up Sharp Landscape Photo Cards + Animated Coral Underline */}
+        <div key={current.id} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-panel-enter">
           {current.tiles.map((tile) => (
             <Link key={tile.title} to={tile.to} className="group block">
-              <div className="aspect-[16/10] bg-white overflow-hidden">
+              <div className="aspect-[16/10] bg-white overflow-hidden ring-1 ring-inset ring-[#E1E5EB] group-hover:ring-[#082462]/45 transition-all duration-300">
                 <img
                   src={tile.image}
                   alt={`${tile.title} by Venkatadri Industries Visakhapatnam`}
@@ -119,23 +119,23 @@ export const QuickCategoryStrip: React.FC = () => {
                   height={225}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition-transform duration-300"
+                  className="w-full h-full object-contain p-3 mix-blend-multiply group-hover:scale-[1.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
               </div>
               <div className="pt-3">
-                <p className="text-[15px] font-medium text-[#4A4541] group-hover:text-[#FF5D55] transition-colors">
+                <p className="text-[15px] font-medium text-[#1E222B] group-hover:text-[#082462] transition-colors duration-200">
                   {tile.title}
                 </p>
-                <span className="block w-7 h-[2px] bg-[#FF5D55] mt-1" />
+                <span className="block w-7 group-hover:w-16 h-[2px] bg-[#C29A53] mt-1 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
               </div>
             </Link>
           ))}
         </div>
 
         {/* Thin Horizontal Coral Progress Bar */}
-        <div className="mt-10 max-w-3xl mx-auto h-[2px] bg-[#DFD8CE] relative overflow-hidden">
+        <div className="mt-10 max-w-3xl mx-auto h-[2px] bg-[#D8DCE3] relative overflow-hidden">
           <div
-            className="h-full bg-[#FF5D55] transition-all duration-300"
+            className="h-full bg-[#082462] transition-all duration-300"
             style={{
               width: `${100 / HELP_GROUPS.length}%`,
               marginLeft: `${(activeIdx * 100) / HELP_GROUPS.length}%`,

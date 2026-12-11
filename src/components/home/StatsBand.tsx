@@ -5,7 +5,7 @@ export const StatsBand: React.FC = () => {
   const headlineStats = COMPANY.stats.slice(0, 3);
 
   return (
-    <section className="py-14 lg:py-16 bg-[#FF5D55] text-white text-center">
+    <section className="py-14 lg:py-16 bg-[#082462] text-white text-center">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         <h2 className="text-[28px] sm:text-[36px] font-medium tracking-[-0.015em]">
           Venkatadri for Andhra Pradesh &amp; India
@@ -17,7 +17,7 @@ export const StatsBand: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
           {headlineStats.map((st) => (
             <div key={st.label} className="space-y-1">
-              <div className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums">
+              <div className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums text-[#E5C17B]">
                 {st.value}
                 {st.unit ? <span className="text-xl sm:text-2xl font-medium ml-1">{st.unit}</span> : ''}
               </div>

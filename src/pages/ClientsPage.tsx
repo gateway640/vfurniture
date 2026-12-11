@@ -34,14 +34,14 @@ export const ClientsPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <section className="bg-[#4A4541] text-white py-14 lg:py-20">
+      <section className="bg-[#1E222B] text-white py-14 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <Breadcrumbs
             theme="dark"
             items={[{ name: 'Home', path: '/' }, { name: 'Clients & Partners' }]}
             className="mb-4"
           />
-          <p className="text-sm font-medium text-[#FF5D55]">Institutional & industrial trust</p>
+          <p className="text-sm font-medium text-[#E5C17B]">Institutional & industrial trust</p>
           <h1 className="text-3xl sm:text-5xl font-medium mt-2 tracking-[-0.02em]">
             Our clients & brand partners
           </h1>
@@ -51,18 +51,18 @@ export const ClientsPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 bg-[#F6F2EC]">
+      <section className="py-16 bg-[#F6F4EF]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mb-8 tracking-[-0.015em]">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mb-8 tracking-[-0.015em]">
             13 institutional & corporate clients
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {CLIENTS.map((cl) => (
               <div
                 key={cl.id}
-                className="bg-white rounded-[2px] border border-[#D8D1C7] p-5 flex items-start gap-4"
+                className="bg-white rounded-[2px] border border-[#D1D6DE] p-5 flex items-start gap-4"
               >
-                <div className="w-24 h-20 rounded-[2px] border border-[#D8D1C7] bg-white p-2 flex items-center justify-center shrink-0">
+                <div className="w-24 h-20 rounded-[2px] border border-[#D1D6DE] bg-white p-2 flex items-center justify-center shrink-0">
                   <img
                     src={cl.logo}
                     alt={`${cl.name} — institutional client of Venkatadri Industries`}
@@ -74,10 +74,10 @@ export const ClientsPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#78716A]">{cl.sector}</p>
-                  <h3 className="text-sm font-medium text-[#4A4541] mt-0.5">{cl.name}</h3>
-                  <p className="text-xs text-[#78716A] mt-1 leading-relaxed">{cl.workDelivered}</p>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#4A4541] mt-2">
+                  <p className="text-xs font-medium text-[#5C626E]">{cl.sector}</p>
+                  <h3 className="text-sm font-medium text-[#1E222B] mt-0.5">{cl.name}</h3>
+                  <p className="text-xs text-[#5C626E] mt-1 leading-relaxed">{cl.workDelivered}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#1E222B] mt-2">
                     <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} /> {cl.location}
                   </span>
                 </div>
@@ -87,21 +87,21 @@ export const ClientsPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="partners" className="py-16 bg-white border-t border-[#D8D1C7]">
+      <section id="partners" className="py-16 bg-white border-t border-[#D1D6DE]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mb-2 tracking-[-0.015em]">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mb-2 tracking-[-0.015em]">
             Raw material & hardware brand partners
           </h2>
-          <p className="text-sm text-[#78716A] mb-8 max-w-2xl">
+          <p className="text-sm text-[#5C626E] mb-8 max-w-2xl">
             Every Venkatadri product uses verified components from India&apos;s established steel, coating, hardware, and board manufacturers.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {BRAND_PARTNERS.map((bp) => (
               <div
                 key={bp.id}
-                className="rounded-[2px] border border-[#D8D1C7] bg-[#F6F2EC] p-5 flex flex-col items-center text-center"
+                className="rounded-[2px] border border-[#D1D6DE] bg-[#F6F4EF] p-5 flex flex-col items-center text-center"
               >
-                <div className="w-full h-20 bg-white rounded-[2px] border border-[#D8D1C7] p-2 flex items-center justify-center mb-3">
+                <div className="w-full h-20 bg-white rounded-[2px] border border-[#D1D6DE] p-2 flex items-center justify-center mb-3">
                   <img
                     src={bp.logo}
                     alt={`${bp.name} — ${bp.category}`}
@@ -112,9 +112,9 @@ export const ClientsPage: React.FC = () => {
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <h3 className="text-sm font-medium text-[#4A4541]">{bp.name}</h3>
-                <span className="text-xs font-medium text-[#4A4541] mt-0.5">{bp.category}</span>
-                <p className="text-xs text-[#78716A] mt-2 leading-relaxed">{bp.usage}</p>
+                <h3 className="text-sm font-medium text-[#1E222B]">{bp.name}</h3>
+                <span className="text-xs font-medium text-[#1E222B] mt-0.5">{bp.category}</span>
+                <p className="text-xs text-[#5C626E] mt-2 leading-relaxed">{bp.usage}</p>
               </div>
             ))}
           </div>

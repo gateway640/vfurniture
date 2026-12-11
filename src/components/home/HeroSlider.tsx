@@ -48,7 +48,7 @@ export const HeroSlider: React.FC = () => {
   const slide = SLIDES[active];
 
   return (
-    <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex flex-col justify-between overflow-hidden bg-[#2B2724]">
+    <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex flex-col justify-between overflow-hidden bg-[#141A29]">
       {/* Scene Images */}
       {SLIDES.map((s, idx) => (
         <div
@@ -65,16 +65,18 @@ export const HeroSlider: React.FC = () => {
             loading={idx === 0 ? 'eager' : 'lazy'}
             fetchPriority={idx === 0 ? 'high' : 'auto'}
             decoding="async"
-            className="w-full h-full object-cover object-center"
+            className={`w-full h-full object-cover object-center transition-transform duration-[1400ms] ease-out ${
+              idx === active ? 'scale-[1.02]' : 'scale-100'
+            }`}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2A2521]/80 via-[#2A2521]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#101626]/85 via-[#101626]/50 to-transparent" />
         </div>
       ))}
 
       {/* Main Content Over Photo (Clean Left Alignment matching Interio Hero) */}
       <div className="relative z-20 flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-12 pt-16 pb-20 sm:pt-24 sm:pb-24 flex items-center">
-        <div className="max-w-xl text-white">
-          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-white/90 mb-3">
+        <div key={slide.id} className="max-w-xl text-white animate-panel-enter">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#E5C17B] mb-3">
             {slide.eyebrow}
           </p>
           <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.1] tracking-[-0.015em] text-white">
@@ -85,7 +87,7 @@ export const HeroSlider: React.FC = () => {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link to={slide.ctaPrimary.to} className="h-12 px-8 text-[15px] btn-primary">
+            <Link to={slide.ctaPrimary.to} className="h-12 px-8 text-[15px] btn-primary border border-[#E5C17B]/65">
               <span>{slide.ctaPrimary.label}</span>
             </Link>
             <Link to={slide.ctaSecondary.to} className="h-12 px-6 text-[14px] btn-ghost-dark">
@@ -105,7 +107,7 @@ export const HeroSlider: React.FC = () => {
               onClick={() => setActive(idx)}
               aria-label={`Slide ${idx + 1}: ${s.eyebrow}`}
               className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                idx === active ? 'w-8 bg-[#FF5D55]' : 'w-2 bg-white/80 hover:bg-white'
+                idx === active ? 'w-8 bg-[#C29A53]' : 'w-2 bg-white/80 hover:bg-white'
               }`}
             />
           ))}

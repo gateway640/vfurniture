@@ -31,7 +31,7 @@ export const GuidesIndexPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F6F2EC] min-h-screen">
+    <div className="bg-[#F6F4EF] min-h-screen">
       <SeoHead
         title={title}
         description={description}
@@ -41,20 +41,20 @@ export const GuidesIndexPage: React.FC = () => {
         schemas={schemas}
       />
 
-      <section className="bg-white border-b border-[#D8D1C7]">
+      <section className="bg-white border-b border-[#D1D6DE]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-10 sm:py-12">
           <Breadcrumbs
             items={[{ name: 'Home', path: '/' }, { name: 'Buying Guides' }]}
             className="mb-4"
           />
-          <p className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#4A4541]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1E222B]">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Technical Knowledge Base · Visakhapatnam Plant</span>
           </p>
-          <h1 className="text-3xl sm:text-4xl font-medium text-[#4A4541] tracking-[-0.02em] mt-2 max-w-4xl">
+          <h1 className="text-3xl sm:text-4xl font-medium text-[#1E222B] tracking-[-0.02em] mt-2 max-w-4xl">
             Steel Furniture Buying Guides &amp; Material Specifications
           </h1>
-          <p className="text-base text-[#78716A] leading-relaxed mt-3 max-w-3xl">
+          <p className="text-base text-[#5C626E] leading-relaxed mt-3 max-w-3xl">
             Field-tested comparison guides written for facility engineers, campus registrars,
             pharma QA teams, and homeowners choosing between CRCA, Galvanized Iron (GI), SS 316,
             and laminated timber in Indian coastal climates.
@@ -67,9 +67,9 @@ export const GuidesIndexPage: React.FC = () => {
           {BUYING_GUIDES.map((guide) => (
             <article
               key={guide.slug}
-              className="bg-white border border-[#D8D1C7] hover:border-[rgba(14,44,104,0.3)] rounded-[2px] overflow-hidden flex flex-col transition-colors"
+              className="bg-white border border-[#D1D6DE] hover:border-[rgba(14,44,104,0.3)] rounded-[2px] overflow-hidden flex flex-col transition-colors"
             >
-              <Link to={guide.path} className="block aspect-[16/10] bg-[#F6F2EC] overflow-hidden">
+              <Link to={guide.path} className="block aspect-[16/10] bg-[#F6F4EF] overflow-hidden">
                 <img
                   src={guide.heroImage}
                   alt={guide.h1}
@@ -81,27 +81,27 @@ export const GuidesIndexPage: React.FC = () => {
                 />
               </Link>
               <div className="p-5 flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#78716A]">
-                  <span className="font-mono text-[#4A4541]">{guide.categoryTag}</span>
+                <div className="flex items-center justify-between gap-2 text-xs text-[#5C626E]">
+                  <span className="font-mono text-[#1E222B]">{guide.categoryTag}</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     {guide.readTime}
                   </span>
                 </div>
 
-                <h2 className="text-lg font-medium text-[#4A4541] mt-2.5 leading-snug">
-                  <Link to={guide.path} className="hover:text-[#4A4541] transition-colors">
+                <h2 className="text-lg font-medium text-[#1E222B] mt-2.5 leading-snug">
+                  <Link to={guide.path} className="hover:text-[#1E222B] transition-colors">
                     {guide.h1}
                   </Link>
                 </h2>
 
-                <p className="text-sm text-[#78716A] mt-2 line-clamp-3 leading-relaxed flex-1">
+                <p className="text-sm text-[#5C626E] mt-2 line-clamp-3 leading-relaxed flex-1">
                   {guide.summary}
                 </p>
 
                 <Link
                   to={guide.path}
-                  className="mt-4 pt-3 border-t border-[#D8D1C7] inline-flex items-center gap-1.5 text-sm font-medium text-[#4A4541] hover:underline"
+                  className="mt-4 pt-3 border-t border-[#D1D6DE] inline-flex items-center gap-1.5 text-sm font-medium text-[#1E222B] hover:underline"
                 >
                   <span>Read Full Guide</span>
                   <ArrowRight className="w-4 h-4" />

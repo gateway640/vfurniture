@@ -63,12 +63,12 @@ export const HomePage: React.FC = () => {
       <FaqAccordion />
 
       {/* Bottom SEO Narrative Strip matching Interio Screenshot 13/14 */}
-      <section className="py-10 bg-white border-t border-[#4A4541]/40">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 text-xs text-[#78716A] space-y-3 leading-relaxed">
-          <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541]">
+      <section className="py-10 bg-white border-t border-[#1E222B]/40">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 text-xs text-[#5C626E] space-y-3 leading-relaxed">
+          <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B]">
             Explore {COMPANY.firmName} Furniture Online
           </h2>
-          <p className="text-[#4A4541] font-medium">
+          <p className="text-[#1E222B] font-medium">
             Buy Direct-Factory Steel, Institutional &amp; Workspace Furniture in Visakhapatnam ({COMPANY.domain})
           </p>
           <p>

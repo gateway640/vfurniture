@@ -20,9 +20,9 @@ export const QuickSpecModal: React.FC<QuickSpecModalProps> = ({ product, onClose
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-3xl rounded-[2px] shadow-[0_24px_48px_rgba(74,69,65,0.2)] overflow-hidden border border-[#D8D1C7] grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
-        <div className="md:col-span-5 bg-[#F6F2EC] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#E6E0D8]">
-          <span className="self-start font-mono text-xs px-2.5 py-1 bg-[#E9E3D8] text-[#4A4541] mb-3">
+      <div className="bg-white w-full max-w-3xl rounded-[2px] shadow-[0_24px_48px_rgba(74,69,65,0.2)] overflow-hidden border border-[#D1D6DE] grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto animate-modal-pop">
+        <div className="md:col-span-5 bg-[#F6F4EF] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#E1E5EB]">
+          <span className="self-start font-mono text-xs px-2.5 py-1 bg-[#EAECF0] text-[#1E222B] mb-3">
             {product.sku}
           </span>
           <img
@@ -33,7 +33,7 @@ export const QuickSpecModal: React.FC<QuickSpecModalProps> = ({ product, onClose
             loading="eager"
             className="max-h-60 w-full object-contain p-3"
           />
-          <p className="text-xs text-[#78716A] mt-3 text-center">
+          <p className="text-xs text-[#5C626E] mt-3 text-center">
             {product.materialGrade}
           </p>
         </div>
@@ -41,32 +41,32 @@ export const QuickSpecModal: React.FC<QuickSpecModalProps> = ({ product, onClose
         <div className="md:col-span-7 p-6 relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 h-9 w-9 inline-flex items-center justify-center hover:bg-[#F6F2EC] text-[#4A4541] cursor-pointer"
+            className="absolute top-4 right-4 h-9 w-9 inline-flex items-center justify-center hover:bg-[#F6F4EF] text-[#1E222B] cursor-pointer"
             aria-label="Close quick spec"
           >
             <X className="w-5 h-5" strokeWidth={1.5} />
           </button>
 
-          <p className="text-xs font-medium text-[#FF5D55]">{product.categoryLabel}</p>
-          <p className="text-xl font-medium text-[#4A4541] mt-1 pr-8">{product.name}</p>
-          <p className="text-sm text-[#78716A] mt-2 leading-relaxed">{product.fullDescription}</p>
+          <p className="text-xs font-medium text-[#082462]">{product.categoryLabel}</p>
+          <p className="text-xl font-medium text-[#1E222B] mt-1 pr-8">{product.name}</p>
+          <p className="text-sm text-[#5C626E] mt-2 leading-relaxed">{product.fullDescription}</p>
 
-          <div className="mt-4 bg-[#F6F2EC] p-3.5 space-y-1.5 text-xs text-[#4A4541]">
-            <p><span className="text-[#78716A]">Dimensions:</span> {product.dimensions}</p>
-            <p><span className="text-[#78716A]">Gauge / Spec:</span> {product.gaugeSummary}</p>
+          <div className="mt-4 bg-[#F6F4EF] p-3.5 space-y-1.5 text-xs text-[#1E222B]">
+            <p><span className="text-[#5C626E]">Dimensions:</span> {product.dimensions}</p>
+            <p><span className="text-[#5C626E]">Gauge / Spec:</span> {product.gaugeSummary}</p>
           </div>
 
           <ul className="mt-4 space-y-1.5">
             {product.highlights.slice(0, 3).map((hl) => (
-              <li key={hl} className="flex items-start gap-2 text-xs text-[#4A4541]">
-                <Check className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" strokeWidth={1.5} />
+              <li key={hl} className="flex items-start gap-2 text-xs text-[#1E222B]">
+                <Check className="w-4 h-4 text-[#082462] shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>{hl}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-4">
-            <p className="text-xs font-medium text-[#4A4541] mb-1.5">Finish color</p>
+            <p className="text-xs font-medium text-[#1E222B] mb-1.5">Finish color</p>
             <div className="flex flex-wrap gap-1.5">
               {product.finishOptions.map((fin) => (
                 <button
@@ -74,8 +74,8 @@ export const QuickSpecModal: React.FC<QuickSpecModalProps> = ({ product, onClose
                   onClick={() => setSelectedFinish(fin)}
                   className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                     activeFinish === fin
-                      ? 'bg-[#4A4541] text-white border-[#4A4541]'
-                      : 'bg-white text-[#4A4541] border-[#D8D1C7] hover:border-[#FF5D55]'
+                      ? 'bg-[#1E222B] text-white border-[#1E222B]'
+                      : 'bg-white text-[#1E222B] border-[#D1D6DE] hover:border-[#082462]'
                   }`}
                 >
                   {fin}
@@ -84,15 +84,15 @@ export const QuickSpecModal: React.FC<QuickSpecModalProps> = ({ product, onClose
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#E6E0D8] flex flex-wrap items-center gap-3">
+          <div className="mt-5 pt-4 border-t border-[#E1E5EB] flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <label className="text-xs font-medium text-[#78716A]">Qty</label>
+              <label className="text-xs font-medium text-[#5C626E]">Qty</label>
               <input
                 type="number"
                 min={1}
                 value={qty}
                 onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-                className="w-16 h-10 px-2 border border-[#D8D1C7] text-sm font-mono tabular-nums text-center"
+                className="w-16 h-10 px-2 border border-[#D1D6DE] text-sm font-mono tabular-nums text-center"
               />
             </div>
             <button

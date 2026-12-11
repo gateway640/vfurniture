@@ -31,20 +31,20 @@ export const QuoteDrawer: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[2px]">
-      <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-[#D8D1C7]">
-        <div className="px-6 py-4 border-b border-[#E6E0D8] flex items-center justify-between bg-[#F6F2EC]">
+      <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-[#D1D6DE] animate-drawer-slide">
+        <div className="px-6 py-4 border-b border-[#E1E5EB] flex items-center justify-between bg-[#F6F4EF]">
           <div className="flex items-center gap-2.5">
-            <ClipboardList className="w-5 h-5 text-[#FF5D55]" strokeWidth={1.5} />
+            <ClipboardList className="w-5 h-5 text-[#082462]" strokeWidth={1.5} />
             <div>
-              <p className="text-base font-medium text-[#4A4541]">BOQ Quote List</p>
-              <p className="text-xs text-[#78716A] tabular-nums">
+              <p className="text-base font-medium text-[#1E222B]">BOQ Quote List</p>
+              <p className="text-xs text-[#5C626E] tabular-nums">
                 {items.length} Model(s) • {totalUnits} Units
               </p>
             </div>
           </div>
           <button
             onClick={closeDrawer}
-            className="h-9 w-9 inline-flex items-center justify-center rounded-[2px] hover:bg-white text-[#4A4541] cursor-pointer"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-[2px] hover:bg-white text-[#1E222B] cursor-pointer"
             aria-label="Close Quote Drawer"
           >
             <X className="w-5 h-5" strokeWidth={1.5} />
@@ -54,9 +54,9 @@ export const QuoteDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {items.length === 0 ? (
             <div className="text-center py-16 px-4">
-              <ClipboardList className="w-10 h-10 text-[#78716A] mx-auto mb-3" strokeWidth={1.5} />
-              <p className="text-base font-medium text-[#4A4541]">Your Quote List is empty</p>
-              <p className="text-sm text-[#78716A] mt-1.5">
+              <ClipboardList className="w-10 h-10 text-[#5C626E] mx-auto mb-3" strokeWidth={1.5} />
+              <p className="text-base font-medium text-[#1E222B]">Your Quote List is empty</p>
+              <p className="text-sm text-[#5C626E] mt-1.5">
                 Add student benches, steel almirahs, racks, or hospital cots to build an instant quotation request.
               </p>
               <Link
@@ -71,7 +71,7 @@ export const QuoteDrawer: React.FC = () => {
             items.map((item) => (
               <div
                 key={`${item.product.sku}-${item.selectedFinish}`}
-                className="flex gap-3.5 p-3.5 border border-[#E6E0D8] bg-white"
+                className="flex gap-3.5 p-3.5 border border-[#E1E5EB] bg-white"
               >
                 <img
                   src={item.product.image}
@@ -80,14 +80,14 @@ export const QuoteDrawer: React.FC = () => {
                   height={80}
                   loading="lazy"
                   decoding="async"
-                  className="w-20 h-20 object-contain bg-[#F6F2EC] p-1 shrink-0"
+                  className="w-20 h-20 object-contain bg-[#F6F4EF] p-1 shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono text-xs text-[#FF5D55] font-medium">{item.product.sku}</span>
+                    <span className="font-mono text-xs text-[#082462] font-medium">{item.product.sku}</span>
                     <button
                       onClick={() => removeItem(item.product.sku)}
-                      className="text-[#78716A] hover:text-[#FF5D55] cursor-pointer"
+                      className="text-[#5C626E] hover:text-[#082462] cursor-pointer"
                       aria-label="Remove item"
                     >
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
@@ -96,16 +96,16 @@ export const QuoteDrawer: React.FC = () => {
                   <Link
                     to={`/product/${item.product.slug}`}
                     onClick={closeDrawer}
-                    className="text-sm font-medium text-[#4A4541] hover:text-[#FF5D55] line-clamp-1"
+                    className="text-sm font-medium text-[#1E222B] hover:text-[#082462] line-clamp-1"
                   >
                     {item.product.name}
                   </Link>
-                  <p className="text-xs text-[#78716A] mt-0.5">{item.selectedFinish}</p>
+                  <p className="text-xs text-[#5C626E] mt-0.5">{item.selectedFinish}</p>
                   <div className="mt-2.5 flex items-center justify-between">
-                    <div className="inline-flex items-center border border-[#D8D1C7]">
+                    <div className="inline-flex items-center border border-[#D1D6DE]">
                       <button
                         onClick={() => updateQuantity(item.product.sku, item.quantity - 1)}
-                        className="p-1.5 hover:bg-[#F6F2EC] cursor-pointer"
+                        className="p-1.5 hover:bg-[#F6F4EF] cursor-pointer"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -121,13 +121,13 @@ export const QuoteDrawer: React.FC = () => {
                       />
                       <button
                         onClick={() => updateQuantity(item.product.sku, item.quantity + 1)}
-                        className="p-1.5 hover:bg-[#F6F2EC] cursor-pointer"
+                        className="p-1.5 hover:bg-[#F6F4EF] cursor-pointer"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </button>
                     </div>
-                    <span className="text-xs text-[#78716A]">Units</span>
+                    <span className="text-xs text-[#5C626E]">Units</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export const QuoteDrawer: React.FC = () => {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-[#E6E0D8] bg-[#F6F2EC] space-y-2.5">
+          <div className="p-5 border-t border-[#E1E5EB] bg-[#F6F4EF] space-y-2.5">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -157,7 +157,7 @@ export const QuoteDrawer: React.FC = () => {
             </div>
             <button
               onClick={clearItems}
-              className="w-full text-center text-xs text-[#78716A] hover:text-[#FF5D55] pt-1 cursor-pointer"
+              className="w-full text-center text-xs text-[#5C626E] hover:text-[#082462] pt-1 cursor-pointer"
             >
               Clear quote list
             </button>

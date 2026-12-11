@@ -55,7 +55,7 @@ export const ConceptHubPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F6F2EC] min-h-screen">
+    <div className="bg-[#F6F4EF] min-h-screen">
       <SeoHead
         title={title}
         description={description}
@@ -65,7 +65,7 @@ export const ConceptHubPage: React.FC = () => {
         schemas={schemas}
       />
 
-      <section className="bg-white border-b border-[#D8D1C7]">
+      <section className="bg-white border-b border-[#D1D6DE]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-10 sm:py-12">
           <Breadcrumbs
             items={[
@@ -78,17 +78,17 @@ export const ConceptHubPage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#4A4541]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1E222B]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>{hub.groupLabel} · Venkatadri Engineering</span>
               </p>
-              <h1 className="text-3xl sm:text-4xl font-medium text-[#4A4541] tracking-[-0.02em] leading-[1.15] mt-2">
+              <h1 className="text-3xl sm:text-4xl font-medium text-[#1E222B] tracking-[-0.02em] leading-[1.15] mt-2">
                 {hub.h1}
               </h1>
-              <p className="text-base text-[#78716A] leading-relaxed mt-4">
+              <p className="text-base text-[#5C626E] leading-relaxed mt-4">
                 {hub.lead}
               </p>
-              <p className="text-sm text-[#78716A] leading-relaxed mt-3 bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-4">
+              <p className="text-sm text-[#5C626E] leading-relaxed mt-3 bg-[#F6F4EF] border border-[#D1D6DE] rounded-[2px] p-4">
                 {hub.engineeringSummary}
               </p>
 
@@ -107,7 +107,7 @@ export const ConceptHubPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] overflow-hidden aspect-[4/3]">
+              <div className="bg-[#F6F4EF] border border-[#D1D6DE] rounded-[2px] overflow-hidden aspect-[4/3]">
                 <img
                   src={hub.heroImage}
                   alt={hub.h1}
@@ -125,19 +125,19 @@ export const ConceptHubPage: React.FC = () => {
 
       {/* Engineering Spec Matrix */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-8 py-10">
-        <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight mb-5">
+        <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B] tracking-tight mb-5">
           Standard Engineering Matrix
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {hub.specMatrix.map((row) => (
             <div
               key={row.label}
-              className="bg-white border border-[#D8D1C7] rounded-[2px] p-4"
+              className="bg-white border border-[#D1D6DE] rounded-[2px] p-4"
             >
-              <p className="text-xs font-mono uppercase tracking-wider text-[#78716A]">
+              <p className="text-xs font-mono uppercase tracking-wider text-[#5C626E]">
                 {row.label}
               </p>
-              <p className="text-sm font-medium text-[#4A4541] mt-1.5 leading-snug">
+              <p className="text-sm font-medium text-[#1E222B] mt-1.5 leading-snug">
                 {row.spec}
               </p>
             </div>
@@ -148,12 +148,12 @@ export const ConceptHubPage: React.FC = () => {
       {/* Hub Product Showcase */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-8 pb-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-          <h2 className="text-2xl font-medium text-[#4A4541] tracking-tight">
+          <h2 className="text-2xl font-medium text-[#1E222B] tracking-tight">
             Recommended Models in This Collection
           </h2>
           <Link
             to="/contact"
-            className="text-sm font-medium text-[#4A4541] hover:underline inline-flex items-center gap-1"
+            className="text-sm font-medium text-[#1E222B] hover:underline inline-flex items-center gap-1"
           >
             <span>Request Custom CAD Dimensions</span>
             <ArrowRight className="w-4 h-4" />
@@ -172,9 +172,9 @@ export const ConceptHubPage: React.FC = () => {
       </section>
 
       {/* Hub FAQ */}
-      <section className="bg-white border-t border-[#D8D1C7] py-10">
+      <section className="bg-white border-t border-[#D1D6DE] py-10">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight mb-5">
+          <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B] tracking-tight mb-5">
             Procurement FAQs
           </h2>
           <div className="space-y-3 max-w-4xl">
@@ -182,13 +182,13 @@ export const ConceptHubPage: React.FC = () => {
               <details
                 key={faq.q}
                 open
-                className="group bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-5"
+                className="group bg-[#F6F4EF] border border-[#D1D6DE] rounded-[2px] p-5"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#4A4541]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#1E222B]">
                   <span>{faq.q}</span>
-                  <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
+                  <ChevronDown className="w-4 h-4 text-[#5C626E] shrink-0 group-open:rotate-180 transition-transform" />
                 </summary>
-                <p className="text-sm text-[#78716A] leading-relaxed mt-3 pt-3 border-t border-[#D8D1C7]">
+                <p className="text-sm text-[#5C626E] leading-relaxed mt-3 pt-3 border-t border-[#D1D6DE]">
                   {faq.a}
                 </p>
               </details>

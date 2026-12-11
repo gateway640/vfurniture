@@ -23,10 +23,10 @@ export const InteractiveLookbook: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-[28px] sm:text-[34px] font-medium text-[#4A4541] tracking-[-0.015em]">
+            <h2 className="text-[28px] sm:text-[34px] font-medium text-[#1E222B] tracking-[-0.015em]">
               Shop by space &amp; installation
             </h2>
-            <p className="text-sm text-[#78716A] mt-1">
+            <p className="text-sm text-[#5C626E] mt-1">
               Click any hotspot marker on the installation preview to inspect the exact Venkatadri SKU.
             </p>
           </div>
@@ -37,8 +37,8 @@ export const InteractiveLookbook: React.FC = () => {
                 onClick={() => handleSceneChange(i)}
                 className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                   i === sceneIdx
-                    ? 'bg-[#4A4541] text-white border-[#4A4541]'
-                    : 'bg-white text-[#4A4541] border-[#D8D1C7] hover:border-[#FF5D55]'
+                    ? 'bg-[#1E222B] text-white border-[#1E222B]'
+                    : 'bg-white text-[#1E222B] border-[#D1D6DE] hover:border-[#082462]'
                 }`}
               >
                 {sc.title}
@@ -49,7 +49,7 @@ export const InteractiveLookbook: React.FC = () => {
 
         {/* Full-Width Interio Edge-to-Edge Lookbook Canvas */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-9 relative overflow-hidden bg-[#F6F2EC] min-h-[340px] sm:min-h-[460px]">
+          <div className="lg:col-span-9 relative overflow-hidden bg-[#F6F4EF] min-h-[340px] sm:min-h-[460px]">
             <img
               src={scene.image}
               alt={`${scene.title} — ${scene.sector}`}
@@ -69,16 +69,16 @@ export const InteractiveLookbook: React.FC = () => {
                   key={pin.id}
                   onClick={() => setActivePinId(pin.id)}
                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform cursor-pointer ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'border-[#FF5D55] bg-[#FF5D55]/30 scale-115 z-20'
-                      : 'border-white bg-black/25 hover:scale-110 z-10'
+                      ? 'border-[#C29A53] bg-[#082462]/85 scale-120 z-20'
+                      : 'border-white bg-black/35 hover:scale-115 animate-hotspot-pulse z-10'
                   }`}
                   aria-label={pin.label}
                 >
                   <span
                     className={`w-2.5 h-2.5 rounded-full ${
-                      isSelected ? 'bg-[#FF5D55]' : 'bg-white'
+                      isSelected ? 'bg-[#E5C17B]' : 'bg-white'
                     }`}
                   />
                 </button>
@@ -93,7 +93,7 @@ export const InteractiveLookbook: React.FC = () => {
               </div>
               <Link
                 to="/products"
-                className="bg-white text-[#4A4541] hover:bg-[#FF5D55] hover:text-white px-5 py-2.5 text-xs font-medium border border-[#D8D1C7] transition-colors self-start sm:self-auto whitespace-nowrap"
+                className="bg-white text-[#1E222B] hover:bg-[#082462] hover:text-white px-5 py-2.5 text-xs font-medium border border-[#D1D6DE] transition-colors self-start sm:self-auto whitespace-nowrap"
               >
                 View all products
               </Link>
@@ -101,11 +101,14 @@ export const InteractiveLookbook: React.FC = () => {
           </div>
 
           {/* Linked Pin Inspector Panel */}
-          <div className="lg:col-span-3 bg-[#F6F2EC] border border-[#E6E0D8] p-5 flex flex-col justify-between">
+          <div
+            key={activePin.id}
+            className="lg:col-span-3 bg-[#F6F4EF] border border-[#E1E5EB] p-5 flex flex-col justify-between animate-panel-enter"
+          >
             <div>
-              <div className="flex items-center justify-between border-b border-[#D8D1C7] pb-2.5">
-                <span className="text-xs font-medium text-[#78716A]">Pinned Specification</span>
-                <span className="font-mono text-xs text-[#FF5D55] font-medium">{activePin.sku}</span>
+              <div className="flex items-center justify-between border-b border-[#D1D6DE] pb-2.5">
+                <span className="text-xs font-medium text-[#5C626E]">Pinned Specification</span>
+                <span className="font-mono text-xs text-[#082462] font-medium">{activePin.sku}</span>
               </div>
 
               {linkedProduct ? (
@@ -121,16 +124,16 @@ export const InteractiveLookbook: React.FC = () => {
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>
-                  <h4 className="text-[15px] font-medium text-[#4A4541]">{linkedProduct.name}</h4>
-                  <p className="text-xs text-[#78716A] mt-1">{linkedProduct.gaugeSummary}</p>
-                  <p className="text-xs text-[#78716A] mt-1.5 leading-relaxed line-clamp-3">
+                  <h4 className="text-[15px] font-medium text-[#1E222B]">{linkedProduct.name}</h4>
+                  <p className="text-xs text-[#5C626E] mt-1">{linkedProduct.gaugeSummary}</p>
+                  <p className="text-xs text-[#5C626E] mt-1.5 leading-relaxed line-clamp-3">
                     {linkedProduct.shortSpec}
                   </p>
                 </>
               ) : (
                 <div className="py-8">
-                  <h4 className="text-[15px] font-medium text-[#4A4541]">{activePin.label}</h4>
-                  <p className="text-xs text-[#78716A] mt-2 leading-relaxed">{activePin.summary}</p>
+                  <h4 className="text-[15px] font-medium text-[#1E222B]">{activePin.label}</h4>
+                  <p className="text-xs text-[#5C626E] mt-2 leading-relaxed">{activePin.summary}</p>
                 </div>
               )}
             </div>
@@ -162,9 +165,9 @@ export const InteractiveLookbook: React.FC = () => {
         </div>
 
         {/* Thin Bottom Progress Track */}
-        <div className="mt-8 max-w-3xl mx-auto h-[2px] bg-[#DFD8CE] overflow-hidden">
+        <div className="mt-8 max-w-3xl mx-auto h-[2px] bg-[#D8DCE3] overflow-hidden">
           <div
-            className="h-full bg-[#FF5D55] transition-all duration-300"
+            className="h-full bg-[#082462] transition-all duration-300"
             style={{
               width: `${100 / LOOKBOOK_SCENES.length}%`,
               marginLeft: `${(sceneIdx * 100) / LOOKBOOK_SCENES.length}%`,

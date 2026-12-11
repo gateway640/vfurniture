@@ -71,8 +71,8 @@ export const ProductDetailPage: React.FC = () => {
           canonical={buildCanonicalUrl('/products')}
           robots="noindex, follow"
         />
-        <h1 className="text-2xl font-medium text-[#4A4541]">Product model not found</h1>
-        <p className="text-sm text-[#78716A] mt-2">
+        <h1 className="text-2xl font-medium text-[#1E222B]">Product model not found</h1>
+        <p className="text-sm text-[#5C626E] mt-2">
           Browse our full catalog of 57 Venkatadri steel furniture products.
         </p>
         <Link to="/products" className="mt-6 h-11 px-7 text-sm btn-primary">
@@ -131,8 +131,8 @@ export const ProductDetailPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Gallery matching Interio true_pdp_top/bottom */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative bg-[#F6F2EC] border border-[#E6E0D8] aspect-[4/3] p-6 sm:p-10 flex items-center justify-center overflow-hidden">
-            <span className="absolute top-4 left-4 bg-[#E9E3D8] text-[#4A4541] text-xs font-medium px-2.5 py-1 font-mono">
+          <div className="relative bg-[#F6F4EF] border border-[#E1E5EB] aspect-[4/3] p-6 sm:p-10 flex items-center justify-center overflow-hidden">
+            <span className="absolute top-4 left-4 bg-[#EAECF0] text-[#1E222B] text-xs font-medium px-2.5 py-1 font-mono">
               {product.sku} · Direct Factory
             </span>
             <img
@@ -152,8 +152,8 @@ export const ProductDetailPage: React.FC = () => {
                 <button
                   key={g}
                   onClick={() => setSelectedImgIdx(i)}
-                  className={`aspect-square border p-2 bg-[#F6F2EC] overflow-hidden cursor-pointer ${
-                    i === selectedImgIdx ? 'border-[#FF5D55]' : 'border-[#E6E0D8] hover:border-[#4A4541]'
+                  className={`aspect-square border p-2 bg-[#F6F4EF] overflow-hidden cursor-pointer ${
+                    i === selectedImgIdx ? 'border-[#082462]' : 'border-[#E1E5EB] hover:border-[#1E222B]'
                   }`}
                 >
                   <img
@@ -174,17 +174,17 @@ export const ProductDetailPage: React.FC = () => {
         {/* Right Specs & Quote Panel matching Interio PDP */}
         <div className="lg:col-span-5 space-y-5">
           <div>
-            <p className="text-xs font-mono text-[#78716A] mb-1">
+            <p className="text-xs font-mono text-[#5C626E] mb-1">
               {product.categoryLabel} · {product.subCategory}
             </p>
-            <h1 className="text-2xl sm:text-[28px] font-medium text-[#4A4541] leading-snug">
+            <h1 className="text-2xl sm:text-[28px] font-medium text-[#1E222B] leading-snug">
               {product.name}
             </h1>
-            <p className="text-xs sm:text-sm text-[#78716A] mt-1">
+            <p className="text-xs sm:text-sm text-[#5C626E] mt-1">
               {product.gaugeSummary} · {product.materialGrade}
             </p>
             {product.modelAlias && (
-              <p className="text-xs text-[#78716A] mt-1">
+              <p className="text-xs text-[#5C626E] mt-1">
                 Tender designation: {product.modelAlias}
               </p>
             )}
@@ -192,58 +192,58 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Price Line */}
           <div className="flex flex-wrap items-baseline gap-3">
-            <span className="text-2xl sm:text-3xl font-semibold text-[#4A4541] tabular-nums">
+            <span className="text-2xl sm:text-3xl font-semibold text-[#1E222B] tabular-nums">
               ₹{indicativePrice.toLocaleString('en-IN')}
             </span>
-            <span className="text-xs text-[#78716A]">Indicative Ex-Works Base</span>
-            <span className="text-xs font-medium text-[#FF5D55]">Bulk BOQ Pricing</span>
+            <span className="text-xs text-[#5C626E]">Indicative Ex-Works Base</span>
+            <span className="text-xs font-medium text-[#082462]">Bulk BOQ Pricing</span>
           </div>
 
           {/* Interio-style Bulk / Institutional Offer Card */}
-          <div className="bg-white border border-[#E6E0D8] p-4 space-y-2.5">
+          <div className="bg-white border border-[#E1E5EB] p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Tag className="w-4 h-4 text-[#B80B32] shrink-0" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#B80B32]">
+                <Tag className="w-4 h-4 text-[#082462] shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#082462]">
                   Institutional &amp; Bulk Tenders
                 </span>
               </div>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center px-3 py-1 bg-[#B80B32] text-white text-xs font-semibold rounded-[2px] hover:opacity-90"
+                className="inline-flex items-center justify-center px-3 py-1 bg-[#082462] text-white text-xs font-semibold rounded-[2px] hover:opacity-90"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-            <p className="text-xs text-[#78716A] leading-relaxed">
+            <p className="text-xs text-[#5C626E] leading-relaxed">
               Direct ex-factory rates for schools, colleges, corporates &amp; PSUs with GST 37AASFV8330L2ZB compliance.
             </p>
           </div>
 
           {/* Description & Key Metrics */}
-          <p className="text-sm text-[#4A4541] leading-relaxed">{product.fullDescription}</p>
+          <p className="text-sm text-[#1E222B] leading-relaxed">{product.fullDescription}</p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F6F2EC] border border-[#E6E0D8] p-3.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F6F4EF] border border-[#E1E5EB] p-3.5 text-xs">
             <div className="flex items-start gap-2">
-              <Ruler className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" />
+              <Ruler className="w-4 h-4 text-[#082462] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-[#4A4541]">Dimensions</p>
-                <p className="text-[#78716A] mt-0.5">{product.dimensions}</p>
+                <p className="font-medium text-[#1E222B]">Dimensions</p>
+                <p className="text-[#5C626E] mt-0.5">{product.dimensions}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <Layers className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" />
+              <Layers className="w-4 h-4 text-[#082462] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-[#4A4541]">Base Material</p>
-                <p className="text-[#78716A] mt-0.5">{product.materialGrade}</p>
+                <p className="font-medium text-[#1E222B]">Base Material</p>
+                <p className="text-[#5C626E] mt-0.5">{product.materialGrade}</p>
               </div>
             </div>
           </div>
 
           {/* Finish Color Picker */}
           <div>
-            <p className="text-xs font-medium text-[#4A4541] mb-2">
-              Finish Color: <span className="text-[#78716A]">{activeFinish}</span>
+            <p className="text-xs font-medium text-[#1E222B] mb-2">
+              Finish Color: <span className="text-[#5C626E]">{activeFinish}</span>
             </p>
             <div className="flex flex-wrap gap-2">
               {product.finishOptions.map((fin) => (
@@ -252,8 +252,8 @@ export const ProductDetailPage: React.FC = () => {
                   onClick={() => setSelectedFinish(fin)}
                   className={`h-9 px-3 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                     activeFinish === fin
-                      ? 'bg-white text-[#4A4541] border-b-2 border-[#FF5D55] border-[#4A4541] font-semibold'
-                      : 'bg-white text-[#78716A] border-[#D8D1C7] hover:border-[#4A4541]'
+                      ? 'bg-white text-[#1E222B] border-b-2 border-[#082462] border-[#1E222B] font-semibold'
+                      : 'bg-white text-[#5C626E] border-[#D1D6DE] hover:border-[#1E222B]'
                   }`}
                 >
                   {fin}
@@ -263,8 +263,8 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Delivery & Assembly Pincode Check (Matching Interio PDP) */}
-          <div className="bg-white border border-[#E6E0D8] p-4">
-            <p className="text-xs font-medium text-[#4A4541] mb-2">
+          <div className="bg-white border border-[#E1E5EB] p-4">
+            <p className="text-xs font-medium text-[#1E222B] mb-2">
               Check Vizag &amp; AP delivery &amp; fitting
             </p>
             <div className="flex items-center gap-3">
@@ -277,12 +277,12 @@ export const ProductDetailPage: React.FC = () => {
                   setPincodeChecked(false);
                 }}
                 placeholder="Enter pincode (e.g. 530012)"
-                className="flex-1 h-9 text-xs border-b border-[#C9C1B7] focus:border-[#FF5D55] outline-none text-[#4A4541]"
+                className="flex-1 h-9 text-xs border-b border-[#C4CBD5] focus:border-[#082462] outline-none text-[#1E222B]"
               />
               <button
                 type="button"
                 onClick={() => setPincodeChecked(true)}
-                className="text-xs font-semibold text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] pb-0.5 cursor-pointer"
+                className="text-xs font-semibold text-[#1E222B] hover:text-[#082462] border-b border-[#1E222B] pb-0.5 cursor-pointer"
               >
                 Check
               </button>
@@ -298,7 +298,7 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Custom Notes */}
           <div>
-            <label className="text-xs font-medium text-[#4A4541] block mb-1">
+            <label className="text-xs font-medium text-[#1E222B] block mb-1">
               Custom dimensions or laser branding note
             </label>
             <input
@@ -306,18 +306,18 @@ export const ProductDetailPage: React.FC = () => {
               value={customNotes}
               onChange={(e) => setCustomNotes(e.target.value)}
               placeholder="18G top, institution logo perforation"
-              className="w-full h-10 px-3 bg-white border border-[#D8D1C7] focus:border-[#FF5D55] text-xs outline-none text-[#4A4541]"
+              className="w-full h-10 px-3 bg-white border border-[#D1D6DE] focus:border-[#082462] text-xs outline-none text-[#1E222B]"
             />
           </div>
 
           {/* Quantity Counter + Coral Asymmetric Add to Quote CTA */}
-          <div className="bg-white border border-[#D8D1C7] p-4 space-y-3">
+          <div className="bg-white border border-[#D1D6DE] p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center border border-[#D8D1C7] h-11 bg-white">
+              <div className="inline-flex items-center border border-[#D1D6DE] h-11 bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-3 h-full hover:bg-[#F6F2EC] text-[#4A4541] cursor-pointer"
+                  className="px-3 h-full hover:bg-[#F6F4EF] text-[#1E222B] cursor-pointer"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -332,7 +332,7 @@ export const ProductDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="px-3 h-full hover:bg-[#F6F2EC] text-[#4A4541] cursor-pointer"
+                  className="px-3 h-full hover:bg-[#F6F4EF] text-[#1E222B] cursor-pointer"
                   aria-label="Increase quantity"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -369,13 +369,13 @@ export const ProductDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-[#78716A]">
+          <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-[#5C626E]">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#FF5D55] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#082462] shrink-0" />
               <span>ISO / BIFMA</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#FF5D55] shrink-0" />
+              <Award className="w-4 h-4 text-[#082462] shrink-0" />
               <span>JSW / TATA</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -387,16 +387,16 @@ export const ProductDetailPage: React.FC = () => {
       </section>
 
       {/* Highlights Band */}
-      <section className="py-12 bg-white border-y border-[#E6E0D8]">
+      <section className="py-12 bg-white border-y border-[#E1E5EB]">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
-          <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] mb-6">
+          <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B] mb-6">
             Engineering highlights
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {product.highlights.map((hl, i) => (
-              <div key={hl} className="bg-[#FAF8F5] border border-[#E6E0D8] p-5">
-                <span className="font-mono text-xs text-[#FF5D55] font-semibold">0{i + 1}</span>
-                <p className="text-sm text-[#4A4541] mt-1.5 leading-relaxed">{hl}</p>
+              <div key={hl} className="bg-[#FAF8F5] border border-[#E1E5EB] p-5">
+                <span className="font-mono text-xs text-[#082462] font-semibold">0{i + 1}</span>
+                <p className="text-sm text-[#1E222B] mt-1.5 leading-relaxed">{hl}</p>
               </div>
             ))}
           </div>
@@ -405,7 +405,7 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Specs Tabs */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12">
-        <div className="flex items-center gap-2 border-b border-[#D8D1C7] mb-6 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 border-b border-[#D1D6DE] mb-6 overflow-x-auto no-scrollbar">
           {[
             ['specs', 'Technical specifications'],
             ['materials', 'Approved material brands'],
@@ -416,8 +416,8 @@ export const ProductDetailPage: React.FC = () => {
               onClick={() => setActiveTab(key as any)}
               className={`px-5 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === key
-                  ? 'border-[#FF5D55] text-[#4A4541]'
-                  : 'border-transparent text-[#78716A] hover:text-[#4A4541]'
+                  ? 'border-[#082462] text-[#1E222B]'
+                  : 'border-transparent text-[#5C626E] hover:text-[#1E222B]'
               }`}
             >
               {label}
@@ -426,15 +426,15 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {activeTab === 'specs' && (
-          <div className="bg-white border border-[#D8D1C7] overflow-hidden">
+          <div className="bg-white border border-[#D1D6DE] overflow-hidden">
             <table className="w-full text-sm">
               <tbody>
                 {product.specs.map((row, idx) => (
                   <tr key={row.label} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F5]'}>
-                    <td className="px-5 py-3.5 font-medium text-[#4A4541] w-1/3 border-r border-[#E6E0D8]">
+                    <td className="px-5 py-3.5 font-medium text-[#1E222B] w-1/3 border-r border-[#E1E5EB]">
                       {row.label}
                     </td>
-                    <td className="px-5 py-3.5 text-[#78716A]">{row.value}</td>
+                    <td className="px-5 py-3.5 text-[#5C626E]">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -443,16 +443,16 @@ export const ProductDetailPage: React.FC = () => {
         )}
 
         {activeTab === 'materials' && (
-          <div className="bg-white border border-[#D8D1C7] p-6 space-y-3 text-sm text-[#78716A]">
-            <p><strong className="text-[#4A4541] font-medium">Sheet Steel &amp; Galvanized Raw Material:</strong> TATA Steel, JSW Steel, and Jindal Prime CRCA / GI / SS 316.</p>
-            <p><strong className="text-[#4A4541] font-medium">Tubular Framing:</strong> APL Apollo Prime Square, Rectangular, and Round ERW Steel Pipes.</p>
-            <p><strong className="text-[#4A4541] font-medium">Powder Coating &amp; Hardware:</strong> RapidCoat Epoxy-Polyester Coating, Ebco Telescopic Channels, Unbrako Fasteners, and Godrej Cam/3-Way Locks.</p>
-            <p><strong className="text-[#4A4541] font-medium">Pre-Laminated Boards &amp; Plywood:</strong> Action TESA, Associate Laminates, and Greenply Plywood with 2 mm PVC Edge Lipping.</p>
+          <div className="bg-white border border-[#D1D6DE] p-6 space-y-3 text-sm text-[#5C626E]">
+            <p><strong className="text-[#1E222B] font-medium">Sheet Steel &amp; Galvanized Raw Material:</strong> TATA Steel, JSW Steel, and Jindal Prime CRCA / GI / SS 316.</p>
+            <p><strong className="text-[#1E222B] font-medium">Tubular Framing:</strong> APL Apollo Prime Square, Rectangular, and Round ERW Steel Pipes.</p>
+            <p><strong className="text-[#1E222B] font-medium">Powder Coating &amp; Hardware:</strong> RapidCoat Epoxy-Polyester Coating, Ebco Telescopic Channels, Unbrako Fasteners, and Godrej Cam/3-Way Locks.</p>
+            <p><strong className="text-[#1E222B] font-medium">Pre-Laminated Boards &amp; Plywood:</strong> Action TESA, Associate Laminates, and Greenply Plywood with 2 mm PVC Edge Lipping.</p>
           </div>
         )}
 
         {activeTab === 'care' && (
-          <div className="bg-white border border-[#D8D1C7] p-6 space-y-2.5 text-sm text-[#78716A]">
+          <div className="bg-white border border-[#D1D6DE] p-6 space-y-2.5 text-sm text-[#5C626E]">
             <p>• Wipe steel surfaces using a soft microfiber cloth and mild non-abrasive cleanser.</p>
             <p>• Avoid harsh acidic cleaners on 40–60 micron powder-coated finishes; SS 316 cleanroom units support hospital-grade disinfectants.</p>
             <p>• Annual bolt tightness and telescopic glide inspection services available through our Autonagar service team.</p>
@@ -462,17 +462,17 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Product FAQs */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12">
-        <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] mb-4">
+        <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B] mb-4">
           Frequently Asked Questions — {product.sku}
         </h2>
-        <div className="border-t border-b border-[#D8D1C7] divide-y divide-[#D8D1C7]">
+        <div className="border-t border-b border-[#D1D6DE] divide-y divide-[#D1D6DE]">
           {productFaqs.map((faq) => (
             <details key={faq.q} open className="group py-4 bg-white px-4">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#4A4541]">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#1E222B]">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-4 h-4 text-[#5C626E] shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="text-sm text-[#78716A] leading-relaxed mt-3">
+              <p className="text-sm text-[#5C626E] leading-relaxed mt-3">
                 {faq.a}
               </p>
             </details>
@@ -481,9 +481,9 @@ export const ProductDetailPage: React.FC = () => {
       </section>
 
       {related.length > 0 && (
-        <section className="py-12 bg-white border-t border-[#E6E0D8]">
+        <section className="py-12 bg-white border-t border-[#E1E5EB]">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
-            <h2 className="text-2xl font-medium text-[#4A4541] mb-7">
+            <h2 className="text-2xl font-medium text-[#1E222B] mb-7">
               More in {product.categoryLabel}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

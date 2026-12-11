@@ -36,14 +36,14 @@ export const MachineryPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <section className="bg-[#4A4541] text-white py-14 lg:py-20">
+      <section className="bg-[#1E222B] text-white py-14 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <Breadcrumbs
             theme="dark"
             items={[{ name: 'Home', path: '/' }, { name: 'CNC Plant & Machinery' }]}
             className="mb-4"
           />
-          <p className="text-sm font-medium text-[#FF5D55]">
+          <p className="text-sm font-medium text-[#E5C17B]">
             10,000 sq. ft. production plant · IDA Autonagar, Visakhapatnam
           </p>
           <h1 className="text-3xl sm:text-5xl font-medium mt-2 max-w-3xl tracking-[-0.02em]">
@@ -60,9 +60,9 @@ export const MachineryPage: React.FC = () => {
           {MACHINERY.map((m) => (
             <div
               key={m.id}
-              className="rounded-[2px] border border-[#D8D1C7] bg-[#F6F2EC] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
+              className="rounded-[2px] border border-[#D1D6DE] bg-[#F6F4EF] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
             >
-              <div className="lg:col-span-5 bg-white p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#D8D1C7]">
+              <div className="lg:col-span-5 bg-white p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#D1D6DE]">
                 <img
                   src={m.image}
                   alt={`${m.name} (${m.origin}) at Venkatadri Industries IDA Autonagar`}
@@ -74,16 +74,16 @@ export const MachineryPage: React.FC = () => {
                 />
               </div>
               <div className="lg:col-span-7 p-6 sm:p-8 space-y-3">
-                <p className="text-xs font-medium text-[#78716A]">
+                <p className="text-xs font-medium text-[#5C626E]">
                   {m.origin} — {m.manufacturer}
                 </p>
-                <h2 className="text-2xl font-medium text-[#4A4541]">{m.name}</h2>
-                <p className="text-sm font-medium text-[#4A4541]">{m.highlight}</p>
-                <p className="text-sm text-[#78716A] leading-relaxed">{m.capabilityNote}</p>
+                <h2 className="text-2xl font-medium text-[#1E222B]">{m.name}</h2>
+                <p className="text-sm font-medium text-[#1E222B]">{m.highlight}</p>
+                <p className="text-sm text-[#5C626E] leading-relaxed">{m.capabilityNote}</p>
                 <ul className="space-y-2 pt-2">
                   {m.specs.map((s) => (
-                    <li key={s} className="flex items-start gap-2 text-xs sm:text-sm text-[#4A4541]">
-                      <Check className="w-4 h-4 text-[#4A4541] shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <li key={s} className="flex items-start gap-2 text-xs sm:text-sm text-[#1E222B]">
+                      <Check className="w-4 h-4 text-[#1E222B] shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -94,21 +94,21 @@ export const MachineryPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 bg-[#F6F2EC] border-t border-[#D8D1C7]">
+      <section className="py-16 bg-[#F6F4EF] border-t border-[#D1D6DE]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-sm font-medium text-[#78716A]">Quality assurance pipeline</p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mt-1 tracking-[-0.015em]">
+            <p className="text-sm font-medium text-[#5C626E]">Quality assurance pipeline</p>
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mt-1 tracking-[-0.015em]">
               From prime steel coil to campus installation
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PROCESS_STEPS.map((st) => (
-              <div key={st.step} className="bg-white rounded-[2px] border border-[#D8D1C7] p-6">
-                <span className="font-mono text-sm text-[#4A4541]">{st.step}</span>
-                <h3 className="text-base font-medium text-[#4A4541] mt-1.5">{st.title}</h3>
-                <p className="text-xs sm:text-sm text-[#78716A] mt-2 leading-relaxed">{st.desc}</p>
+              <div key={st.step} className="bg-white rounded-[2px] border border-[#D1D6DE] p-6">
+                <span className="font-mono text-sm text-[#1E222B]">{st.step}</span>
+                <h3 className="text-base font-medium text-[#1E222B] mt-1.5">{st.title}</h3>
+                <p className="text-xs sm:text-sm text-[#5C626E] mt-2 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>

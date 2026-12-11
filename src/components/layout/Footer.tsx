@@ -23,7 +23,7 @@ const SERVICE_CITIES = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#4A4541] text-[#E6E1DA] pt-14 pb-8">
+    <footer className="bg-[#1E222B] text-[#E6E1DA] pt-14 pb-8">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         {/* Upper 5-Column Directory matching Interio Footer Geometry */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/25">
@@ -50,14 +50,14 @@ export const Footer: React.FC = () => {
                 <a
                   href={`tel:${COMPANY.contacts[0].phoneRaw}`}
                   aria-label="Call Venkatadri Industries"
-                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#FF5D55] hover:text-[#FF5D55] transition-colors"
+                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#C29A53] hover:text-[#E5C17B] transition-colors"
                 >
                   <Phone className="w-4 h-4" strokeWidth={1.5} />
                 </a>
                 <a
                   href={`mailto:${COMPANY.email}`}
                   aria-label="Email Venkatadri Industries"
-                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#FF5D55] hover:text-[#FF5D55] transition-colors"
+                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#C29A53] hover:text-[#E5C17B] transition-colors"
                 >
                   <Mail className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Google Business Profile"
-                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#FF5D55] hover:text-[#FF5D55] transition-colors"
+                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#C29A53] hover:text-[#E5C17B] transition-colors"
                 >
                   <MapPin className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
               href={COMPANY.address.googleMapsShareUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs text-white underline underline-offset-4 hover:text-[#FF5D55]"
+              className="inline-flex items-center gap-1 text-xs text-white underline underline-offset-4 hover:text-[#E5C17B]"
             >
               <span>Autonagar showroom directions</span>
               <ExternalLink className="w-3 h-3" strokeWidth={1.5} />

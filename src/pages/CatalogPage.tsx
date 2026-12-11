@@ -131,14 +131,14 @@ export const CatalogPage: React.FC = () => {
 
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex flex-wrap items-baseline justify-center gap-3">
-              <h1 className="text-3xl sm:text-[42px] font-medium text-[#4A4541] tracking-[-0.015em]">
+              <h1 className="text-3xl sm:text-[42px] font-medium text-[#1E222B] tracking-[-0.015em]">
                 {activeCategory ? activeCategory.name : 'All steel & sheet-metal furniture'}
               </h1>
-              <span className="text-sm text-[#78716A] tabular-nums">
+              <span className="text-sm text-[#5C626E] tabular-nums">
                 {filtered.length} Product{filtered.length === 1 ? '' : 's'}
               </span>
             </div>
-            <p className="text-sm text-[#78716A] mt-3 leading-relaxed">
+            <p className="text-sm text-[#5C626E] mt-3 leading-relaxed">
               {activeCategory
                 ? activeCategory.description
                 : 'Our engineered steel furniture range crafted with prime TATA, JSW, Jindal, and APL Apollo steel for schools, offices, industries, hospitals, and homes.'}
@@ -148,13 +148,13 @@ export const CatalogPage: React.FC = () => {
           {/* Exact Interio Centered Partitioned Sub-Category Bar */}
           <div className="mt-8 overflow-x-auto no-scrollbar">
             <div className="inline-flex min-w-full justify-start lg:justify-center">
-              <div className="inline-flex border border-[#C9C1B7] divide-x divide-[#C9C1B7]">
+              <div className="inline-flex border border-[#C4CBD5] divide-x divide-[#C4CBD5]">
                 <Link
                   to="/products"
                   className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
                     !slug
-                      ? 'bg-[#EFEAE2] text-[#4A4541] font-semibold'
-                      : 'bg-white text-[#4A4541] hover:bg-[#FAF8F5]'
+                      ? 'bg-[#EBECE7] text-[#1E222B] font-semibold'
+                      : 'bg-white text-[#1E222B] hover:bg-[#FAF8F5]'
                   }`}
                 >
                   All ({PRODUCTS.length})
@@ -165,8 +165,8 @@ export const CatalogPage: React.FC = () => {
                     to={`/category/${cat.slug}`}
                     className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
                       slug === cat.slug
-                        ? 'bg-[#EFEAE2] text-[#4A4541] font-semibold'
-                        : 'bg-white text-[#4A4541] hover:bg-[#FAF8F5]'
+                        ? 'bg-[#EBECE7] text-[#1E222B] font-semibold'
+                        : 'bg-white text-[#1E222B] hover:bg-[#FAF8F5]'
                     }`}
                   >
                     {cat.shortName}
@@ -179,19 +179,19 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {/* Exact Interio Horizontal Filter Bar matching Screenshot pdp_top.png */}
-      <div className="border-y border-[#E6E0D8] bg-white lg:sticky lg:top-[104px] z-20">
+      <div className="border-y border-[#E1E5EB] bg-white lg:sticky lg:top-[104px] z-20">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
-              className="inline-flex items-center gap-2 font-medium text-[#4A4541] hover:text-[#FF5D55] underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-2 font-medium text-[#1E222B] hover:text-[#082462] underline underline-offset-4 cursor-pointer"
             >
               <span>{showFilters ? 'Hide filters' : 'All filters'}</span>
               <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={1.6} />
             </button>
 
-            <span className="text-[#D8D1C7]">|</span>
+            <span className="text-[#D1D6DE]">|</span>
 
             <div className="flex flex-wrap items-center gap-1.5">
               {[
@@ -207,8 +207,8 @@ export const CatalogPage: React.FC = () => {
                   onClick={() => setSelectedMaterial(val)}
                   className={`px-2.5 py-1 border text-xs transition-colors ${
                     selectedMaterial === val
-                      ? 'border-[#4A4541] bg-[#F6F2EC] text-[#4A4541] font-semibold'
-                      : 'border-transparent text-[#78716A] hover:text-[#4A4541]'
+                      ? 'border-[#1E222B] bg-[#F6F4EF] text-[#1E222B] font-semibold'
+                      : 'border-transparent text-[#5C626E] hover:text-[#1E222B]'
                   }`}
                 >
                   {label}
@@ -219,13 +219,13 @@ export const CatalogPage: React.FC = () => {
 
           <div className="flex items-center gap-4">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#78716A] absolute left-0 top-1/2 -translate-y-1/2" strokeWidth={1.6} />
+              <Search className="w-3.5 h-3.5 text-[#5C626E] absolute left-0 top-1/2 -translate-y-1/2" strokeWidth={1.6} />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search SKU or size..."
-                className="w-44 sm:w-56 h-8 pl-5 pr-2 text-xs border-b border-[#C9C1B7] focus:border-[#FF5D55] outline-none bg-transparent text-[#4A4541]"
+                className="w-44 sm:w-56 h-8 pl-5 pr-2 text-xs border-b border-[#C4CBD5] focus:border-[#082462] outline-none bg-transparent text-[#1E222B]"
               />
             </div>
 
@@ -237,7 +237,7 @@ export const CatalogPage: React.FC = () => {
                   setSelectedMaterial('all');
                   setSearchTerm('');
                 }}
-                className="text-xs font-medium text-[#FF5D55] hover:underline inline-flex items-center gap-1"
+                className="text-xs font-medium text-[#082462] hover:underline inline-flex items-center gap-1"
               >
                 <X className="w-3 h-3" /> Reset
               </Link>
@@ -247,9 +247,9 @@ export const CatalogPage: React.FC = () => {
 
         {/* Expandable Sector Filter Drawer Strip */}
         {showFilters && (
-          <div className="border-t border-[#EFEAE3] bg-[#FAF8F5]">
+          <div className="border-t border-[#ECEEE2] bg-[#FAF8F5]">
             <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-medium text-[#78716A] mr-2">Application Sector:</span>
+              <span className="font-medium text-[#5C626E] mr-2">Application Sector:</span>
               {[
                 ['all', 'All Sectors'],
                 ['education', 'Schools & Colleges'],
@@ -265,8 +265,8 @@ export const CatalogPage: React.FC = () => {
                   onClick={() => setSelectedSector(val)}
                   className={`px-3 py-1 border transition-colors ${
                     selectedSector === val
-                      ? 'bg-[#4A4541] text-white border-[#4A4541]'
-                      : 'bg-white text-[#4A4541] border-[#D8D1C7] hover:border-[#FF5D55]'
+                      ? 'bg-[#1E222B] text-white border-[#1E222B]'
+                      : 'bg-white text-[#1E222B] border-[#D1D6DE] hover:border-[#082462]'
                   }`}
                 >
                   {label}
@@ -280,9 +280,9 @@ export const CatalogPage: React.FC = () => {
       {/* Exact Interio 3-Column Product Grid */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-10">
         {filtered.length === 0 ? (
-          <div className="border border-[#D8D1C7] bg-[#FAF8F5] p-12 text-center">
-            <h2 className="text-lg font-medium text-[#4A4541]">No matching models</h2>
-            <p className="text-sm text-[#78716A] mt-1">
+          <div className="border border-[#D1D6DE] bg-[#FAF8F5] p-12 text-center">
+            <h2 className="text-lg font-medium text-[#1E222B]">No matching models</h2>
+            <p className="text-sm text-[#5C626E] mt-1">
               Try clearing a material or sector filter, or contact us for custom sheet-metal fabrication.
             </p>
             <button
@@ -307,17 +307,17 @@ export const CatalogPage: React.FC = () => {
 
       {/* Category Procurement FAQ */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12">
-        <h2 className="text-xl font-medium text-[#4A4541] mb-4">
+        <h2 className="text-xl font-medium text-[#1E222B] mb-4">
           Procurement Questions — {activeCategory ? activeCategory.name : 'Complete Factory Catalog'}
         </h2>
-        <div className="border-t border-b border-[#D8D1C7] divide-y divide-[#D8D1C7]">
+        <div className="border-t border-b border-[#D1D6DE] divide-y divide-[#D1D6DE]">
           {categoryFaqs.map((faq) => (
             <details key={faq.q} open className="group py-4">
-              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-medium text-sm text-[#4A4541]">
+              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-medium text-sm text-[#1E222B]">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-4 h-4 text-[#5C626E] shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="text-xs sm:text-sm text-[#78716A] leading-relaxed mt-2.5 max-w-4xl">
+              <p className="text-xs sm:text-sm text-[#5C626E] leading-relaxed mt-2.5 max-w-4xl">
                 {faq.a}
               </p>
             </details>

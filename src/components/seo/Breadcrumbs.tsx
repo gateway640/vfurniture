@@ -20,8 +20,8 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   const linkColor =
     theme === 'dark'
       ? 'text-white/75 hover:text-white'
-      : 'text-[#78716A] hover:text-[#FF5D55]';
-  const currentColor = theme === 'dark' ? 'text-white' : 'text-[#4A4541]';
+      : 'text-[#5C626E] hover:text-[#082462]';
+  const currentColor = theme === 'dark' ? 'text-white' : 'text-[#1E222B]';
   const sepColor = theme === 'dark' ? 'text-white/45' : 'text-[#B5ADA3]';
 
   return (

@@ -22,22 +22,22 @@ export const TabbedCatalogExplorer: React.FC<TabbedCatalogExplorerProps> = ({ on
   const filteredProducts = PRODUCTS.filter((p) => p.category === activeTab).slice(0, 4);
 
   return (
-    <section className="py-14 lg:py-16 bg-[#F6F2EC]">
+    <section className="py-14 lg:py-16 bg-[#F6F4EF]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex items-end justify-between gap-4 mb-6">
-          <h2 className="text-[28px] sm:text-[34px] font-medium text-[#4A4541] tracking-[-0.015em]">
+          <h2 className="text-[28px] sm:text-[34px] font-medium text-[#1E222B] tracking-[-0.015em]">
             Curated for you
           </h2>
           <Link
             to={`/category/${activeTab}`}
-            className="text-[14px] font-medium text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] hover:border-[#FF5D55] pb-0.5 whitespace-nowrap"
+            className="text-[14px] font-medium text-[#1E222B] hover:text-[#082462] border-b border-[#1E222B] hover:border-[#082462] pb-0.5 whitespace-nowrap"
           >
             View all {activeCategory.shortName}
           </Link>
         </div>
 
         {/* Interio Partitioned Tab Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 border border-[#C9C1B7] divide-y sm:divide-y-0 sm:divide-x divide-[#C9C1B7] mb-8 max-w-4xl">
+        <div className="grid grid-cols-2 sm:grid-cols-5 border border-[#C4CBD5] divide-y sm:divide-y-0 sm:divide-x divide-[#C4CBD5] mb-8 max-w-4xl">
           {FEATURED_TABS.map((tab, idx) => {
             const isActive = idx === activeIdx;
             return (
@@ -46,8 +46,8 @@ export const TabbedCatalogExplorer: React.FC<TabbedCatalogExplorerProps> = ({ on
                 onClick={() => setActiveIdx(idx)}
                 className={`py-3.5 px-4 text-center text-[13px] font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-white text-[#4A4541] font-semibold'
-                    : 'bg-[#F6F2EC] text-[#78716A] hover:text-[#4A4541]'
+                    ? 'bg-white text-[#1E222B] font-semibold'
+                    : 'bg-[#F6F4EF] text-[#5C626E] hover:text-[#1E222B]'
                 }`}
               >
                 {tab.label}
@@ -57,10 +57,10 @@ export const TabbedCatalogExplorer: React.FC<TabbedCatalogExplorerProps> = ({ on
         </div>
 
         {/* 4-Up Clean Cards with Interio Short Coral Underline */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div key={activeTab} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-panel-enter">
           {filteredProducts.map((prod) => (
             <div key={prod.sku} className="group flex flex-col">
-              <Link to={`/product/${prod.slug}`} className="block aspect-[16/10] bg-white overflow-hidden">
+              <Link to={`/product/${prod.slug}`} className="relative block aspect-[16/10] bg-white overflow-hidden ring-1 ring-inset ring-[#E1E5EB] group-hover:ring-[#082462]/45 transition-all duration-300">
                 <img
                   src={prod.image}
                   alt={`${prod.sku} ${prod.name} — ${prod.materialGrade}`}
@@ -68,26 +68,39 @@ export const TabbedCatalogExplorer: React.FC<TabbedCatalogExplorerProps> = ({ on
                   height={225}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition-transform duration-300"
+                  className={`w-full h-full object-contain p-3 mix-blend-multiply transition-all duration-300 ${
+                    prod.hoverImage ? 'group-hover:opacity-0' : 'group-hover:scale-[1.04]'
+                  }`}
                 />
+                {prod.hoverImage && (
+                  <img
+                    src={prod.hoverImage}
+                    alt={`${prod.sku} ${prod.name} — detail and structural view`}
+                    width={480}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 scale-100 group-hover:scale-[1.04] transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                )}
               </Link>
               <div className="pt-3 flex-1 flex flex-col justify-between">
                 <div>
                   <Link
                     to={`/product/${prod.slug}`}
-                    className="text-[15px] font-medium text-[#4A4541] group-hover:text-[#FF5D55] transition-colors line-clamp-1"
+                    className="text-[15px] font-medium text-[#1E222B] group-hover:text-[#082462] transition-colors line-clamp-1"
                   >
                     {prod.name}
                   </Link>
-                  <span className="block w-7 h-[2px] bg-[#FF5D55] mt-1 mb-2" />
-                  <p className="text-xs text-[#78716A] line-clamp-2 leading-relaxed">
+                  <span className="block w-7 group-hover:w-16 h-[2px] bg-[#C29A53] mt-1 mb-2 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+                  <p className="text-xs text-[#5C626E] line-clamp-2 leading-relaxed">
                     {prod.sku} · {prod.gaugeSummary}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onQuickView(prod)}
-                  className="mt-2.5 self-start text-[12px] font-medium text-[#4A4541] hover:text-[#FF5D55] underline underline-offset-4 cursor-pointer"
+                  className="mt-2.5 self-start text-[12px] font-medium text-[#1E222B] hover:text-[#082462] underline underline-offset-4 cursor-pointer"
                 >
                   Quick specs
                 </button>
@@ -97,9 +110,9 @@ export const TabbedCatalogExplorer: React.FC<TabbedCatalogExplorerProps> = ({ on
         </div>
 
         {/* Bottom Progress Track */}
-        <div className="mt-10 max-w-3xl mx-auto h-[2px] bg-[#DFD8CE] overflow-hidden">
+        <div className="mt-10 max-w-3xl mx-auto h-[2px] bg-[#D8DCE3] overflow-hidden">
           <div
-            className="h-full bg-[#FF5D55] transition-all duration-300"
+            className="h-full bg-[#082462] transition-all duration-300"
             style={{
               width: `${100 / FEATURED_TABS.length}%`,
               marginLeft: `${(activeIdx * 100) / FEATURED_TABS.length}%`,

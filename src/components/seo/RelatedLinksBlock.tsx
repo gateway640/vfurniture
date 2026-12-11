@@ -42,19 +42,19 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
   return (
     <section
       aria-label={heading}
-      className="bg-[#F6F2EC] border-t border-[#E6E0D8] py-12"
+      className="bg-[#F6F4EF] border-t border-[#E1E5EB] py-12"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
-        <p className="text-xs font-medium text-[#FF5D55] mb-1">
+        <p className="text-xs font-medium text-[#082462] mb-1">
           Visakhapatnam &amp; Andhra Pradesh Directory
         </p>
-        <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight mb-7">
+        <h2 className="text-xl sm:text-2xl font-medium text-[#1E222B] tracking-tight mb-7">
           {heading}
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-[#D8D1C7] p-6">
-            <h3 className="text-sm font-semibold text-[#4A4541] pb-2.5 border-b border-[#E6E0D8] mb-4">
+          <div className="bg-white border border-[#D1D6DE] p-6">
+            <h3 className="text-sm font-semibold text-[#1E222B] pb-2.5 border-b border-[#E1E5EB] mb-4">
               Popular Searches in Vizag &amp; Visakhapatnam
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 list-none p-0 m-0">
@@ -62,9 +62,9 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#4A4541] hover:text-[#FF5D55] transition-colors"
+                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#1E222B] hover:text-[#082462] transition-colors"
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#FF5D55]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#082462]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -72,8 +72,8 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
             </ul>
           </div>
 
-          <div className="bg-white border border-[#D8D1C7] p-6">
-            <h3 className="text-sm font-semibold text-[#4A4541] pb-2.5 border-b border-[#E6E0D8] mb-4">
+          <div className="bg-white border border-[#D1D6DE] p-6">
+            <h3 className="text-sm font-semibold text-[#1E222B] pb-2.5 border-b border-[#E1E5EB] mb-4">
               Related Furniture Spaces &amp; Buying Guides
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 list-none p-0 m-0">
@@ -81,9 +81,9 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#4A4541] hover:text-[#FF5D55] transition-colors"
+                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#1E222B] hover:text-[#082462] transition-colors"
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#4A4541] group-hover:text-[#FF5D55]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#1E222B] group-hover:text-[#082462]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>

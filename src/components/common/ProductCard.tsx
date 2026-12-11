@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Plus } from 'lucide-react';
+import { Check, Eye, Plus } from 'lucide-react';
 import { ProductItem } from '../../data/products';
 import { useQuote } from '../../context/QuoteContext';
 import { getIndicativePrice } from '../../lib/seo/schemas';
@@ -31,21 +31,33 @@ function resolveSwatchHex(label: string, idx: number): string {
   for (const [key, hex] of Object.entries(SWATCH_COLORS)) {
     if (lower.includes(key)) return hex;
   }
-  return ['#4A4541', '#1F4B99', '#8C5B38'][idx % 3];
+  return ['#1E222B', '#1F4B99', '#8C5B38'][idx % 3];
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
   const { addItem } = useQuote();
+  const [selectedSwatchIdx, setSelectedSwatchIdx] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
+
   const indicativePrice = getIndicativePrice(product.sku);
+  const hoverImg = product.hoverImage || product.gallery?.[1];
+  const selectedFinish = product.finishOptions[selectedSwatchIdx] || product.finishOptions[0] || 'Standard';
+
+  const handleQuickAdd = () => {
+    addItem(product, 1, selectedFinish);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1400);
+  };
 
   return (
     <article className="group flex flex-col bg-transparent">
-      {/* Unbordered Warm Sand Interio Square Studio Canvas */}
-      <div className="relative aspect-square bg-[#F6F2EC] overflow-hidden flex items-center justify-center p-5">
+      {/* Studio Image Canvas with Seamless Hover Swap */}
+      <div className="relative aspect-square bg-[#F6F4EF] overflow-hidden ring-1 ring-inset ring-transparent group-hover:ring-[#082462]/35 transition-shadow duration-300">
         <Link
           to={`/product/${product.slug}`}
-          className="w-full h-full flex items-center justify-center"
+          className="relative w-full h-full flex items-center justify-center p-5"
         >
+          {/* Default Front Cutout Image */}
           <img
             src={product.image}
             alt={`${product.sku} ${product.name} — ${product.materialGrade}, ${product.dimensions}`}
@@ -53,22 +65,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
             height={480}
             loading="lazy"
             decoding="async"
-            className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
+            className={`max-h-full max-w-full object-contain mix-blend-multiply transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              hoverImg ? 'group-hover:opacity-0' : 'group-hover:scale-[1.04]'
+            }`}
           />
+
+          {/* Hover Lifestyle / Architectural Environment Image */}
+          {hoverImg && (
+            <img
+              src={hoverImg}
+              alt={`${product.sku} ${product.name} installed in a real architectural environment`}
+              width={720}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 scale-100 group-hover:scale-[1.03] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+          )}
         </Link>
 
-        {/* Top-left Interio-style subtle tag */}
-        <span className="absolute top-3 left-3 bg-[#E9E3D8] text-[#4A4541] text-[11px] font-medium px-2 py-0.5 rounded-[2px] font-mono">
+        {/* Subtle Top-left SKU Pill */}
+        <span className="absolute top-3 left-3 z-10 bg-[#EAECF0]/95 text-[#1E222B] text-[11px] font-medium px-2 py-0.5 rounded-[2px] font-mono group-hover:bg-white/95 group-hover:text-[#082462] group-hover:shadow-sm transition-all duration-300">
           {product.sku}
         </span>
 
-        {/* Bottom-right floating circular actions */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+        {/* Bottom-right floating tactile actions */}
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5">
           {onQuickView && (
             <button
               type="button"
               onClick={() => onQuickView(product)}
-              className="w-8 h-8 rounded-full bg-white text-[#4A4541] hover:text-[#FF5D55] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white text-[#1E222B] hover:text-[#082462] hover:-translate-y-0.5 active:scale-90 shadow-sm hover:shadow-md flex items-center justify-center transition-all duration-200 cursor-pointer"
               aria-label={`Quick view ${product.name}`}
               title="Quick specs"
             >
@@ -77,50 +104,75 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           )}
           <button
             type="button"
-            onClick={() => addItem(product, 1)}
-            className="w-8 h-8 rounded-full bg-white text-[#4A4541] hover:bg-[#FF5D55] hover:text-white shadow-sm flex items-center justify-center transition-colors cursor-pointer"
-            aria-label={`Add ${product.name} to quote list`}
-            title="Add to quote list"
+            onClick={handleQuickAdd}
+            className={`w-8 h-8 rounded-full shadow-sm hover:shadow-md flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-90 hover:-translate-y-0.5 ${
+              justAdded
+                ? 'bg-[#16A34A] text-white'
+                : 'bg-white text-[#1E222B] hover:bg-[#082462] hover:text-white'
+            }`}
+            aria-label={justAdded ? `Added ${product.name}` : `Add ${product.name} to quote list`}
+            title={justAdded ? 'Added to Quote List' : `Add ${selectedFinish} to Quote List`}
           >
-            <Plus className="w-4 h-4" strokeWidth={1.75} />
+            {justAdded ? (
+              <Check className="w-4 h-4" strokeWidth={2} />
+            ) : (
+              <Plus className="w-4 h-4" strokeWidth={1.75} />
+            )}
           </button>
         </div>
+
+        {/* Subtle bottom-left toast when quick-added */}
+        {justAdded && (
+          <span className="absolute bottom-3 left-3 z-10 bg-[#16A34A] text-white text-[11px] font-medium px-2.5 py-0.5 rounded-[2px] shadow-sm animate-panel-enter">
+            Added to BOQ
+          </span>
+        )}
       </div>
 
-      {/* Borderless Metadata Strip Underneath (Exact Interio PLP / Slider Match) */}
+      {/* Borderless Metadata Strip Underneath */}
       <div className="pt-3 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-3">
           <Link
             to={`/product/${product.slug}`}
-            className="text-[14px] font-medium text-[#4A4541] hover:text-[#FF5D55] transition-colors leading-snug line-clamp-2 flex-1"
+            className="text-[14px] font-medium text-[#1E222B] group-hover:text-[#082462] transition-colors duration-200 leading-snug line-clamp-2 flex-1"
           >
             {product.name}
           </Link>
-          <span className="text-[14px] font-semibold text-[#4A4541] tabular-nums shrink-0">
+          <span className="text-[14px] font-semibold text-[#1E222B] tabular-nums shrink-0">
             ₹{indicativePrice.toLocaleString('en-IN')}
           </span>
         </div>
 
         <div className="flex items-center justify-between gap-2 mt-1">
-          <p className="text-[12px] text-[#78716A] truncate">{product.gaugeSummary}</p>
-          <span className="text-[11px] font-medium text-[#FF5D55] whitespace-nowrap shrink-0">
+          <p className="text-[12px] text-[#5C626E] truncate">{product.gaugeSummary}</p>
+          <span className="text-[11px] font-medium text-[#082462] whitespace-nowrap shrink-0">
             Ex-Works Base
           </span>
         </div>
 
-        {/* Finish Swatches matching Interio PLP */}
+        {/* Interactive Finish Swatches */}
         {product.finishOptions.length > 0 && (
           <div className="mt-2.5 flex items-center gap-2">
-            {product.finishOptions.slice(0, 4).map((fin, i) => (
-              <span
-                key={fin}
-                title={fin}
-                className={`w-3.5 h-3.5 rounded-full inline-block border border-black/15 ${
-                  i === 0 ? 'ring-1 ring-offset-2 ring-[#4A4541]' : ''
-                }`}
-                style={{ backgroundColor: resolveSwatchHex(fin, i) }}
-              />
-            ))}
+            {product.finishOptions.slice(0, 4).map((fin, i) => {
+              const active = i === selectedSwatchIdx;
+              return (
+                <button
+                  key={fin}
+                  type="button"
+                  onClick={() => setSelectedSwatchIdx(i)}
+                  title={`Finish: ${fin}`}
+                  aria-label={`Select finish ${fin}`}
+                  aria-pressed={active}
+                  className={`w-3.5 h-3.5 rounded-full inline-block border border-black/20 transition-transform duration-150 hover:scale-115 cursor-pointer ${
+                    active ? 'ring-1 ring-offset-2 ring-[#1E222B] scale-105' : ''
+                  }`}
+                  style={{ backgroundColor: resolveSwatchHex(fin, i) }}
+                />
+              );
+            })}
+            <span className="text-[11px] text-[#5C626E] truncate ml-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              {selectedFinish}
+            </span>
           </div>
         )}
       </div>

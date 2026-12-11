@@ -30,6 +30,7 @@ export interface ProductItem {
   highlights: string[];
   specs: ProductSpecItem[];
   image: string;
+  hoverImage?: string;
   gallery?: string[];
   isBestSeller?: boolean;
   isFeatured?: boolean;
@@ -69,7 +70,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Surface Coating', value: 'Multi-Stage Anti-Corrosion Pre-Treatment + Powder Coating' },
     ],
     image: '/images/products/vef-001.jpg',
-    gallery: ['/images/products/vef-001.jpg', '/images/products/mvgr-student-bench-real.jpg'],
+    hoverImage: '/images/products/hover/vef-001-scene.jpg',
+    gallery: ['/images/products/vef-001.jpg', '/images/products/hover/vef-001-scene.jpg', '/images/products/mvgr-student-bench-real.jpg'],
     isBestSeller: true,
     isFeatured: true,
   },
@@ -100,6 +102,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Desk Top', value: '18 mm Pre-Laminated Particle Board (2 mm PVC Lipping)' },
     ],
     image: '/images/products/vef-002.jpg',
+    hoverImage: '/images/products/hover/vef-002-scene.jpg',
+    gallery: ['/images/products/vef-002.jpg', '/images/products/hover/vef-002-scene.jpg'],
   },
   {
     sku: 'VEF 003',
@@ -128,6 +132,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Storage', value: 'Under-desk steel book rack shelf' },
     ],
     image: '/images/products/vef-003.jpg',
+    hoverImage: '/images/products/hover/vef-003-scene.jpg',
+    gallery: ['/images/products/vef-003.jpg', '/images/products/hover/vef-003-scene.jpg'],
   },
   {
     sku: 'VEF 004',
@@ -155,6 +161,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Desktop', value: '18 mm Pre-Laminated Board with Rounded PVC Lipping' },
     ],
     image: '/images/products/vef-004.jpg',
+    hoverImage: '/images/products/hover/vef-004-scene.jpg',
+    gallery: ['/images/products/vef-004.jpg', '/images/products/hover/vef-004-scene.jpg'],
   },
   {
     sku: 'VEF 005',
@@ -183,6 +191,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Coating', value: 'Chemically Treated & Good Quality Powder Coated' },
     ],
     image: '/images/products/vef-005.jpg',
+    hoverImage: '/images/products/hover/vef-005-scene.jpg',
+    gallery: ['/images/products/vef-005.jpg', '/images/products/hover/vef-005-scene.jpg'],
     isBestSeller: true,
   },
   {
@@ -211,6 +221,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Top & Planks', value: '18 mm Frosty White PLB with 2 mm PVC Edge Lipping' },
     ],
     image: '/images/products/vef-006.jpg',
+    hoverImage: '/images/products/hover/vef-006-detail.jpg',
+    gallery: ['/images/products/vef-006.jpg', '/images/products/hover/vef-006-detail.jpg'],
   },
   {
     sku: 'VEF 007',
@@ -240,7 +252,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Chemically Treated + 40–60 Micron Electrostatic Powder Coating' },
     ],
     image: '/images/products/vef-007.jpg',
-    gallery: ['/images/products/vef-007.jpg', '/images/products/mvgr-student-bench-real.jpg'],
+    hoverImage: '/images/products/hover/vef-007-detail.jpg',
+    gallery: ['/images/products/vef-007.jpg', '/images/products/hover/vef-007-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -269,6 +282,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Storage Basket', value: '20G Laser-Perforated CRCA Tray' },
     ],
     image: '/images/products/vef-008.jpg',
+    hoverImage: '/images/products/hover/vef-008-detail.jpg',
+    gallery: ['/images/products/vef-008.jpg', '/images/products/hover/vef-008-detail.jpg'],
   },
   {
     sku: 'VEF 009',
@@ -296,6 +311,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Top & Chairs', value: '18 mm Rounded-Corner PLB Top & Contoured Chair Planks' },
     ],
     image: '/images/products/vef-009.jpg',
+    hoverImage: '/images/products/hover/vef-009-detail.jpg',
+    gallery: ['/images/products/vef-009.jpg', '/images/products/hover/vef-009-detail.jpg'],
   },
 
   // ===================== SEATING SYSTEMS / CHAIRS (VSS 001 - VSS 012) =====================
@@ -325,6 +342,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Upholstery', value: 'High-Density Foam + Breathable Fabric / Leatherette' },
     ],
     image: '/images/products/vss-001.jpg',
+    hoverImage: '/images/products/hover/vss-001-detail.jpg',
+    gallery: ['/images/products/vss-001.jpg', '/images/products/hover/vss-001-detail.jpg'],
   },
   {
     sku: 'VSS 002',
@@ -352,6 +371,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Backrest', value: 'Ergonomic Breathable Mesh / Polymer Back' },
     ],
     image: '/images/products/vss-002.jpg',
+    hoverImage: '/images/products/hover/vss-002-detail.jpg',
+    gallery: ['/images/products/vss-002.jpg', '/images/products/hover/vss-002-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -380,6 +401,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Coating', value: 'Anti-Corrosive Chemical Treatment + Powder Coating' },
     ],
     image: '/images/products/vss-003.jpg',
+    hoverImage: '/images/products/hover/vss-003-detail.jpg',
+    gallery: ['/images/products/vss-003.jpg', '/images/products/hover/vss-003-detail.jpg'],
   },
   {
     sku: 'VSS 004',
@@ -407,6 +430,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Base', value: 'Heavy-Duty Glass-Filled Nylon 5-Star with 50 mm Castors' },
     ],
     image: '/images/products/vss-004.jpg',
+    hoverImage: '/images/products/hover/vss-004-detail.jpg',
+    gallery: ['/images/products/vss-004.jpg', '/images/products/hover/vss-004-detail.jpg'],
   },
   {
     sku: 'VSS 005',
@@ -434,6 +459,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Backrest', value: 'Mid-Back Contoured Ergonomic Spine Support' },
     ],
     image: '/images/products/vss-005.jpg',
+    hoverImage: '/images/products/hover/vss-005-detail.jpg',
+    gallery: ['/images/products/vss-005.jpg', '/images/products/hover/vss-005-detail.jpg'],
   },
   {
     sku: 'VSS 006',
@@ -461,6 +488,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Lift & Base', value: 'Pneumatic Gas Lift + 5-Prong Swivel Castor Base' },
     ],
     image: '/images/products/vss-006.jpg',
+    hoverImage: '/images/products/hover/vss-006-detail.jpg',
+    gallery: ['/images/products/vss-006.jpg', '/images/products/hover/vss-006-detail.jpg'],
   },
   {
     sku: 'VSS 007',
@@ -489,6 +518,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Book Basket', value: 'Welded Steel Grid Basket Under Seat' },
     ],
     image: '/images/products/vss-007.jpg',
+    hoverImage: '/images/products/hover/vss-007-detail.jpg',
+    gallery: ['/images/products/vss-007.jpg', '/images/products/hover/vss-007-detail.jpg'],
   },
   {
     sku: 'VSS 008',
@@ -516,6 +547,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Writing Tablet', value: 'High-Density Polymer / 18 mm Laminated Board on Steel Pivot' },
     ],
     image: '/images/products/vss-008.jpg',
+    hoverImage: '/images/products/hover/vss-008-detail.jpg',
+    gallery: ['/images/products/vss-008.jpg', '/images/products/hover/vss-008-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -544,6 +577,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Writing Top', value: '18 mm PLB with 2 mm PVC Edge Band' },
     ],
     image: '/images/products/vss-009.jpg',
+    hoverImage: '/images/products/hover/vss-009-detail.jpg',
+    gallery: ['/images/products/vss-009.jpg', '/images/products/hover/vss-009-detail.jpg'],
   },
   {
     sku: 'VSS 010',
@@ -571,6 +606,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Seats', value: '18 Gauge Cold-Rolled Perforated Steel Shells' },
     ],
     image: '/images/products/vss-010.jpg',
+    hoverImage: '/images/products/hover/vss-010-detail.jpg',
+    gallery: ['/images/products/vss-010.jpg', '/images/products/hover/vss-010-detail.jpg'],
   },
   {
     sku: 'VSS 011',
@@ -598,6 +635,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Buffed Satin Stainless Steel with Floor Pads' },
     ],
     image: '/images/products/vss-011.jpg',
+    hoverImage: '/images/products/hover/vss-011-detail.jpg',
+    gallery: ['/images/products/vss-011.jpg', '/images/products/hover/vss-011-detail.jpg'],
   },
   {
     sku: 'VSS 012',
@@ -625,6 +664,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Beam & Arms', value: 'Heavy Box Beam + Cast/Tubular Armrests & Legs' },
     ],
     image: '/images/products/vss-012.jpg',
+    hoverImage: '/images/products/hover/vss-012-detail.jpg',
+    gallery: ['/images/products/vss-012.jpg', '/images/products/hover/vss-012-detail.jpg'],
     isFeatured: true,
   },
 
@@ -660,6 +701,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Chemically Treated + Electrostatic Powder Coated' },
     ],
     image: '/images/products/vof-001.jpg',
+    hoverImage: '/images/products/hover/vof-001-scene.jpg',
+    gallery: ['/images/products/vof-001.jpg', '/images/products/hover/vof-001-scene.jpg'],
     isBestSeller: true,
     isFeatured: true,
   },
@@ -690,6 +733,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Features', value: 'Internal Lockable Locker + Mirror Option + 3-Way Locking' },
     ],
     image: '/images/products/vof-002.jpg',
+    hoverImage: '/images/products/hover/vof-002-detail.jpg',
+    gallery: ['/images/products/vof-002.jpg', '/images/products/hover/vof-002-detail.jpg'],
   },
   {
     sku: 'VOF 003',
@@ -722,6 +767,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Coating', value: 'Chemically Treated & Good Quality Powder Coated' },
     ],
     image: '/images/products/vof-003.jpg',
+    hoverImage: '/images/products/hover/vof-003-detail.jpg',
+    gallery: ['/images/products/vof-003.jpg', '/images/products/hover/vof-003-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -753,6 +800,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Chemically Treated & Powder Coated for All Steel Components' },
     ],
     image: '/images/products/vof-004.jpg',
+    hoverImage: '/images/products/hover/vof-004-detail.jpg',
+    gallery: ['/images/products/vof-004.jpg', '/images/products/hover/vof-004-detail.jpg'],
   },
   {
     sku: 'VOF 005',
@@ -783,6 +832,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Installation', value: 'Complete Floor Track Leveling & Commissioning by Factory Team' },
     ],
     image: '/images/products/vof-005.jpg',
+    hoverImage: '/images/products/hover/vof-005-detail.jpg',
+    gallery: ['/images/products/vof-005.jpg', '/images/products/hover/vof-005-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -814,7 +865,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Storage Units', value: '2 Bottom Metal Storage Units with Shelves, Shutters, Lock & Handle' },
     ],
     image: '/images/products/vof-006.jpg',
-    gallery: ['/images/products/vof-006.jpg', '/images/hero/hero-office-workstation.jpg'],
+    hoverImage: '/images/hero/hero-office-workstation.jpg',
+    gallery: ['/images/products/vof-006.jpg', '/images/hero/hero-office-workstation.jpg', '/images/products/hover/vof-006-detail.jpg'],
     isBestSeller: true,
     isFeatured: true,
   },
@@ -847,6 +899,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Table Top', value: '18 mm ISI Pre-Laminated Particle Board with 2 mm PVC Edge Lipping' },
     ],
     image: '/images/products/vof-007.jpg',
+    hoverImage: '/images/products/hover/vof-007-detail.jpg',
+    gallery: ['/images/products/vof-007.jpg', '/images/products/hover/vof-007-detail.jpg'],
   },
   {
     sku: 'VOF 008',
@@ -877,6 +931,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Worktop', value: '18 mm ISI Pre-Laminated Particle Board + 2 mm PVC Edge Lipping' },
     ],
     image: '/images/products/vof-008.jpg',
+    hoverImage: '/images/products/hover/vof-008-detail.jpg',
+    gallery: ['/images/products/vof-008.jpg', '/images/products/hover/vof-008-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -908,7 +964,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Edge Finish', value: 'Pre-Laminated Particle Board with All-Round 2 mm PVC Edge Lipping' },
     ],
     image: '/images/products/vof-009.jpg',
-    gallery: ['/images/products/vof-009.jpg', '/images/products/junior-executive-table-t9.jpg'],
+    hoverImage: '/images/products/junior-executive-table-t9.jpg',
+    gallery: ['/images/products/vof-009.jpg', '/images/products/junior-executive-table-t9.jpg', '/images/products/hover/vof-009-detail.jpg'],
   },
   {
     sku: 'VOF 010',
@@ -937,6 +994,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Table Top', value: '25 mm Plywood + Dual-Side Sunmica Gumming + 2 mm PVC Lipping' },
     ],
     image: '/images/hero/hero-office-workstation.jpg',
+    hoverImage: '/images/products/hover/vof-010-detail.jpg',
+    gallery: ['/images/hero/hero-office-workstation.jpg', '/images/products/hover/vof-010-detail.jpg'],
   },
 
   // ===================== INDUSTRIAL FURNITURE (VIF 001 - VIF 009) =====================
@@ -969,6 +1028,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Hardware', value: '8 Corner Gusset Plates + Nut & Bolts + PVC Bottom Bushes' },
     ],
     image: '/images/products/vif-001.jpg',
+    hoverImage: '/images/products/hover/vif-001-detail.jpg',
+    gallery: ['/images/products/vif-001.jpg', '/images/products/hover/vif-001-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -997,6 +1058,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Chemical Pretreatment + DA Grey / Custom Powder Coat' },
     ],
     image: '/images/products/vif-002.jpg',
+    hoverImage: '/images/products/hover/vif-002-detail.jpg',
+    gallery: ['/images/products/vif-002.jpg', '/images/products/hover/vif-002-detail.jpg'],
   },
   {
     sku: 'VIF 003',
@@ -1025,6 +1088,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Coating', value: 'Chemically Treated + Powder Coated (40–60 Microns)' },
     ],
     image: '/images/products/vif-003.jpg',
+    hoverImage: '/images/products/hover/vif-003-detail.jpg',
+    gallery: ['/images/products/vif-003.jpg', '/images/products/hover/vif-003-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -1058,6 +1123,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Powder Coat', value: 'Chemically Treated + 40–50 Microns Coating + Height Adjusters' },
     ],
     image: '/images/products/vif-004.jpg',
+    hoverImage: '/images/products/hover/vif-004-detail.jpg',
+    gallery: ['/images/products/vif-004.jpg', '/images/products/hover/vif-004-detail.jpg'],
     isBestSeller: true,
     isFeatured: true,
   },
@@ -1091,7 +1158,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Leg Protection', value: 'Heavy PVC Bottom Bushes on All Table & Stool Legs' },
     ],
     image: '/images/products/vif-005.jpg',
-    gallery: ['/images/products/vif-005.jpg', '/images/products/ss-dining-table.jpg'],
+    hoverImage: '/images/products/ss-dining-table.jpg',
+    gallery: ['/images/products/vif-005.jpg', '/images/products/ss-dining-table.jpg', '/images/products/hover/vif-005-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -1121,6 +1189,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Accessories', value: 'Telescopic Channels for Keyboard + Top Cable Manager' },
     ],
     image: '/images/products/vif-006.jpg',
+    hoverImage: '/images/products/hover/vif-006-detail.jpg',
+    gallery: ['/images/products/vif-006.jpg', '/images/products/hover/vif-006-detail.jpg'],
   },
   {
     sku: 'VIF 007',
@@ -1150,7 +1220,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Finish', value: 'Chemically Treated + Quality Electrostatic Powder Coating' },
     ],
     image: '/images/products/vif-007.jpg',
-    gallery: ['/images/products/vif-007.jpg', '/images/products/library-book-stacks-real.jpg'],
+    hoverImage: '/images/products/library-book-stacks-real.jpg',
+    gallery: ['/images/products/vif-007.jpg', '/images/products/library-book-stacks-real.jpg', '/images/products/hover/vif-007-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -1181,6 +1252,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Color', value: 'DA Grey Powder Coat (Custom Colors Available)' },
     ],
     image: '/images/products/vif-008.jpg',
+    hoverImage: '/images/products/hover/vif-008-detail.jpg',
+    gallery: ['/images/products/vif-008.jpg', '/images/products/hover/vif-008-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -1212,6 +1285,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Powder Coating', value: 'Chemically Treated + 50–60 Microns Protective Coating' },
     ],
     image: '/images/products/vif-009.jpg',
+    hoverImage: '/images/products/hover/vif-009-detail.jpg',
+    gallery: ['/images/products/vif-009.jpg', '/images/products/hover/vif-009-detail.jpg'],
   },
 
   // ===================== RESIDENTIAL FURNITURE (VRF 001 - VRF 006) =====================
@@ -1241,6 +1316,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Security', value: '3-Way Main Lock + Dedicated Inner Safe Locker' },
     ],
     image: '/images/products/vrf-001.jpg',
+    hoverImage: '/images/products/hover/vrf-001-detail.jpg',
+    gallery: ['/images/products/vrf-001.jpg', '/images/products/hover/vrf-001-detail.jpg'],
     isBestSeller: true,
   },
   {
@@ -1269,6 +1346,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Material', value: '16G Tubular Steel Structure with Heavy Corner Brackets' },
     ],
     image: '/images/products/vrf-002.jpg',
+    hoverImage: '/images/products/hover/vrf-002-detail.jpg',
+    gallery: ['/images/products/vrf-002.jpg', '/images/products/hover/vrf-002-detail.jpg'],
   },
   {
     sku: 'VRF 003',
@@ -1296,6 +1375,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Hardware', value: 'Ebco Soft-Close Hinges & Telescopic Cutlery Channels' },
     ],
     image: '/images/products/vrf-003.jpg',
+    hoverImage: '/images/products/hover/vrf-003-detail.jpg',
+    gallery: ['/images/products/vrf-003.jpg', '/images/products/hover/vrf-003-detail.jpg'],
   },
   {
     sku: 'VRF 004',
@@ -1323,6 +1404,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Material', value: '20G / 22G Powder-Coated CRCA Steel' },
     ],
     image: '/images/products/vrf-004.jpg',
+    hoverImage: '/images/products/hover/vrf-004-detail.jpg',
+    gallery: ['/images/products/vrf-004.jpg', '/images/products/hover/vrf-004-detail.jpg'],
   },
   {
     sku: 'VRF 005',
@@ -1353,6 +1436,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Locking & Fixing', value: 'Godrej 2/3-Way Bolting System + Heavy-Duty Rayal Peg Wall Fixing' },
     ],
     image: '/images/products/vrf-005.jpg',
+    hoverImage: '/images/products/hover/vrf-005-detail.jpg',
+    gallery: ['/images/products/vrf-005.jpg', '/images/products/hover/vrf-005-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -1380,6 +1465,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Construction', value: 'Custom Wall-Fit 20G Multi-Bent CRCA / GI Modular Bays' },
     ],
     image: '/images/products/vrf-006.jpg',
+    hoverImage: '/images/products/hover/vrf-006-detail.jpg',
+    gallery: ['/images/products/vrf-006.jpg', '/images/products/hover/vrf-006-detail.jpg'],
   },
 
   // ===================== CUSTOMIZED, HOSPITAL & PHARMA (VCF 001 - VCF 008, VHF, VPH) =====================
@@ -1410,6 +1497,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Infill & Seal', value: 'Kraft Honeycomb / Mineral Wool Core + Perimeter Gasket' },
     ],
     image: '/images/products/vcf-001.jpg',
+    hoverImage: '/images/products/hover/vcf-001-detail.jpg',
+    gallery: ['/images/products/vcf-001.jpg', '/images/products/hover/vcf-001-detail.jpg'],
   },
   {
     sku: 'VCF 002',
@@ -1437,6 +1526,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Safety Features', value: '3-Point Latch Lock, Dual Baffled Vents & Earthing Lug' },
     ],
     image: '/images/products/vcf-002.jpg',
+    hoverImage: '/images/products/hover/vcf-002-detail.jpg',
+    gallery: ['/images/products/vcf-002.jpg', '/images/products/hover/vcf-002-detail.jpg'],
   },
   {
     sku: 'VCF 003',
@@ -1464,6 +1555,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Load Capacity', value: '60–80 kg Uniformly Distributed per Shelf' },
     ],
     image: '/images/products/vcf-003.jpg',
+    hoverImage: '/images/products/hover/vcf-003-detail.jpg',
+    gallery: ['/images/products/vcf-003.jpg', '/images/products/hover/vcf-003-detail.jpg'],
   },
   {
     sku: 'VCF 004',
@@ -1495,7 +1588,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Corners & Hardware', value: '10G Corner Plates + Hex Nut-Bolts + PVC Bushes / Castors' },
     ],
     image: '/images/products/vcf-004.jpg',
-    gallery: ['/images/products/vcf-004.jpg', '/images/products/hospital-patient-bed-real.jpg'],
+    hoverImage: '/images/products/hospital-patient-bed-real.jpg',
+    gallery: ['/images/products/vcf-004.jpg', '/images/products/hospital-patient-bed-real.jpg', '/images/products/hover/vcf-004-detail.jpg'],
     isBestSeller: true,
     isFeatured: true,
   },
@@ -1529,6 +1623,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Mattress Included', value: '1800 × 600 × 75 mm Branded Foam with Wipe-Clean Rexine Cover' },
     ],
     image: '/images/products/vcf-005.jpg',
+    hoverImage: '/images/products/hover/vcf-005-detail.jpg',
+    gallery: ['/images/products/vcf-005.jpg', '/images/products/hover/vcf-005-detail.jpg'],
   },
   {
     sku: 'VCF 006',
@@ -1558,6 +1654,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Cabinet & Legs', value: '20G Jindal GI Sheet Body + 1" × 1" × 16G GI Square Tube Legs' },
     ],
     image: '/images/products/vcf-006.jpg',
+    hoverImage: '/images/products/hover/vcf-006-detail.jpg',
+    gallery: ['/images/products/vcf-006.jpg', '/images/products/hover/vcf-006-detail.jpg'],
   },
   {
     sku: 'VHF 001',
@@ -1586,6 +1684,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Coating', value: 'Chemically Treated + Quality Powder Coating' },
     ],
     image: '/images/products/revolving-stool.jpg',
+    hoverImage: '/images/products/hover/vhf-001-detail.jpg',
+    gallery: ['/images/products/revolving-stool.jpg', '/images/products/hover/vhf-001-detail.jpg'],
   },
   {
     sku: 'VHF 002',
@@ -1613,6 +1713,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Structure', value: 'Chemically Treated & Powder-Coated Tubular Steel' },
     ],
     image: '/images/products/patient-couch.jpg',
+    hoverImage: '/images/products/hover/vhf-002-detail.jpg',
+    gallery: ['/images/products/patient-couch.jpg', '/images/products/hover/vhf-002-detail.jpg'],
   },
   {
     sku: 'VPH 001',
@@ -1641,6 +1743,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Utilities', value: 'Reagent Racks, Power Raceways & SS Sink Integration' },
     ],
     image: '/images/products/lab-work-table.jpg',
+    hoverImage: '/images/products/hover/vph-001-detail.jpg',
+    gallery: ['/images/products/lab-work-table.jpg', '/images/products/hover/vph-001-detail.jpg'],
     isFeatured: true,
   },
   {
@@ -1670,6 +1774,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Variants', value: 'Instrument Trolleys, Dressing Trolleys & Custom SS Trays' },
     ],
     image: '/images/products/ss-trolley.jpg',
+    hoverImage: '/images/products/hover/vph-002-detail.jpg',
+    gallery: ['/images/products/ss-trolley.jpg', '/images/products/hover/vph-002-detail.jpg'],
   },
   {
     sku: 'VCF 007',
@@ -1697,6 +1803,8 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Applications', value: 'Factory Security Gates, Exam Halls & Cleanroom Change Areas' },
     ],
     image: '/images/products/vif-004.jpg',
+    hoverImage: '/images/products/hover/vcf-007-detail.jpg',
+    gallery: ['/images/products/vif-004.jpg', '/images/products/hover/vcf-007-detail.jpg'],
   },
 ];
 

@@ -36,7 +36,7 @@ export const AboutPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <section className="relative bg-[#4A4541] text-white py-16 lg:py-24 overflow-hidden">
+      <section className="relative bg-[#1E222B] text-white py-16 lg:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-25">
           <img
             src="/images/hero/hero-office-workstation.jpg"
@@ -54,7 +54,7 @@ export const AboutPage: React.FC = () => {
             items={[{ name: 'Home', path: '/' }, { name: 'About Us' }]}
             className="mb-4"
           />
-          <p className="text-sm font-medium text-[#FF5D55]">About {COMPANY.firmName}</p>
+          <p className="text-sm font-medium text-[#E5C17B]">About {COMPANY.firmName}</p>
           <h1 className="text-3xl sm:text-5xl font-medium mt-2 max-w-3xl leading-[1.08] tracking-[-0.02em]">
             Designed for durability. Crafted with steel precision.
           </h1>
@@ -64,45 +64,45 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="bg-[#F6F2EC] border-b border-[#D8D1C7] sticky top-16 z-30">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium text-[#78716A]">
-          <a href="#story" className="hover:text-[#4A4541] whitespace-nowrap">Company story</a>
-          <a href="#philosophy" className="hover:text-[#4A4541] whitespace-nowrap">Core values</a>
-          <a href="#leadership" className="hover:text-[#4A4541] whitespace-nowrap">Leadership</a>
-          <a href="#certifications" className="hover:text-[#4A4541] whitespace-nowrap">Certifications & GST</a>
+      <div className="bg-[#F6F4EF] border-b border-[#D1D6DE] sticky top-16 z-30">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium text-[#5C626E]">
+          <a href="#story" className="hover:text-[#1E222B] whitespace-nowrap">Company story</a>
+          <a href="#philosophy" className="hover:text-[#1E222B] whitespace-nowrap">Core values</a>
+          <a href="#leadership" className="hover:text-[#1E222B] whitespace-nowrap">Leadership</a>
+          <a href="#certifications" className="hover:text-[#1E222B] whitespace-nowrap">Certifications & GST</a>
         </div>
       </div>
 
       <section id="story" className="py-16 lg:py-20 bg-white">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-[#78716A] leading-relaxed">
-            <p className="text-sm font-medium text-[#4A4541]">
+          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-[#5C626E] leading-relaxed">
+            <p className="text-sm font-medium text-[#1E222B]">
               Established {COMPANY.establishedYear} · {COMPANY.experienceYears} years management experience
             </p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] tracking-[-0.015em]">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] tracking-[-0.015em]">
               Sheet-metal manufacturing in Autonagar, Visakhapatnam
             </h2>
             <p>
-              Established in {COMPANY.establishedYear}, <strong className="font-medium text-[#4A4541]">{COMPANY.firmName}</strong> is a steel furniture manufacturing company committed to delivering high-quality, durable, and long-lasting furniture solutions. Backed by a management team with over <strong className="font-medium text-[#4A4541]">25 years of industry experience</strong>, we combine technical expertise, manufacturing excellence, and customer-focused service.
+              Established in {COMPANY.establishedYear}, <strong className="font-medium text-[#1E222B]">{COMPANY.firmName}</strong> is a steel furniture manufacturing company committed to delivering high-quality, durable, and long-lasting furniture solutions. Backed by a management team with over <strong className="font-medium text-[#1E222B]">25 years of industry experience</strong>, we combine technical expertise, manufacturing excellence, and customer-focused service.
             </p>
             <p>
-              Our manufacturing facility features a <strong className="font-medium text-[#4A4541]">10,000 sq. ft. covered production area</strong>, equipped with Bystronic Group DNE Laser Cutting, Japan&apos;s Amada CNC Press Brake, CNC Hollow Pipe Bending, and an in-house Powder Coating Plant—supported by skilled technicians.
+              Our manufacturing facility features a <strong className="font-medium text-[#1E222B]">10,000 sq. ft. covered production area</strong>, equipped with Bystronic Group DNE Laser Cutting, Japan&apos;s Amada CNC Press Brake, CNC Hollow Pipe Bending, and an in-house Powder Coating Plant—supported by skilled technicians.
             </p>
             <p>
-              At Venkatadri Industries, every product represents three essential values: <strong className="font-medium text-[#4A4541]">Durability, Quality, and Long Life</strong>. From selecting Tata Steel, JSW, Jindal, and APL Apollo raw materials to chemical anti-corrosion treatment and 40–60 micron powder finishing, we monitor every stage of fabrication.
+              At Venkatadri Industries, every product represents three essential values: <strong className="font-medium text-[#1E222B]">Durability, Quality, and Long Life</strong>. From selecting Tata Steel, JSW, Jindal, and APL Apollo raw materials to chemical anti-corrosion treatment and 40–60 micron powder finishing, we monitor every stage of fabrication.
             </p>
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-[#F6F2EC] rounded-[2px] border border-[#D8D1C7] p-6">
-              <Factory className="w-7 h-7 text-[#4A4541] mb-3" strokeWidth={1.5} />
-              <h3 className="text-lg font-medium text-[#4A4541]">10,000 sq. ft. CNC plant</h3>
-              <p className="text-xs sm:text-sm text-[#78716A] mt-1.5 leading-relaxed">
+            <div className="bg-[#F6F4EF] rounded-[2px] border border-[#D1D6DE] p-6">
+              <Factory className="w-7 h-7 text-[#1E222B] mb-3" strokeWidth={1.5} />
+              <h3 className="text-lg font-medium text-[#1E222B]">10,000 sq. ft. CNC plant</h3>
+              <p className="text-xs sm:text-sm text-[#5C626E] mt-1.5 leading-relaxed">
                 {COMPANY.address.full}
               </p>
               <Link
                 to="/machinery"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#4A4541] hover:text-[#FF5D55]"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#1E222B] hover:text-[#082462]"
               >
                 <span>Inspect plant & machinery</span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -115,26 +115,26 @@ export const AboutPage: React.FC = () => {
               height={400}
               loading="lazy"
               decoding="async"
-              className="rounded-[2px] border border-[#D8D1C7] w-full h-56 object-cover"
+              className="rounded-[2px] border border-[#D1D6DE] w-full h-56 object-cover"
             />
           </div>
         </div>
       </section>
 
-      <section id="philosophy" className="py-16 bg-[#F6F2EC]">
+      <section id="philosophy" className="py-16 bg-[#F6F4EF]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="text-sm font-medium text-[#78716A]">Design philosophy</p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mt-1 tracking-[-0.015em]">
+            <p className="text-sm font-medium text-[#5C626E]">Design philosophy</p>
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mt-1 tracking-[-0.015em]">
               Durability. Quality. Long life.
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {COMPANY.coreValues.map((v) => (
-              <div key={v.title} className="bg-white rounded-[2px] border border-[#D8D1C7] p-6">
-                <Award className="w-6 h-6 text-[#4A4541] mb-3" strokeWidth={1.5} />
-                <h3 className="text-lg font-medium text-[#4A4541]">{v.title}</h3>
-                <p className="text-sm text-[#78716A] mt-2 leading-relaxed">{v.description}</p>
+              <div key={v.title} className="bg-white rounded-[2px] border border-[#D1D6DE] p-6">
+                <Award className="w-6 h-6 text-[#1E222B] mb-3" strokeWidth={1.5} />
+                <h3 className="text-lg font-medium text-[#1E222B]">{v.title}</h3>
+                <p className="text-sm text-[#5C626E] mt-2 leading-relaxed">{v.description}</p>
               </div>
             ))}
           </div>
@@ -145,31 +145,31 @@ export const AboutPage: React.FC = () => {
 
       <section id="leadership" className="py-16 bg-white">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mb-6 tracking-[-0.015em]">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] mb-6 tracking-[-0.015em]">
             Management & key contacts
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {COMPANY.contacts.map((ct) => (
               <div
                 key={ct.phoneRaw}
-                className="rounded-[2px] border border-[#D8D1C7] bg-[#F6F2EC] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-[2px] border border-[#D1D6DE] bg-[#F6F4EF] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
-                  <p className="text-xs font-medium text-[#78716A]">{ct.role}</p>
-                  <h3 className="text-xl font-medium text-[#4A4541] mt-1">{ct.name}</h3>
-                  <p className="text-xs text-[#78716A] mt-1">{COMPANY.firmName}, Visakhapatnam</p>
+                  <p className="text-xs font-medium text-[#5C626E]">{ct.role}</p>
+                  <h3 className="text-xl font-medium text-[#1E222B] mt-1">{ct.name}</h3>
+                  <p className="text-xs text-[#5C626E] mt-1">{COMPANY.firmName}, Visakhapatnam</p>
                 </div>
                 <div className="space-y-2 text-sm tabular-nums">
                   <a
                     href={`tel:${ct.phoneRaw}`}
-                    className="flex items-center gap-2 font-medium text-[#4A4541] hover:text-[#FF5D55]"
+                    className="flex items-center gap-2 font-medium text-[#1E222B] hover:text-[#082462]"
                   >
                     <Phone className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                     <span>+91 {ct.phoneRaw}</span>
                   </a>
                   <a
                     href={`mailto:${COMPANY.email}`}
-                    className="flex items-center gap-2 text-xs text-[#78716A] hover:text-[#4A4541]"
+                    className="flex items-center gap-2 text-xs text-[#5C626E] hover:text-[#1E222B]"
                   >
                     <Mail className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                     <span>{COMPANY.email}</span>
@@ -181,19 +181,19 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="certifications" className="py-16 bg-[#F6F2EC]">
+      <section id="certifications" className="py-16 bg-[#F6F4EF]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <div className="flex items-center gap-2 mb-6">
-            <ShieldCheck className="w-5 h-5 text-[#4A4541]" strokeWidth={1.5} />
-            <h2 className="text-2xl font-medium text-[#4A4541]">
+            <ShieldCheck className="w-5 h-5 text-[#1E222B]" strokeWidth={1.5} />
+            <h2 className="text-2xl font-medium text-[#1E222B]">
               Registrations & quality certifications
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {COMPANY.certifications.map((cert) => (
-              <div key={cert.code} className="bg-white rounded-[2px] border border-[#D8D1C7] p-4">
-                <span className="font-mono text-xs font-medium text-[#4A4541]">{cert.label}</span>
-                <p className="text-xs text-[#78716A] mt-1">{cert.value}</p>
+              <div key={cert.code} className="bg-white rounded-[2px] border border-[#D1D6DE] p-4">
+                <span className="font-mono text-xs font-medium text-[#1E222B]">{cert.label}</span>
+                <p className="text-xs text-[#5C626E] mt-1">{cert.value}</p>
               </div>
             ))}
           </div>
