@@ -34,6 +34,7 @@ function buildSeoHeadBlock(head) {
   const canonical = escapeHtmlAttr(head.canonical);
   const ogType = escapeHtmlAttr(head.ogType || 'website');
   const ogImage = escapeHtmlAttr(head.ogImage || 'https://www.vfurniture.in/images/hero/hero-office-workstation.jpg');
+  const ogImageAlt = escapeHtmlAttr(head.ogImageAlt || head.title);
 
   const lines = [
     `<title>${title}</title>`,
@@ -47,10 +48,12 @@ function buildSeoHeadBlock(head) {
     `    <meta property="og:type" content="${ogType}" />`,
     `    <meta property="og:url" content="${canonical}" />`,
     `    <meta property="og:image" content="${ogImage}" />`,
+    `    <meta property="og:image:alt" content="${ogImageAlt}" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${escapeHtmlAttr(head.title)}" />`,
     `    <meta name="twitter:description" content="${description}" />`,
     `    <meta name="twitter:image" content="${ogImage}" />`,
+    `    <meta name="twitter:image:alt" content="${ogImageAlt}" />`,
   ];
 
   if (Array.isArray(head.schemas)) {
@@ -67,18 +70,29 @@ function buildSeoHeadBlock(head) {
 function generateSitemapXml(siteUrl, routes) {
   const base = siteUrl.replace(/\/+$/, '');
   const urls = routes
-    .map(
-      (r) => `  <url>
+    .map((r) => {
+      const imageTags = Array.isArray(r.images)
+        ? r.images
+            .map(
+              (img) => `    <image:image>
+      <image:loc>${escapeHtmlText(img.loc)}</image:loc>
+      <image:title>${escapeHtmlText(img.title)}</image:title>
+    </image:image>`
+            )
+            .join('\n')
+        : '';
+      return `  <url>
     <loc>${escapeHtmlText(r.path === '/' ? `${base}/` : `${base}${r.path}`)}</loc>
     <lastmod>${r.lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
-  </url>`
-    )
+    <priority>${r.priority}</priority>${imageTags ? `\n${imageTags}` : ''}
+  </url>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `;

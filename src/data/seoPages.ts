@@ -736,7 +736,7 @@ export const BUYING_GUIDES: BuyingGuideArticle[] = [
     h1: 'SS 316 Pharmaceutical Cleanroom & Hospital Ward Furniture Standards for Andhra Pradesh',
     summary:
       'Formulation zones in Parawada Pharma City, Atchutapuram, and Vizianagaram hospitals demand crevice-free stainless steel surfaces and 14-gauge ward beds built to strict sanitation practices.',
-    heroImage: '/images/products/vph-002.jpg',
+    heroImage: '/images/products/hover/vph-002-scene.jpg',
     sections: [
       {
         heading: 'Why Crevice-Free SS 316 Weld Quality Matters in Cleanrooms',

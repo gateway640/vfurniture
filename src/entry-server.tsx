@@ -17,18 +17,50 @@ import {
 
 export { SITE_URL };
 
+export interface SitemapImageEntry {
+  loc: string;
+  title: string;
+}
+
 export interface PrerenderRouteEntry {
   path: string;
   lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: string;
+  images?: SitemapImageEntry[];
 }
 
 export function getAllPrerenderRoutes(): PrerenderRouteEntry[] {
   const today = new Date().toISOString().slice(0, 10);
   const routes: PrerenderRouteEntry[] = [
-    { path: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
-    { path: '/products', lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    {
+      path: '/',
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '1.0',
+      images: [
+        {
+          loc: `${SITE_URL}/images/hero/hero-office-workstation.jpg`,
+          title: 'Venkatadri Industries modular office & institutional steel furniture factory showroom in Visakhapatnam',
+        },
+        {
+          loc: `${SITE_URL}/images/machinery/dne-laser-cutting.jpg`,
+          title: 'Bystronic Swiss CNC fiber laser steel sheet cutting at IDA Autonagar Gajuwaka',
+        },
+      ],
+    },
+    {
+      path: '/products',
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.9',
+      images: [
+        {
+          loc: `${SITE_URL}/images/products/vof-006.jpg`,
+          title: 'Complete 57-model steel furniture catalog by Venkatadri Industries Vizag',
+        },
+      ],
+    },
     { path: '/business', lastmod: today, changefreq: 'monthly', priority: '0.9' },
     { path: '/guides', lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { path: '/about', lastmod: today, changefreq: 'monthly', priority: '0.7' },
@@ -53,6 +85,12 @@ export function getAllPrerenderRoutes(): PrerenderRouteEntry[] {
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.85',
+      images: [
+        {
+          loc: `${SITE_URL}${cat.heroImage}`,
+          title: `${cat.name} in Visakhapatnam — Venkatadri Industries`,
+        },
+      ],
     });
   });
 
@@ -75,11 +113,24 @@ export function getAllPrerenderRoutes(): PrerenderRouteEntry[] {
   });
 
   PRODUCTS.forEach((prod) => {
+    const prodImgs: SitemapImageEntry[] = [
+      {
+        loc: `${SITE_URL}${prod.image}`,
+        title: `${prod.name} (${prod.sku}) — ${prod.materialGrade}`,
+      },
+    ];
+    if (prod.hoverImage) {
+      prodImgs.push({
+        loc: `${SITE_URL}${prod.hoverImage}`,
+        title: `${prod.name} (${prod.sku}) architectural room installation in Visakhapatnam`,
+      });
+    }
     routes.push({
       path: `/product/${prod.slug}`,
       lastmod: today,
       changefreq: 'monthly',
       priority: '0.8',
+      images: prodImgs,
     });
   });
 
@@ -89,6 +140,12 @@ export function getAllPrerenderRoutes(): PrerenderRouteEntry[] {
       lastmod: guide.publishedAt,
       changefreq: 'monthly',
       priority: '0.8',
+      images: [
+        {
+          loc: `${SITE_URL}${guide.heroImage}`,
+          title: guide.h1,
+        },
+      ],
     });
   });
 

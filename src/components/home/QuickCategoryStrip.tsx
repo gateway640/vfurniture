@@ -47,10 +47,10 @@ const HELP_GROUPS = [
     id: 'hospital-pharma',
     label: 'Hospital & Pharma',
     tiles: [
-      { title: 'Pharma Lab Tables', to: '/product/vph-001', image: '/images/products/vph-001.jpg' },
+      { title: 'Pharma Lab Tables', to: '/product/vph-001', image: '/images/products/lab-work-table.jpg' },
       { title: 'Patient Beds & Cots', to: '/product/vcf-004', image: '/images/products/vcf-004.jpg' },
       { title: 'SS 304 Bedside Lockers', to: '/product/vcf-006', image: '/images/products/vcf-006.jpg' },
-      { title: 'Cleanroom SS Trolleys', to: '/product/vph-002', image: '/images/products/vph-002.jpg' },
+      { title: 'Cleanroom SS Trolleys', to: '/product/vph-002', image: '/images/products/ss-trolley.jpg' },
     ],
   },
   {

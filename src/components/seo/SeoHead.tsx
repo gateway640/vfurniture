@@ -28,11 +28,13 @@ export const SeoHead: React.FC<SeoPayload> = ({
   canonical,
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt,
   robots = 'index, follow',
   schemas = [],
 }) => {
   const collector = useHeadCollector();
   const absoluteOgImage = toAbsoluteImageUrl(ogImage);
+  const resolvedOgImageAlt = ogImageAlt || title;
 
   // Synchronously populate SSR collector during static pre-rendering
   if (collector) {
@@ -42,6 +44,7 @@ export const SeoHead: React.FC<SeoPayload> = ({
       canonical,
       ogType,
       ogImage: absoluteOgImage,
+      ogImageAlt: resolvedOgImageAlt,
       robots,
       schemas,
     };
@@ -60,11 +63,13 @@ export const SeoHead: React.FC<SeoPayload> = ({
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', absoluteOgImage);
+    upsertMeta('property', 'og:image:alt', resolvedOgImageAlt);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', absoluteOgImage);
+    upsertMeta('name', 'twitter:image:alt', resolvedOgImageAlt);
 
     const existingSchemas = document.head.querySelectorAll('script[data-seo-schema="true"]');
     existingSchemas.forEach((node) => node.remove());
@@ -76,7 +81,7 @@ export const SeoHead: React.FC<SeoPayload> = ({
       script.textContent = JSON.stringify(schemaObj);
       document.head.appendChild(script);
     });
-  }, [title, description, canonical, ogType, absoluteOgImage, robots, schemas]);
+  }, [title, description, canonical, ogType, absoluteOgImage, resolvedOgImageAlt, robots, schemas]);
 
   return null;
 };

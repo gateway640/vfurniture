@@ -106,13 +106,14 @@ export const ProductDetailPage: React.FC = () => {
   )}`;
 
   return (
-    <div className="bg-[#FAF8F5]">
+    <div className="bg-[#F6F4EF]">
       <SeoHead
         title={productMeta.title}
         description={productMeta.description}
         canonical={productMeta.canonical}
         ogType="product"
         ogImage={productMeta.ogImage}
+        ogImageAlt={productMeta.ogImageAlt}
         schemas={productSchemas}
       />
 

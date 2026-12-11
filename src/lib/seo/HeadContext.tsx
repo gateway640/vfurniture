@@ -6,6 +6,7 @@ export interface SeoPayload {
   canonical: string;
   ogType?: 'website' | 'product' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   robots?: string;
   schemas?: Record<string, unknown>[];
 }

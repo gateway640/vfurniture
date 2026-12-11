@@ -1,16 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.vfurniture.in/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/hero/hero-office-workstation.jpg</image:loc>
+      <image:title>Venkatadri Industries modular office &amp; institutional steel furniture factory showroom in Visakhapatnam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/machinery/dne-laser-cutting.jpg</image:loc>
+      <image:title>Bystronic Swiss CNC fiber laser steel sheet cutting at IDA Autonagar Gajuwaka</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/products</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-006.jpg</image:loc>
+      <image:title>Complete 57-model steel furniture catalog by Venkatadri Industries Vizag</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/business</loc>
@@ -95,42 +108,70 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-001.jpg</image:loc>
+      <image:title>Educational Furniture in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/seating</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-002.jpg</image:loc>
+      <image:title>Seating Systems &amp; Chairs in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/office</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-006.jpg</image:loc>
+      <image:title>Office &amp; Workspace Furniture in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/industrial</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-003.jpg</image:loc>
+      <image:title>Industrial &amp; Warehouse Furniture in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/hospital-pharma</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-004.jpg</image:loc>
+      <image:title>Hospital &amp; Pharma Lab Systems in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/residential</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-001.jpg</image:loc>
+      <image:title>Residential &amp; Home Modular in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/category/customized</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-002.jpg</image:loc>
+      <image:title>Customized &amp; Specialized Steel in Visakhapatnam — Venkatadri Industries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/shop-by-space/educational-campuses</loc>
@@ -197,371 +238,847 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-001.jpg</image:loc>
+      <image:title>Student Modesty Bench (VEF 001) — Prime Galvanized Steel + ISI PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-001-scene.jpg</image:loc>
+      <image:title>Student Modesty Bench (VEF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-002.jpg</image:loc>
+      <image:title>Student Bench with Perforated Chairs (VEF 002) — CRCA / GI Tubular + Perforated Seat</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-002-scene.jpg</image:loc>
+      <image:title>Student Bench with Perforated Chairs (VEF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-003.jpg</image:loc>
+      <image:title>Student Bench with Round Pipe (VEF 003) — APL Apollo Round ERW Pipe + PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-003-scene.jpg</image:loc>
+      <image:title>Student Bench with Round Pipe (VEF 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-004.jpg</image:loc>
+      <image:title>Student Single Seat Bench (VEF 004) — Galvanized Tube + PLB Top</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-004-scene.jpg</image:loc>
+      <image:title>Student Single Seat Bench (VEF 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-005.jpg</image:loc>
+      <image:title>Student Desk cum Commercial Bench (VEF 005) — Prime GI Tube + Sheet Metal / PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-005-scene.jpg</image:loc>
+      <image:title>Student Desk cum Commercial Bench (VEF 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-006.jpg</image:loc>
+      <image:title>Student Desk cum Premium Bench (VEF 006) — Galvanized Square Tube + Frosty White PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-006-scene.jpg</image:loc>
+      <image:title>Student Desk cum Premium Bench (VEF 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-007</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-007.jpg</image:loc>
+      <image:title>Student Metal Bench (All-Steel Branded) (VEF 007) — 100% Galvanized Steel (GI) + Custom Laser Emblem</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-007-scene.jpg</image:loc>
+      <image:title>Student Metal Bench (All-Steel Branded) (VEF 007) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-008</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-008.jpg</image:loc>
+      <image:title>Student "Z" Bench (VEF 008) — Heavy Box-Section Steel + Designer Laminate/ABS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-008-scene.jpg</image:loc>
+      <image:title>Student "Z" Bench (VEF 008) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vef-009</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-009.jpg</image:loc>
+      <image:title>Student Stem Bench (VEF 009) — Heavy-Duty T-Stem Steel Frame + Rounded PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vef-009-scene.jpg</image:loc>
+      <image:title>Student Stem Bench (VEF 009) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-001.jpg</image:loc>
+      <image:title>Lowback Visitor Chair (VSS 001) — 16G Cantilever Tubular Steel + Moulded Cushion</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-001-scene.jpg</image:loc>
+      <image:title>Lowback Visitor Chair (VSS 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-002.jpg</image:loc>
+      <image:title>Medium Back Visitor Chair (VSS 002) — Chrome Cantilever Frame + Breathable Mesh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-002-scene.jpg</image:loc>
+      <image:title>Medium Back Visitor Chair (VSS 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-003.jpg</image:loc>
+      <image:title>Perforated Visitor Chair (VSS 003) — All-Steel 18G Perforated CRCA + 16G Tube</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-003-scene.jpg</image:loc>
+      <image:title>Perforated Visitor Chair (VSS 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-004.jpg</image:loc>
+      <image:title>Lowback Revolving Chair (VSS 004) — Pneumatic Gas Lift + Nylon 5-Star Base</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-004-scene.jpg</image:loc>
+      <image:title>Lowback Revolving Chair (VSS 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-005.jpg</image:loc>
+      <image:title>Medium Revolving Chair (VSS 005) — Chrome 5-Star Steel Base + Contoured Spine Back</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-005-scene.jpg</image:loc>
+      <image:title>Medium Revolving Chair (VSS 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-006.jpg</image:loc>
+      <image:title>Perforated Revolving Chair (VSS 006) — 18G Perforated CRCA Shell + Pneumatic Swivel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-006-scene.jpg</image:loc>
+      <image:title>Perforated Revolving Chair (VSS 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-007</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-007.jpg</image:loc>
+      <image:title>Lowback Full Writing Plank Chair (VSS 007) — 16G Sled Frame + Under-Seat Wire Basket + Cushion</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-007-scene.jpg</image:loc>
+      <image:title>Lowback Full Writing Plank Chair (VSS 007) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-008</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-008.jpg</image:loc>
+      <image:title>Student Writing Pad Chair (VSS 008) — 16G 4-Legged Steel Frame + Foldable Pad</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-008-scene.jpg</image:loc>
+      <image:title>Student Writing Pad Chair (VSS 008) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-009</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-009.jpg</image:loc>
+      <image:title>Perfo Full Writing Plank Chair (VSS 009) — 18G Perforated Steel + 16G Tube + PLB Plank</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-009-scene.jpg</image:loc>
+      <image:title>Perfo Full Writing Plank Chair (VSS 009) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-010</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-010.jpg</image:loc>
+      <image:title>3-Seater Tandem (VSS 010) — 14G Heavy Beam + 18G Perforated Steel Seats</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-010-scene.jpg</image:loc>
+      <image:title>3-Seater Tandem (VSS 010) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-011</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-011.jpg</image:loc>
+      <image:title>SS Seater Tandem (Stainless Steel Bench) (VSS 011) — Stainless Steel 304 / 316 Satin Finish</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-011-scene.jpg</image:loc>
+      <image:title>SS Seater Tandem (Stainless Steel Bench) (VSS 011) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vss-012</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vss-012.jpg</image:loc>
+      <image:title>SS / Powder Coated Airport Sofa (VSS 012) — 1.5 mm Perforated Steel / SS + Chrome Arms</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vss-012-scene.jpg</image:loc>
+      <image:title>SS / Powder Coated Airport Sofa (VSS 012) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-001.jpg</image:loc>
+      <image:title>Plain Store Well (Office Plain Almirah) (VOF 001) — Prime 20 Gauge CRCA / GI Sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-001-scene.jpg</image:loc>
+      <image:title>Plain Store Well (Office Plain Almirah) (VOF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-002.jpg</image:loc>
+      <image:title>Locker Store Well (VOF 002) — Prime 20 Gauge CRCA / GI Sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-002-scene.jpg</image:loc>
+      <image:title>Locker Store Well (VOF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-003.jpg</image:loc>
+      <image:title>Glass Store Well (Gain Pro Storage Model) (VOF 003) — 20G Prime Galvanized Sheet + 4 mm Clear Glass</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-003-scene.jpg</image:loc>
+      <image:title>Glass Store Well (Gain Pro Storage Model) (VOF 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-004.jpg</image:loc>
+      <image:title>Book Case (4-Glass Door Steel Cabinet) (VOF 004) — 22G Prime CRCA / GI Sheet + Glass Shutters</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-004-scene.jpg</image:loc>
+      <image:title>Book Case (4-Glass Door Steel Cabinet) (VOF 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-005.jpg</image:loc>
+      <image:title>Movable Compactor (High-Density Mobile Storage) (VOF 005) — Heavy CRCA / GI Modules + Floor Track System</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-005-scene.jpg</image:loc>
+      <image:title>Movable Compactor (High-Density Mobile Storage) (VOF 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-006.jpg</image:loc>
+      <image:title>Modular Work Station (Work Bench with Storage) (VOF 006) — 16G GI Frame + 50 mm Aluminium Profile + 25 mm Greenlam PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-006-scene.jpg</image:loc>
+      <image:title>Modular Work Station (Work Bench with Storage) (VOF 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-007</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-007.jpg</image:loc>
+      <image:title>Study Table (3'×2' Single Drawer) (VOF 007) — 18G Square Tube + 18 mm ISI PLB Top</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-007-scene.jpg</image:loc>
+      <image:title>Study Table (3'×2' Single Drawer) (VOF 007) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-008</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-008.jpg</image:loc>
+      <image:title>Office Table (T8 Model 3-Drawer) (VOF 008) — 16G Round Tube + C-Channel + 18 mm ISI PLB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-008-scene.jpg</image:loc>
+      <image:title>Office Table (T8 Model 3-Drawer) (VOF 008) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-009</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-009.jpg</image:loc>
+      <image:title>Executive Table (T9 Double-Pedestal) (VOF 009) — 16G MS Round Tube + Dual Storage + PLB Top</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-009-scene.jpg</image:loc>
+      <image:title>Executive Table (T9 Double-Pedestal) (VOF 009) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vof-010</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/hero/hero-office-workstation.jpg</image:loc>
+      <image:title>16-Seater Conference Table (Modular Boardroom) (VOF 010) — 18G Prime GI Multi-Bent Base + 25 mm Plywood &amp; Sunmica</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vof-010-scene.jpg</image:loc>
+      <image:title>16-Seater Conference Table (Modular Boardroom) (VOF 010) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-001.jpg</image:loc>
+      <image:title>Slotted Angular Rack (5-Panel Jindal GI) (VIF 001) — 20G Jindal Galvanized Panels + 38×38×2 mm Angles</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-001-scene.jpg</image:loc>
+      <image:title>Slotted Angular Rack (5-Panel Jindal GI) (VIF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-002.jpg</image:loc>
+      <image:title>Pigeon Store Rack (Multi-Bin Industrial Rack) (VIF 002) — 20G / 18G Prime CRCA &amp; GI Compartments</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-002-scene.jpg</image:loc>
+      <image:title>Pigeon Store Rack (Multi-Bin Industrial Rack) (VIF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-003.jpg</image:loc>
+      <image:title>Heavy Duty Rack (Multi-Bent Pallet &amp; Store Rack) (VIF 003) — 50×25×16G GI Rectangular Frame + 16G GI Panels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-003-scene.jpg</image:loc>
+      <image:title>Heavy Duty Rack (Multi-Bent Pallet &amp; Store Rack) (VIF 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-004.jpg</image:loc>
+      <image:title>Personal Lockers (15 / 18 Door Industrial PLU) (VIF 004) — 20G Prime Quality Jindal Galvanized Sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-004-scene.jpg</image:loc>
+      <image:title>Personal Lockers (15 / 18 Door Industrial PLU) (VIF 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-005.jpg</image:loc>
+      <image:title>Canteen Dining Table (8-Seater SS / MS) (VIF 005) — JSW SS 316 Grade (or Powder-Coated MS Base + SS Top)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-005-scene.jpg</image:loc>
+      <image:title>Canteen Dining Table (8-Seater SS / MS) (VIF 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-006.jpg</image:loc>
+      <image:title>Computer Table (Small Compact Model) (VIF 006) — 18 mm ISI PLB + Ebco Telescopic Channels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-006-scene.jpg</image:loc>
+      <image:title>Computer Table (Small Compact Model) (VIF 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-007</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-007.jpg</image:loc>
+      <image:title>Library Book Stacks (Double-Faced with Side Panels) (VIF 007) — 18G GI Poles + 20G GI Panels &amp; Book Stoppers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-007-scene.jpg</image:loc>
+      <image:title>Library Book Stacks (Double-Faced with Side Panels) (VIF 007) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-008</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-008.jpg</image:loc>
+      <image:title>Two-Tier Hostel Bunk Bed (VIF 008) — 16G Square Tubes + 18G GI Bed Plank + 14G Gussets</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-008-scene.jpg</image:loc>
+      <image:title>Two-Tier Hostel Bunk Bed (VIF 008) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vif-009</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-009.jpg</image:loc>
+      <image:title>Single Iron Cot (Hostel &amp; Residential) (VIF 009) — 14G Round Pipe Head/Foot + 18G Multi-Bend GI Plank</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vif-009-scene.jpg</image:loc>
+      <image:title>Single Iron Cot (Hostel &amp; Residential) (VIF 009) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-001.jpg</image:loc>
+      <image:title>Wardrobe Store Well (Steel Home Almirah) (VRF 001) — Prime 20 Gauge CRCA / GI Steel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-001-scene.jpg</image:loc>
+      <image:title>Wardrobe Store Well (Steel Home Almirah) (VRF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-002.jpg</image:loc>
+      <image:title>King / Queen Size Steel Bed (VRF 002) — 16G Heavy Tubular Steel + Optional Storage</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-002-scene.jpg</image:loc>
+      <image:title>King / Queen Size Steel Bed (VRF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-003.jpg</image:loc>
+      <image:title>Kitchen Modular Steel Cabinets (VRF 003) — Galvanized / SS 304 Carcass + Soft-Close Hardware</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-003-scene.jpg</image:loc>
+      <image:title>Kitchen Modular Steel Cabinets (VRF 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-004.jpg</image:loc>
+      <image:title>Wall-Mount Steel Shoe Rack (VRF 004) — 20G / 22G CRCA Steel + Tip-Out Drawers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-004-scene.jpg</image:loc>
+      <image:title>Wall-Mount Steel Shoe Rack (VRF 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-005.jpg</image:loc>
+      <image:title>Metal Wall Cupboards (Built-In &amp; Surface Mount) (VRF 005) — JSW / TATA Prime GI / MS CRCA Multi-Bent Profile</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-005-scene.jpg</image:loc>
+      <image:title>Metal Wall Cupboards (Built-In &amp; Surface Mount) (VRF 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vrf-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-006.jpg</image:loc>
+      <image:title>Modular Steel Full-Wall Cupboards (VRF 006) — 20G CRCA / GI Steel + Full-Length Mirror Bay</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vrf-006-scene.jpg</image:loc>
+      <image:title>Modular Steel Full-Wall Cupboards (VRF 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-001.jpg</image:loc>
+      <image:title>Pressed Steel Door (&amp; Metal Window Partitions) (VCF 001) — 18G / 16G Galvanized Steel + Honeycomb / Mineral Core</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-001-scene.jpg</image:loc>
+      <image:title>Pressed Steel Door (&amp; Metal Window Partitions) (VCF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-002.jpg</image:loc>
+      <image:title>Fire-Rated &amp; Chemical Safety Cupboard (VCF 002) — Double-Walled 18G CRCA Steel + Air Gap</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-002-scene.jpg</image:loc>
+      <image:title>Fire-Rated &amp; Chemical Safety Cupboard (VCF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-003</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-003.jpg</image:loc>
+      <image:title>Super Market Rack (Double-Sided Gondola) (VCF 003) — 18G / 20G CRCA Steel Gondola System</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-003-scene.jpg</image:loc>
+      <image:title>Super Market Rack (Double-Sided Gondola) (VCF 003) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-004</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-004.jpg</image:loc>
+      <image:title>Patient Foldable Cot (Hospital Patient Bed) (VCF 004) — 40 mm 14G &amp; 25 mm 16G MS Round Pipe + 16G MS Sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-004-scene.jpg</image:loc>
+      <image:title>Patient Foldable Cot (Hospital Patient Bed) (VCF 004) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-005</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-005.jpg</image:loc>
+      <image:title>Attendant Cot (with Locker &amp; Rexine Mattress) (VCF 005) — 18G GI Plank + 38×38×16G GI Legs + 75 mm Mattress</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-005-scene.jpg</image:loc>
+      <image:title>Attendant Cot (with Locker &amp; Rexine Mattress) (VCF 005) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-006</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vcf-006.jpg</image:loc>
+      <image:title>Bed Side Locker (SS 304 Grade Top) (VCF 006) — 20G Jindal GI Locker + 22G SS 304 Sheet Top</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-006-scene.jpg</image:loc>
+      <image:title>Bed Side Locker (SS 304 Grade Top) (VCF 006) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vhf-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/revolving-stool.jpg</image:loc>
+      <image:title>Hospital Revolving Stool (SS Top &amp; Foot Ring) (VHF 001) — Prime GI 32 mm Legs + SS Top &amp; 20 mm Ring</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vhf-001-scene.jpg</image:loc>
+      <image:title>Hospital Revolving Stool (SS Top &amp; Foot Ring) (VHF 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vhf-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/patient-couch.jpg</image:loc>
+      <image:title>Patient Examination Couch (Without Lockers) (VHF 002) — Powder-Coated Steel Frame + Adjustable Headrest</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vhf-002-scene.jpg</image:loc>
+      <image:title>Patient Examination Couch (Without Lockers) (VHF 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vph-001</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/lab-work-table.jpg</image:loc>
+      <image:title>Pharmaceutical &amp; Chemistry Laboratory Work Tables (VPH 001) — GI / CRCA / SS 316 Under-Cabinets + Granite / Epoxy Top</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vph-001-scene.jpg</image:loc>
+      <image:title>Pharmaceutical &amp; Chemistry Laboratory Work Tables (VPH 001) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vph-002</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/ss-trolley.jpg</image:loc>
+      <image:title>SS Pharmaceutical Trolleys &amp; Cleanroom Trays (VPH 002) — Stainless Steel 304 / 316 Grade</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vph-002-scene.jpg</image:loc>
+      <image:title>SS Pharmaceutical Trolleys &amp; Cleanroom Trays (VPH 002) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/product/vcf-007</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vif-004.jpg</image:loc>
+      <image:title>Cell Phone Deposit Racks &amp; Security Lockers (VCF 007) — 20G Prime Jindal GI / CRCA Sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vcf-007-scene.jpg</image:loc>
+      <image:title>Cell Phone Deposit Racks &amp; Security Lockers (VCF 007) architectural room installation in Visakhapatnam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/guides/steel-vs-wood-furniture-coastal-weather-vizag</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vrf-003.jpg</image:loc>
+      <image:title>Galvanized Steel vs. Teak &amp; Engineered Wood: Best Furniture Choice for Coastal Weather in Vizag</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/guides/how-to-choose-engineering-college-classroom-benches</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vef-001.jpg</image:loc>
+      <image:title>How to Specify Classroom Modesty Benches &amp; Lecture Seating for Colleges and Schools</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/guides/crca-vs-galvanized-vs-ss316-steel-furniture-guide</loc>
     <lastmod>2026-07-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/machinery/dne-laser-cutting.jpg</image:loc>
+      <image:title>CRCA vs. Galvanized GI vs. SS 316: Selecting the Right Steel Grade for Furniture</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/guides/movable-compactors-space-saving-office-storage</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/vof-005.jpg</image:loc>
+      <image:title>How Mechanical Movable Compactors Save 50% Floor Space in Office &amp; Record Archives</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vfurniture.in/guides/ss-316-cleanroom-hospital-furniture-compliance-ap</loc>
     <lastmod>2026-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vfurniture.in/images/products/hover/vph-002-scene.jpg</image:loc>
+      <image:title>SS 316 Pharmaceutical Cleanroom &amp; Hospital Ward Furniture Standards for Andhra Pradesh</image:title>
+    </image:image>
   </url>
 </urlset>

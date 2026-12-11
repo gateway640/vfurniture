@@ -13,6 +13,7 @@ export interface RouteMeta {
   description: string;
   canonical: string;
   ogImage: string;
+  ogImageAlt: string;
   ogType: 'website' | 'product' | 'article';
 }
 
@@ -24,6 +25,7 @@ export function getHomeMeta(): RouteMeta {
     ),
     canonical: buildCanonicalUrl('/'),
     ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'Venkatadri Industries CNC & powder-coated steel furniture factory showroom in Visakhapatnam',
     ogType: 'website',
   };
 }
@@ -36,6 +38,7 @@ export function getBusinessMeta(): RouteMeta {
     ),
     canonical: buildCanonicalUrl('/business'),
     ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'B2B corporate, campus & institutional steel furniture by Venkatadri Industries Visakhapatnam',
     ogType: 'website',
   };
 }
@@ -48,6 +51,7 @@ export function getCatalogAllMeta(): RouteMeta {
     ),
     canonical: buildCanonicalUrl('/products'),
     ogImage: toAbsoluteImageUrl('/images/products/vof-006.jpg'),
+    ogImageAlt: 'Complete 57-SKU Venkatadri Industries steel, office, campus & hospital furniture catalog',
     ogType: 'website',
   };
 }
@@ -60,6 +64,7 @@ export function getCategoryMeta(cat: CategoryMeta): RouteMeta {
     ),
     canonical: buildCanonicalUrl(`/category/${cat.slug}`),
     ogImage: toAbsoluteImageUrl(cat.heroImage),
+    ogImageAlt: `${cat.name} manufactured in IDA Autonagar, Visakhapatnam by Venkatadri Industries`,
     ogType: 'website',
   };
 }
@@ -71,7 +76,8 @@ export function getProductMeta(product: ProductItem): RouteMeta {
       `Buy ${product.name} (${product.sku}) in Visakhapatnam. ${product.materialGrade}. Size: ${product.dimensions}. Direct factory quote & delivery in Vizag and Andhra Pradesh.`
     ),
     canonical: buildCanonicalUrl(`/product/${product.slug}`),
-    ogImage: toAbsoluteImageUrl(product.image),
+    ogImage: toAbsoluteImageUrl(product.hoverImage || product.image),
+    ogImageAlt: `${product.name} (${product.sku}) — ${product.materialGrade} by Venkatadri Industries Visakhapatnam`,
     ogType: 'product',
   };
 }
@@ -82,6 +88,7 @@ export function getStaticPageMeta(path: string, title: string, description: stri
     description: formatSeoDescription(description),
     canonical: buildCanonicalUrl(path),
     ogImage: toAbsoluteImageUrl(image || DEFAULT_OG_IMAGE),
+    ogImageAlt: `${title} — Venkatadri Industries Visakhapatnam`,
     ogType: 'website',
   };
 }

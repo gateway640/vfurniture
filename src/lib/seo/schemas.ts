@@ -87,6 +87,17 @@ export function buildFurnitureStoreSchema(): Record<string, unknown> {
     taxID: COMPANY.gstNo,
     foundingDate: '2022',
     priceRange: '₹₹',
+    openingHours: 'Mo-Sa 09:00-18:30',
+    hasMap: COMPANY.address.googleMapsShareUrl,
+    currenciesAccepted: 'INR',
+    paymentAccepted: 'Cash, NEFT, RTGS, UPI, Institutional Purchase Order',
+    knowsAbout: [
+      'Steel Furniture Manufacturing',
+      'Modular Office Workstations',
+      'Educational Campus & Hostel Furniture',
+      'Heavy-Duty Slotted Angle & Industrial Racks',
+      'SS 316 Cleanroom & Hospital Furniture',
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Plot No: 125, D Block, IDA, Autonagar, Gajuwaka',
@@ -172,9 +183,10 @@ export function buildBreadcrumbSchema(items: { name: string; path: string }[]): 
 }
 
 export function buildProductSchema(product: ProductItem): Record<string, unknown> {
-  const images = (product.gallery && product.gallery.length ? product.gallery : [product.image]).map(
-    toAbsoluteImageUrl
-  );
+  const rawList = [product.image, product.hoverImage, ...(product.gallery || [])].filter(
+    Boolean
+  ) as string[];
+  const images = Array.from(new Set(rawList)).map(toAbsoluteImageUrl);
   const price = getIndicativePrice(product.sku);
 
   return {
@@ -183,14 +195,17 @@ export function buildProductSchema(product: ProductItem): Record<string, unknown
     name: `${product.name} (${product.sku})`,
     sku: product.sku,
     mpn: product.sku.replace(/\s+/g, '-'),
+    url: `${SITE_URL}/product/${product.slug}`,
     image: images,
     description: `${product.fullDescription} Material: ${product.materialGrade}. Dimensions: ${product.dimensions}. Manufactured in Visakhapatnam by M/s. Venkatadri Industries.`,
+    countryOfOrigin: 'IN',
     brand: {
       '@type': 'Brand',
       name: 'Venkatadri Industries',
     },
     manufacturer: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: COMPANY.firmName,
       url: `${SITE_URL}/`,
     },
@@ -211,11 +226,48 @@ export function buildProductSchema(product: ProductItem): Record<string, unknown
       itemCondition: 'https://schema.org/NewCondition',
       seller: {
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: COMPANY.firmName,
       },
       areaServed: {
         '@type': 'State',
         name: 'Andhra Pradesh',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '0',
+          currency: 'INR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+          addressRegion: ['AP', 'TS', 'OR'],
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 7,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
       },
     },
   };
