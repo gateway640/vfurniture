@@ -8,12 +8,12 @@ interface ModeContextValue {
 }
 
 const ModeContext = createContext<ModeContextValue>({
-  mode: 'business',
+  mode: 'home',
   setMode: () => {},
 });
 
 export const ModeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [mode, setMode] = useState<ViewMode>('business');
+  const [mode, setMode] = useState<ViewMode>('home');
   return <ModeContext.Provider value={{ mode, setMode }}>{children}</ModeContext.Provider>;
 };
 

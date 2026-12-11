@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
 
 export interface BreadcrumbEntry {
   name: string;
@@ -20,10 +19,10 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 }) => {
   const linkColor =
     theme === 'dark'
-      ? 'text-[#D6DCE8] hover:text-white'
-      : 'text-[#6E675F] hover:text-[#0E2C68]';
-  const currentColor = theme === 'dark' ? 'text-white' : 'text-[#1F1B16]';
-  const iconColor = theme === 'dark' ? 'text-[#9BA8C2]' : 'text-[#9E958A]';
+      ? 'text-white/75 hover:text-white'
+      : 'text-[#78716A] hover:text-[#FF5D55]';
+  const currentColor = theme === 'dark' ? 'text-white' : 'text-[#4A4541]';
+  const sepColor = theme === 'dark' ? 'text-white/45' : 'text-[#B5ADA3]';
 
   return (
     <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1.5 text-xs ${className}`}>
@@ -32,9 +31,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           const isLast = idx === items.length - 1;
           return (
             <li key={`${item.name}-${idx}`} className="inline-flex items-center gap-1.5">
-              {idx > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${iconColor}`} aria-hidden="true" />}
+              {idx > 0 && <span className={sepColor} aria-hidden="true">/</span>}
               {isLast || !item.path ? (
-                <span aria-current="page" className={`font-medium ${currentColor} truncate max-w-[260px]`}>
+                <span aria-current="page" className={`font-medium ${currentColor} truncate max-w-[280px]`}>
                   {item.name}
                 </span>
               ) : (

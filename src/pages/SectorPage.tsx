@@ -48,7 +48,7 @@ export const SectorPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <section className="bg-[#0E2C68] text-white py-14 lg:py-20">
+      <section className="bg-[#4A4541] text-white py-14 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
             <Breadcrumbs
@@ -60,7 +60,7 @@ export const SectorPage: React.FC = () => {
               ]}
               className="mb-3"
             />
-            <p className="text-sm font-medium text-[#E8C57B]">Sector solution</p>
+            <p className="text-sm font-medium text-[#FF5D55]">Sector solution</p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium mt-2 tracking-[-0.02em] leading-tight">
               {sol.title}
             </h1>
@@ -68,7 +68,7 @@ export const SectorPage: React.FC = () => {
             <ul className="mt-5 space-y-2">
               {sol.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2 text-sm text-white/90">
-                  <Check className="w-4 h-4 text-[#E8C57B] shrink-0 mt-1" strokeWidth={1.5} />
+                  <Check className="w-4 h-4 text-[#FF5D55] shrink-0 mt-1" strokeWidth={1.5} />
                   <span>{h}</span>
                 </li>
               ))}
@@ -91,15 +91,15 @@ export const SectorPage: React.FC = () => {
               height={420}
               loading="eager"
               fetchPriority="high"
-              className="rounded-[14px] border border-white/15 w-full h-72 object-cover"
+              className="rounded-[2px] border border-white/15 w-full h-72 object-cover"
             />
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-[#F7F4EE]">
+      <section className="py-16 bg-[#F6F2EC]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl font-medium text-[#1F1B16] mb-6">
+          <h2 className="text-2xl font-medium text-[#4A4541] mb-6">
             Recommended models for {sol.title}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

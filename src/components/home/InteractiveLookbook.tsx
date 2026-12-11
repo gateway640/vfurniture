@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, ArrowRight } from 'lucide-react';
 import { LOOKBOOK_SCENES } from '../../data/lookbooks';
 import { getProductBySlug } from '../../data/products';
 import { useQuote } from '../../context/QuoteContext';
-import { SectionHeader } from '../common/SectionHeader';
 
 export const InteractiveLookbook: React.FC = () => {
   const [sceneIdx, setSceneIdx] = useState(0);
@@ -21,40 +19,41 @@ export const InteractiveLookbook: React.FC = () => {
   };
 
   return (
-    <section className="py-16 lg:py-20 bg-[#F7F4EE]">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-        <SectionHeader
-          eyebrow="Room & campus installations"
-          title="Designs for a better workspace"
-          subtitle="Select a room or facility view and click any marker to inspect the corresponding Venkatadri SKU."
-          ctaLabel="View full catalog"
-          ctaTo="/products"
-        />
-
-        {/* Scene Switcher */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {LOOKBOOK_SCENES.map((sc, i) => (
-            <button
-              key={sc.id}
-              onClick={() => handleSceneChange(i)}
-              className={`h-9 px-3.5 rounded-[8px] text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                i === sceneIdx
-                  ? 'bg-[#1F1B16] text-white'
-                  : 'bg-white text-[#1F1B16] border border-[rgba(31,27,22,0.12)] hover:bg-[#EFE9DF]'
-              }`}
-            >
-              {sc.title}
-            </button>
-          ))}
+    <section className="py-12 lg:py-16 bg-white">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-[28px] sm:text-[34px] font-medium text-[#4A4541] tracking-[-0.015em]">
+              Shop by space &amp; installation
+            </h2>
+            <p className="text-sm text-[#78716A] mt-1">
+              Click any hotspot marker on the installation preview to inspect the exact Venkatadri SKU.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {LOOKBOOK_SCENES.map((sc, i) => (
+              <button
+                key={sc.id}
+                onClick={() => handleSceneChange(i)}
+                className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                  i === sceneIdx
+                    ? 'bg-[#4A4541] text-white border-[#4A4541]'
+                    : 'bg-white text-[#4A4541] border-[#D8D1C7] hover:border-[#FF5D55]'
+                }`}
+              >
+                {sc.title}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Lookbook Canvas + Detail Card */}
+        {/* Full-Width Interio Edge-to-Edge Lookbook Canvas */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 relative rounded-[16px] overflow-hidden border border-[rgba(31,27,22,0.09)] bg-white min-h-[320px] sm:min-h-[440px]">
+          <div className="lg:col-span-9 relative overflow-hidden bg-[#F6F2EC] min-h-[340px] sm:min-h-[460px]">
             <img
               src={scene.image}
               alt={`${scene.title} — ${scene.sector}`}
-              width={900}
+              width={960}
               height={540}
               loading="lazy"
               decoding="async"
@@ -62,6 +61,7 @@ export const InteractiveLookbook: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
 
+            {/* White-Ringed Interio Center-Dot Markers */}
             {scene.pins.map((pin) => {
               const isSelected = pin.id === activePin.id;
               return (
@@ -69,81 +69,107 @@ export const InteractiveLookbook: React.FC = () => {
                   key={pin.id}
                   onClick={() => setActivePinId(pin.id)}
                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center border-2 border-white shadow-md transition-[background-color,transform] duration-150 cursor-pointer ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform cursor-pointer ${
                     isSelected
-                      ? 'bg-[#C93B32] text-white scale-110 z-20'
-                      : 'bg-[#0E2C68] text-white hover:scale-105 z-10'
+                      ? 'border-[#FF5D55] bg-[#FF5D55]/30 scale-115 z-20'
+                      : 'border-white bg-black/25 hover:scale-110 z-10'
                   }`}
                   aria-label={pin.label}
                 >
-                  <Plus className={`w-4 h-4 transition-transform ${isSelected ? 'rotate-45' : ''}`} strokeWidth={1.75} />
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full ${
+                      isSelected ? 'bg-[#FF5D55]' : 'bg-white'
+                    }`}
+                  />
                 </button>
               );
             })}
 
-            <div className="absolute bottom-4 left-5 right-5 text-white">
-              <p className="text-xs font-medium text-[#E8C57B]">{scene.sector}</p>
-              <h3 className="text-lg sm:text-xl font-medium mt-0.5">{scene.title}</h3>
-              <p className="text-xs sm:text-sm text-white/80 max-w-xl mt-0.5">{scene.subtitle}</p>
+            {/* Bottom Caption + Crisp Interio Box CTA matching Screenshot 06 */}
+            <div className="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+              <div>
+                <p className="text-xs text-white/80 font-medium">{scene.sector}</p>
+                <h3 className="text-xl sm:text-2xl font-medium mt-0.5">{scene.title}</h3>
+              </div>
+              <Link
+                to="/products"
+                className="bg-white text-[#4A4541] hover:bg-[#FF5D55] hover:text-white px-5 py-2.5 text-xs font-medium border border-[#D8D1C7] transition-colors self-start sm:self-auto whitespace-nowrap"
+              >
+                View all products
+              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-white rounded-[16px] border border-[rgba(31,27,22,0.09)] p-6 flex flex-col justify-between">
+          {/* Linked Pin Inspector Panel */}
+          <div className="lg:col-span-3 bg-[#F6F2EC] border border-[#E6E0D8] p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(31,27,22,0.08)]">
-                <span className="text-xs font-medium text-[#5E554A]">Selected item</span>
-                <span className="font-mono text-xs text-[#0E2C68] font-medium">{activePin.sku}</span>
+              <div className="flex items-center justify-between border-b border-[#D8D1C7] pb-2.5">
+                <span className="text-xs font-medium text-[#78716A]">Pinned Specification</span>
+                <span className="font-mono text-xs text-[#FF5D55] font-medium">{activePin.sku}</span>
               </div>
 
               {linkedProduct ? (
                 <>
-                  <div className="aspect-[6/5] my-4 bg-white rounded-[8px] border border-[rgba(31,27,22,0.08)] p-3 flex items-center justify-center">
+                  <div className="aspect-square my-4 bg-white p-3 flex items-center justify-center">
                     <img
                       src={linkedProduct.image}
                       alt={`${linkedProduct.sku} ${linkedProduct.name}`}
-                      width={320}
-                      height={266}
+                      width={260}
+                      height={260}
                       loading="lazy"
                       decoding="async"
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>
-                  <h4 className="text-lg font-medium text-[#1F1B16]">{linkedProduct.name}</h4>
-                  <p className="text-sm text-[#5E554A] mt-1.5 leading-relaxed">
+                  <h4 className="text-[15px] font-medium text-[#4A4541]">{linkedProduct.name}</h4>
+                  <p className="text-xs text-[#78716A] mt-1">{linkedProduct.gaugeSummary}</p>
+                  <p className="text-xs text-[#78716A] mt-1.5 leading-relaxed line-clamp-3">
                     {linkedProduct.shortSpec}
                   </p>
-                  <div className="mt-4 bg-[#F7F4EE] rounded-[10px] p-3.5 text-xs space-y-1.5 text-[#1F1B16]">
-                    <p><span className="text-[#5E554A]">Dimensions:</span> {linkedProduct.dimensions}</p>
-                    <p><span className="text-[#5E554A]">Spec:</span> {linkedProduct.gaugeSummary}</p>
-                  </div>
                 </>
               ) : (
                 <div className="py-8">
-                  <h4 className="text-lg font-medium">{activePin.label}</h4>
-                  <p className="text-sm text-[#5E554A] mt-2">{activePin.summary}</p>
+                  <h4 className="text-[15px] font-medium text-[#4A4541]">{activePin.label}</h4>
+                  <p className="text-xs text-[#78716A] mt-2 leading-relaxed">{activePin.summary}</p>
                 </div>
               )}
             </div>
 
-            {linkedProduct && (
-              <div className="mt-6 space-y-2.5">
-                <button
-                  onClick={() => addItem(linkedProduct, 1)}
-                  className="w-full h-11 px-4 text-sm btn-primary cursor-pointer"
-                >
-                  <Plus className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                  <span>Add to quote list</span>
-                </button>
-                <Link
-                  to={`/product/${linkedProduct.slug}`}
-                  className="w-full h-10 px-4 text-xs btn-secondary"
-                >
-                  <span>Full technical spec</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+            <div className="mt-5 space-y-2">
+              {linkedProduct ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => addItem(linkedProduct, 1)}
+                    className="w-full h-10 text-xs btn-primary cursor-pointer"
+                  >
+                    Add to quote list
+                  </button>
+                  <Link
+                    to={`/product/${linkedProduct.slug}`}
+                    className="w-full h-10 text-xs btn-secondary"
+                  >
+                    View specifications
+                  </Link>
+                </>
+              ) : (
+                <Link to="/contact" className="w-full h-10 text-xs btn-primary">
+                  Request custom quote
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Thin Bottom Progress Track */}
+        <div className="mt-8 max-w-3xl mx-auto h-[2px] bg-[#DFD8CE] overflow-hidden">
+          <div
+            className="h-full bg-[#FF5D55] transition-all duration-300"
+            style={{
+              width: `${100 / LOOKBOOK_SCENES.length}%`,
+              marginLeft: `${(sceneIdx * 100) / LOOKBOOK_SCENES.length}%`,
+            }}
+          />
         </div>
       </div>
     </section>

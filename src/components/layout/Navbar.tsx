@@ -1,9 +1,20 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, ShoppingBag, Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Search,
+  ShoppingBag,
+  Menu,
+  X,
+  ArrowRight,
+  Building2,
+  Phone,
+  ClipboardList,
+} from 'lucide-react';
 import { CATEGORIES } from '../../data/categories';
 import { PRODUCTS } from '../../data/products';
+import { COMPANY } from '../../data/company';
 import { useQuote } from '../../context/QuoteContext';
+import { useViewMode } from '../../context/ModeContext';
 import { TopUtilityBar } from './TopUtilityBar';
 import { SearchOverlay } from './SearchOverlay';
 
@@ -31,7 +42,7 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Office',
+    label: 'Office & Study',
     slug: 'office',
     path: '/category/office',
     links: [
@@ -54,7 +65,7 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Medical',
+    label: 'Hospital & Pharma',
     slug: 'hospital-pharma',
     path: '/category/hospital-pharma',
     links: [
@@ -82,117 +93,205 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { totalUnits, openDrawer } = useQuote();
+  const { mode, setMode } = useViewMode();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
+  const isBusinessRoute =
+    pathname.startsWith('/business') ||
+    pathname.startsWith('/solutions') ||
+    (mode === 'business' && pathname !== '/');
   const activeCategory = CATEGORIES.find((c) => c.slug === activeMenu);
   const activePreviews = activeMenu
     ? PRODUCTS.filter((p) => p.category === activeMenu).slice(0, 3)
     : [];
 
+  const handleModeSwitch = (nextMode: 'home' | 'business') => {
+    setMode(nextMode);
+    if (nextMode === 'business') {
+      navigate('/business');
+    } else {
+      navigate('/');
+    }
+  };
+
   return (
     <>
       <TopUtilityBar />
       <header
-        className="sticky top-0 z-40 bg-white border-b border-[rgba(31,27,22,0.09)]"
+        className="sticky top-0 z-40 bg-white border-b border-[#E6E0D8]"
         onMouseLeave={() => setActiveMenu(null)}
       >
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center shrink-0">
-            <img
-              src="/images/brand/venkatadri-logo.png"
-              alt="M/s. Venkatadri Industries — vfurniture.in"
-              width={200}
-              height={40}
-              loading="eager"
-              className="h-9 sm:h-10 w-auto object-contain"
-            />
-          </Link>
+        {/* Row 1 Desktop (3-Col Balanced Interio Architecture) / Mobile Top Bar */}
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-14 lg:h-16 grid grid-cols-12 items-center gap-2">
+          {/* Left: Desktop For Homes | For Businesses Switcher OR Mobile Hamburger */}
+          <div className="col-span-4 flex items-center gap-2">
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden h-9 w-9 inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55] cursor-pointer"
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.6} /> : <Menu className="w-5 h-5" strokeWidth={1.6} />}
+            </button>
 
-          {/* Single-Line Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main Navigation">
-            {NAV_GROUPS.map((item) => (
-              <div
-                key={item.slug}
-                className="relative"
-                onMouseEnter={() => setActiveMenu(item.slug)}
+            <div className="hidden lg:flex items-center gap-1">
+              <button
+                onClick={() => handleModeSwitch('home')}
+                className={`px-3.5 py-1.5 text-[12px] font-semibold rounded-[2px] whitespace-nowrap transition-colors cursor-pointer ${
+                  !isBusinessRoute
+                    ? 'bg-[#FF5D55] text-white'
+                    : 'text-[#4A4541] hover:text-[#FF5D55]'
+                }`}
               >
-                <Link
-                  to={item.path}
-                  className={`inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[14px] font-medium whitespace-nowrap rounded-[8px] transition-colors ${
-                    activeMenu === item.slug
-                      ? 'text-[#0E2C68] bg-[#F7F4EE]'
-                      : 'text-[#1F1B16] hover:text-[#0E2C68] hover:bg-[#F7F4EE]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#7B7266]" strokeWidth={1.5} />
-                </Link>
-              </div>
-            ))}
-            <Link
-              to="/about"
-              className="px-2.5 xl:px-3 py-2 text-[14px] font-medium whitespace-nowrap text-[#1F1B16] hover:text-[#0E2C68] hover:bg-[#F7F4EE] rounded-[8px] transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              to="/products"
-              className="px-2.5 xl:px-3 py-2 text-[14px] font-medium whitespace-nowrap text-[#0E2C68] hover:bg-[#F7F4EE] rounded-[8px] transition-colors"
-            >
-              Catalog
-            </Link>
-          </nav>
+                For Homes
+              </button>
+              <button
+                onClick={() => handleModeSwitch('business')}
+                className={`px-3.5 py-1.5 text-[12px] font-semibold rounded-[2px] whitespace-nowrap transition-colors cursor-pointer ${
+                  isBusinessRoute
+                    ? 'bg-[#FF5D55] text-white'
+                    : 'text-[#4A4541] hover:text-[#FF5D55]'
+                }`}
+              >
+                For Businesses
+              </button>
+            </div>
+          </div>
 
-          {/* Compact Single-Line Utility Controls */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Center: Centered Brand Wordmark */}
+          <div className="col-span-4 flex items-center justify-center">
+            <Link to="/" className="inline-flex items-center shrink-0">
+              <img
+                src="/images/brand/venkatadri-logo.png"
+                alt="M/s. Venkatadri Industries — vfurniture.in"
+                width={200}
+                height={42}
+                loading="eager"
+                className="h-8 sm:h-10 w-auto object-contain"
+              />
+            </Link>
+          </div>
+
+          {/* Right: Clean Hairline Interio Action Icons */}
+          <div className="col-span-4 flex items-center justify-end gap-4 sm:gap-5">
             <button
               onClick={() => setSearchOpen(true)}
-              className="h-9 px-3 rounded-[8px] bg-[#EFE9DF] hover:bg-[#E4DDD1] text-[#1F1B16] text-[13px] font-medium inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
+              className="hidden lg:inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55] transition-colors cursor-pointer"
               aria-label="Search catalog"
+              title="Search SKUs"
             >
-              <Search className="w-4 h-4 text-[#5E554A] shrink-0" strokeWidth={1.5} />
-              <span className="hidden sm:inline">Search</span>
+              <Search className="w-[19px] h-[19px]" strokeWidth={1.5} />
             </button>
+
+            <Link
+              to="/clients"
+              className="hidden sm:inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55] transition-colors"
+              aria-label="Clients & Institutions"
+              title="Institutional Clients"
+            >
+              <Building2 className="w-[19px] h-[19px]" strokeWidth={1.5} />
+            </Link>
+
+            <Link
+              to="/contact"
+              className="hidden lg:inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55] transition-colors"
+              aria-label="Request Bulk Quote"
+              title="Contact & Bulk BOQ"
+            >
+              <ClipboardList className="w-[19px] h-[19px]" strokeWidth={1.5} />
+            </Link>
+
+            <a
+              href={`tel:${COMPANY.contacts[0].phoneRaw}`}
+              className="lg:hidden inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55]"
+              aria-label="Call Venkatadri Industries"
+            >
+              <Phone className="w-[19px] h-[19px]" strokeWidth={1.5} />
+            </a>
 
             <button
               onClick={openDrawer}
-              className="h-9 px-3 rounded-[8px] bg-[#EFE9DF] hover:bg-[#E4DDD1] text-[#1F1B16] text-[13px] font-medium inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
-              aria-label="Open quote list"
+              className="relative inline-flex items-center justify-center text-[#4A4541] hover:text-[#FF5D55] transition-colors cursor-pointer"
+              aria-label="Open quote basket"
+              title="BOQ Quote List"
             >
-              <ShoppingBag className="w-4 h-4 text-[#5E554A] shrink-0" strokeWidth={1.5} />
-              <span className="hidden sm:inline">Quote</span>
+              <ShoppingBag className="w-[19px] h-[19px]" strokeWidth={1.5} />
               {totalUnits > 0 && (
-                <span className="min-w-5 h-5 px-1 rounded-[4px] bg-[#0E2C68] text-white text-[11px] font-mono tabular-nums flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#FF5D55] text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
                   {totalUnits}
                 </span>
               )}
             </button>
-
-            <Link
-              to="/contact"
-              className="hidden sm:inline-flex h-9 px-4 text-[13px] btn-primary shrink-0"
-            >
-              Enquire
-            </Link>
-
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-[8px] text-[#1F1B16] hover:bg-[#EFE9DF] cursor-pointer"
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
-            </button>
           </div>
         </div>
 
-        {/* Mega-Menu Dropdown */}
+        {/* Mobile Full-Width Search Prompt Bar (Exact Interio Mobile Top Spec) */}
+        <div className="lg:hidden px-4 py-2 border-t border-[#F0ECE6] bg-white">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="w-full h-9 px-3 bg-white border border-[#D8D1C7] rounded-[3px] flex items-center gap-2 text-xs text-[#78716A] text-left cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5 text-[#4A4541] shrink-0" strokeWidth={1.6} />
+            <span>What are you looking for? (SKUs, racks, benches...)</span>
+          </button>
+        </div>
+
+        {/* Row 2 Desktop: Centered Category Mega-Menu Bar */}
+        <nav
+          className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 h-10 border-t border-[#EFEAE3] max-w-[1440px] mx-auto px-6"
+          aria-label="Main Navigation"
+        >
+          {NAV_GROUPS.map((item) => (
+            <div
+              key={item.slug}
+              className="relative h-full flex items-center"
+              onMouseEnter={() => setActiveMenu(item.slug)}
+            >
+              <Link
+                to={item.path}
+                className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
+                  activeMenu === item.slug || pathname === item.path
+                    ? 'text-[#FF5D55] border-[#FF5D55]'
+                    : 'text-[#4A4541] border-transparent hover:text-[#FF5D55]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            </div>
+          ))}
+          <Link
+            to="/products"
+            className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
+              pathname === '/products'
+                ? 'text-[#FF5D55] border-[#FF5D55]'
+                : 'text-[#4A4541] border-transparent hover:text-[#FF5D55]'
+            }`}
+          >
+            All Products
+          </Link>
+          <Link
+            to="/guides"
+            className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
+              pathname.startsWith('/guides')
+                ? 'text-[#FF5D55] border-[#FF5D55]'
+                : 'text-[#4A4541] border-transparent hover:text-[#FF5D55]'
+            }`}
+          >
+            Buying Guides
+          </Link>
+        </nav>
+
+        {/* Clean White Interio Mega-Menu Dropdown */}
         {activeMenu && activeCategory && (
-          <div className="hidden lg:block absolute left-0 right-0 top-16 bg-white border-b border-[rgba(31,27,22,0.12)] shadow-[0_12px_32px_rgba(31,27,22,0.08)] z-50">
-            <div className="max-w-[1440px] mx-auto px-8 py-7 grid grid-cols-12 gap-8">
-              <div className="col-span-4 border-r border-[rgba(31,27,22,0.09)] pr-6">
-                <p className="font-mono text-xs text-[#7B7266]">{activeCategory.skuPrefix} Series</p>
-                <p className="text-xl font-medium text-[#1F1B16] mt-1">{activeCategory.name}</p>
-                <p className="text-sm text-[#5E554A] mt-2 leading-relaxed">
+          <div className="hidden lg:block absolute left-0 right-0 top-[104px] bg-white border-b border-[#D8D1C7] shadow-[0_12px_28px_rgba(74,69,65,0.1)] z-50">
+            <div className="max-w-[1440px] mx-auto px-10 py-8 grid grid-cols-12 gap-8">
+              <div className="col-span-4 border-r border-[#E6E0D8] pr-6">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FF5D55]">
+                  {activeCategory.skuPrefix} Series
+                </p>
+                <p className="text-xl font-medium text-[#4A4541] mt-1">{activeCategory.name}</p>
+                <p className="text-xs text-[#78716A] mt-2 leading-relaxed">
                   {activeCategory.description}
                 </p>
                 <ul className="mt-4 space-y-2">
@@ -201,9 +300,9 @@ export const Navbar: React.FC = () => {
                       <Link
                         to={lk.to}
                         onClick={() => setActiveMenu(null)}
-                        className="inline-flex items-center gap-2 text-sm text-[#1F1B16] hover:text-[#C93B32] transition-colors"
+                        className="inline-flex items-center gap-2 text-[13px] text-[#4A4541] hover:text-[#FF5D55] transition-colors"
                       >
-                        <ArrowRight className="w-3.5 h-3.5 text-[#7B7266]" strokeWidth={1.5} />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#78716A]" strokeWidth={1.5} />
                         <span>{lk.label}</span>
                       </Link>
                     </li>
@@ -212,38 +311,38 @@ export const Navbar: React.FC = () => {
                 <Link
                   to={`/category/${activeCategory.slug}`}
                   onClick={() => setActiveMenu(null)}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#0E2C68] hover:text-[#C93B32]"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF5D55] border-b border-[#FF5D55] pb-0.5"
                 >
                   <span>Browse all {activeCategory.shortName}</span>
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
 
-              <div className="col-span-8 grid grid-cols-3 gap-5">
+              <div className="col-span-8 grid grid-cols-3 gap-6">
                 {activePreviews.map((prod) => (
                   <Link
                     key={prod.sku}
                     to={`/product/${prod.slug}`}
                     onClick={() => setActiveMenu(null)}
-                    className="group rounded-[12px] border border-[rgba(31,27,22,0.09)] bg-[#F7F4EE] hover:bg-white p-3 transition-colors"
+                    className="group flex flex-col"
                   >
-                    <div className="aspect-[6/5] bg-white rounded-[8px] overflow-hidden flex items-center justify-center p-2">
+                    <div className="aspect-square bg-[#F6F2EC] overflow-hidden flex items-center justify-center p-4">
                       <img
                         src={prod.image}
                         alt={`${prod.sku} ${prod.name} — ${prod.categoryLabel}`}
                         width={240}
-                        height={180}
+                        height={240}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-full max-w-full object-contain"
+                        className="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     </div>
                     <div className="mt-2.5">
-                      <span className="font-mono text-[11px] text-[#7B7266]">{prod.sku}</span>
-                      <p className="text-sm font-medium text-[#1F1B16] line-clamp-1 group-hover:text-[#0E2C68]">
+                      <span className="font-mono text-[11px] text-[#78716A]">{prod.sku}</span>
+                      <p className="text-[13.5px] font-medium text-[#4A4541] line-clamp-1 group-hover:text-[#FF5D55]">
                         {prod.name}
                       </p>
-                      <p className="text-xs text-[#5E554A] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-[#78716A] line-clamp-1 mt-0.5">
                         {prod.gaugeSummary}
                       </p>
                     </div>
@@ -254,34 +353,62 @@ export const Navbar: React.FC = () => {
           </div>
         )}
 
-        {/* Clean Mobile Drawer */}
+        {/* Mobile Slide-Down Navigation */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[rgba(31,27,22,0.09)] bg-white max-h-[82vh] overflow-y-auto px-4 py-5 space-y-5">
-            <div className="grid grid-cols-2 gap-2.5">
+          <div className="lg:hidden border-t border-[#E6E0D8] bg-white max-h-[82vh] overflow-y-auto px-4 py-5 space-y-5">
+            <div className="flex border border-[#D8D1C7]">
+              <button
+                onClick={() => {
+                  handleModeSwitch('home');
+                  setMobileOpen(false);
+                }}
+                className={`flex-1 py-2 text-xs font-semibold cursor-pointer ${
+                  !isBusinessRoute ? 'bg-[#FF5D55] text-white' : 'bg-[#F6F2EC] text-[#4A4541]'
+                }`}
+              >
+                For Homes
+              </button>
+              <button
+                onClick={() => {
+                  handleModeSwitch('business');
+                  setMobileOpen(false);
+                }}
+                className={`flex-1 py-2 text-xs font-semibold cursor-pointer ${
+                  isBusinessRoute ? 'bg-[#FF5D55] text-white' : 'bg-[#F6F2EC] text-[#4A4541]'
+                }`}
+              >
+                For Businesses
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
               {CATEGORIES.map((c) => (
                 <Link
                   key={c.slug}
                   to={`/category/${c.slug}`}
                   onClick={() => setMobileOpen(false)}
-                  className="h-11 px-3 rounded-[8px] bg-[#F7F4EE] text-sm font-medium text-[#1F1B16] hover:bg-[#EFE9DF] flex items-center justify-between"
+                  className="h-10 px-3 bg-[#F6F2EC] border border-[#E6E0D8] text-xs font-medium text-[#4A4541] hover:border-[#FF5D55] flex items-center justify-between"
                 >
                   <span className="truncate">{c.shortName}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#7B7266] shrink-0" strokeWidth={1.5} />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#FF5D55] shrink-0" strokeWidth={1.5} />
                 </Link>
               ))}
             </div>
-            <div className="pt-4 border-t border-[rgba(31,27,22,0.09)] grid grid-cols-2 gap-3 text-sm font-medium text-[#1F1B16]">
+
+            <div className="pt-4 border-t border-[#E6E0D8] grid grid-cols-2 gap-3 text-xs font-medium text-[#4A4541]">
               <Link to="/products" onClick={() => setMobileOpen(false)}>All Products</Link>
-              <Link to="/business" onClick={() => setMobileOpen(false)}>For Businesses</Link>
+              <Link to="/furniture-in-vizag" onClick={() => setMobileOpen(false)}>Furniture in Vizag</Link>
               <Link to="/machinery" onClick={() => setMobileOpen(false)}>CNC Machinery</Link>
-              <Link to="/clients" onClick={() => setMobileOpen(false)}>Clients</Link>
+              <Link to="/clients" onClick={() => setMobileOpen(false)}>Our Clients</Link>
               <Link to="/services" onClick={() => setMobileOpen(false)}>Services</Link>
+              <Link to="/guides" onClick={() => setMobileOpen(false)}>Buying Guides</Link>
               <Link to="/about" onClick={() => setMobileOpen(false)}>About Us</Link>
             </div>
+
             <Link
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="w-full h-11 text-sm btn-primary"
+              className="w-full h-11 text-xs btn-primary"
             >
               Request Bulk Quotation
             </Link>

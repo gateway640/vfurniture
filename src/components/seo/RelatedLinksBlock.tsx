@@ -42,19 +42,19 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
   return (
     <section
       aria-label={heading}
-      className="bg-[#F7F4EE] border-t border-[#E6DFD3] py-12"
+      className="bg-[#F6F2EC] border-t border-[#E6E0D8] py-12"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675F] mb-2">
-          Internal Directory · Visakhapatnam &amp; Andhra Pradesh
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+        <p className="text-xs font-medium text-[#FF5D55] mb-1">
+          Visakhapatnam &amp; Andhra Pradesh Directory
         </p>
-        <h2 className="text-xl sm:text-2xl font-medium text-[#1F1B16] tracking-tight mb-8">
+        <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight mb-7">
           {heading}
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-white border border-[#E6DFD3] rounded-xl p-6">
-            <h3 className="text-sm font-mono uppercase tracking-wider text-[#0E2C68] mb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white border border-[#D8D1C7] p-6">
+            <h3 className="text-sm font-semibold text-[#4A4541] pb-2.5 border-b border-[#E6E0D8] mb-4">
               Popular Searches in Vizag &amp; Visakhapatnam
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 list-none p-0 m-0">
@@ -62,9 +62,9 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-start gap-1.5 text-sm text-[#1F1B16] hover:text-[#0E2C68] transition-colors"
+                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#4A4541] hover:text-[#FF5D55] transition-colors"
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5 mt-1 shrink-0 text-[#C93B32] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#FF5D55]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -72,8 +72,8 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
             </ul>
           </div>
 
-          <div className="bg-white border border-[#E6DFD3] rounded-xl p-6">
-            <h3 className="text-sm font-mono uppercase tracking-wider text-[#0E2C68] mb-4">
+          <div className="bg-white border border-[#D8D1C7] p-6">
+            <h3 className="text-sm font-semibold text-[#4A4541] pb-2.5 border-b border-[#E6E0D8] mb-4">
               Related Furniture Spaces &amp; Buying Guides
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 list-none p-0 m-0">
@@ -81,9 +81,9 @@ export const RelatedLinksBlock: React.FC<RelatedLinksBlockProps> = ({
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-start gap-1.5 text-sm text-[#1F1B16] hover:text-[#0E2C68] transition-colors"
+                    className="group inline-flex items-start gap-1.5 text-[13px] text-[#4A4541] hover:text-[#FF5D55] transition-colors"
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5 mt-1 shrink-0 text-[#0E2C68] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#4A4541] group-hover:text-[#FF5D55]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>

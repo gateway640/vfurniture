@@ -24,6 +24,7 @@ export const CatalogPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSector, setSelectedSector] = useState<string>(initialSector);
   const [selectedMaterial, setSelectedMaterial] = useState<string>(initialMat);
+  const [showFilters, setShowFilters] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<ProductItem | null>(null);
 
   useEffect(() => {
@@ -106,7 +107,7 @@ export const CatalogPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F7F4EE] min-h-screen">
+    <div className="bg-white min-h-screen">
       <SeoHead
         title={meta.title}
         description={meta.description}
@@ -115,207 +116,208 @@ export const CatalogPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <div className="bg-white border-b border-[rgba(31,27,22,0.09)]">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-8">
+
+      {/* Exact Interio Centered PLP Hero Header */}
+      <div className="bg-white pt-6 pb-8">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
           <Breadcrumbs
             items={[
               { name: 'Home', path: '/' },
               { name: 'Catalog', path: '/products' },
               ...(activeCategory ? [{ name: activeCategory.name }] : []),
             ]}
-            className="mb-3"
+            className="mb-6"
           />
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#5E554A]">
-                {activeCategory ? `${activeCategory.skuPrefix} series` : 'Complete factory catalog'}
-              </p>
-              <h1 className="text-2xl sm:text-4xl font-medium text-[#1F1B16] mt-1 tracking-[-0.015em]">
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="inline-flex flex-wrap items-baseline justify-center gap-3">
+              <h1 className="text-3xl sm:text-[42px] font-medium text-[#4A4541] tracking-[-0.015em]">
                 {activeCategory ? activeCategory.name : 'All steel & sheet-metal furniture'}
               </h1>
-              <p className="text-sm text-[#5E554A] mt-2 max-w-3xl leading-relaxed">
-                {activeCategory
-                  ? activeCategory.description
-                  : 'All Venkatadri Industries furniture models engineered with TATA, JSW, Jindal, APL Apollo steel and Action TESA / Greenlam boards.'}
-              </p>
+              <span className="text-sm text-[#78716A] tabular-nums">
+                {filtered.length} Product{filtered.length === 1 ? '' : 's'}
+              </span>
             </div>
-            <div className="shrink-0 font-mono text-xs bg-[#F7F4EE] border border-[rgba(31,27,22,0.1)] px-3.5 py-2 rounded-[8px] text-[#1F1B16] tabular-nums whitespace-nowrap">
-              {filtered.length} model{filtered.length === 1 ? '' : 's'}
-            </div>
+            <p className="text-sm text-[#78716A] mt-3 leading-relaxed">
+              {activeCategory
+                ? activeCategory.description
+                : 'Our engineered steel furniture range crafted with prime TATA, JSW, Jindal, and APL Apollo steel for schools, offices, industries, hospitals, and homes.'}
+            </p>
           </div>
 
-          {/* Horizontal Category Tabs */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link
-              to="/products"
-              className={`h-9 px-3.5 rounded-[8px] text-xs font-medium inline-flex items-center whitespace-nowrap transition-colors ${
-                !slug ? 'bg-[#0E2C68] text-white' : 'bg-[#F7F4EE] text-[#1F1B16] hover:bg-[#EFE9DF]'
-              }`}
-            >
-              All ({PRODUCTS.length})
-            </Link>
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.slug}
-                to={`/category/${cat.slug}`}
-                className={`h-9 px-3.5 rounded-[8px] text-xs font-medium inline-flex items-center whitespace-nowrap transition-colors ${
-                  slug === cat.slug
-                    ? 'bg-[#0E2C68] text-white'
-                    : 'bg-[#F7F4EE] text-[#1F1B16] hover:bg-[#EFE9DF]'
-                }`}
-              >
-                {cat.shortName}
-              </Link>
-            ))}
+          {/* Exact Interio Centered Partitioned Sub-Category Bar */}
+          <div className="mt-8 overflow-x-auto no-scrollbar">
+            <div className="inline-flex min-w-full justify-start lg:justify-center">
+              <div className="inline-flex border border-[#C9C1B7] divide-x divide-[#C9C1B7]">
+                <Link
+                  to="/products"
+                  className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
+                    !slug
+                      ? 'bg-[#EFEAE2] text-[#4A4541] font-semibold'
+                      : 'bg-white text-[#4A4541] hover:bg-[#FAF8F5]'
+                  }`}
+                >
+                  All ({PRODUCTS.length})
+                </Link>
+                {CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    to={`/category/${cat.slug}`}
+                    className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
+                      slug === cat.slug
+                        ? 'bg-[#EFEAE2] text-[#4A4541] font-semibold'
+                        : 'bg-white text-[#4A4541] hover:bg-[#FAF8F5]'
+                    }`}
+                  >
+                    {cat.shortName}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
-        {/* Sidebar Filters */}
-        <aside className="lg:col-span-3 space-y-5">
-          <div className="bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] p-5 space-y-5 lg:sticky lg:top-24">
-            <div className="flex items-center justify-between border-b border-[rgba(31,27,22,0.08)] pb-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-[#1F1B16]">
-                <SlidersHorizontal className="w-4 h-4 text-[#0E2C68]" strokeWidth={1.5} />
-                <span>Filter specifications</span>
-              </div>
-              {(selectedSector !== 'all' || selectedMaterial !== 'all' || searchTerm) && (
-                <button
-                  onClick={() => {
-                    setSelectedSector('all');
-                    setSelectedMaterial('all');
-                    setSearchTerm('');
-                  }}
-                  className="text-xs font-medium text-[#C93B32] hover:underline flex items-center gap-1 cursor-pointer"
+      {/* Exact Interio Horizontal Filter Bar matching Screenshot pdp_top.png */}
+      <div className="border-y border-[#E6E0D8] bg-white lg:sticky lg:top-[104px] z-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <button
+              type="button"
+              onClick={() => setShowFilters(!showFilters)}
+              className="inline-flex items-center gap-2 font-medium text-[#4A4541] hover:text-[#FF5D55] underline underline-offset-4 cursor-pointer"
+            >
+              <span>{showFilters ? 'Hide filters' : 'All filters'}</span>
+              <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={1.6} />
+            </button>
+
+            <span className="text-[#D8D1C7]">|</span>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                ['all', 'All Materials'],
+                ['galvanized', 'Galvanized (GI)'],
+                ['crca', 'CRCA Steel'],
+                ['ss', 'SS 304 / 316'],
+                ['plb', 'Steel + PLB'],
+              ].map(([val, label]) => (
+                <Link
+                  key={val}
+                  to={buildFilterHref(selectedSector, val)}
+                  onClick={() => setSelectedMaterial(val)}
+                  className={`px-2.5 py-1 border text-xs transition-colors ${
+                    selectedMaterial === val
+                      ? 'border-[#4A4541] bg-[#F6F2EC] text-[#4A4541] font-semibold'
+                      : 'border-transparent text-[#78716A] hover:text-[#4A4541]'
+                  }`}
                 >
-                  <X className="w-3 h-3" strokeWidth={1.5} /> Reset
-                </button>
-              )}
-            </div>
-
-            <div>
-              <label className="text-xs font-medium text-[#5E554A] block mb-2">
-                Search SKU or size
-              </label>
-              <div className="relative">
-                <Search className="w-4 h-4 text-[#7B7266] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="VEF 001, 20G, 1960"
-                  className="w-full h-10 pl-9 pr-3 text-xs rounded-[8px] border border-[rgba(31,27,22,0.16)] outline-none focus:border-[#0E2C68]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-medium text-[#5E554A] block mb-2">
-                Application sector
-              </label>
-              <div className="space-y-1 text-xs">
-                {[
-                  ['all', 'All sectors'],
-                  ['education', 'Schools, colleges & hostels'],
-                  ['corporate', 'Corporate & admin offices'],
-                  ['industrial', 'Factories & warehouses'],
-                  ['healthcare', 'Hospitals & clinics'],
-                  ['pharma', 'Pharma & cleanroom labs'],
-                  ['home', 'Residential homes'],
-                ].map(([val, label]) => (
-                  <Link
-                    key={val}
-                    to={buildFilterHref(val, selectedMaterial)}
-                    onClick={() => setSelectedSector(val)}
-                    className={`flex items-center w-full text-left h-9 px-3 rounded-[8px] font-medium transition-colors ${
-                      selectedSector === val
-                        ? 'bg-[#0E2C68] text-white'
-                        : 'hover:bg-[#F7F4EE] text-[#1F1B16]'
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-medium text-[#5E554A] block mb-2">
-                Material grade
-              </label>
-              <div className="space-y-1 text-xs">
-                {[
-                  ['all', 'All materials'],
-                  ['galvanized', 'Galvanized iron (GI)'],
-                  ['crca', 'Prime CRCA / mild steel'],
-                  ['ss', 'Stainless steel (SS 304 / 316)'],
-                  ['plb', 'Steel + pre-laminated top'],
-                ].map(([val, label]) => (
-                  <Link
-                    key={val}
-                    to={buildFilterHref(selectedSector, val)}
-                    onClick={() => setSelectedMaterial(val)}
-                    className={`flex items-center w-full text-left h-9 px-3 rounded-[8px] font-medium transition-colors ${
-                      selectedMaterial === val
-                        ? 'bg-[#1F1B16] text-white'
-                        : 'hover:bg-[#F7F4EE] text-[#1F1B16]'
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
+                  {label}
+                </Link>
+              ))}
             </div>
           </div>
-        </aside>
 
-        <div className="lg:col-span-9">
-          {filtered.length === 0 ? (
-            <div className="bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] p-12 text-center">
-              <h3 className="text-lg font-medium text-[#1F1B16]">No matching models</h3>
-              <p className="text-sm text-[#5E554A] mt-1">
-                Try clearing a material or sector filter, or contact us for custom sheet-metal fabrication.
-              </p>
-              <button
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-[#78716A] absolute left-0 top-1/2 -translate-y-1/2" strokeWidth={1.6} />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search SKU or size..."
+                className="w-44 sm:w-56 h-8 pl-5 pr-2 text-xs border-b border-[#C9C1B7] focus:border-[#FF5D55] outline-none bg-transparent text-[#4A4541]"
+              />
+            </div>
+
+            {(selectedSector !== 'all' || selectedMaterial !== 'all' || searchTerm) && (
+              <Link
+                to={basePath}
                 onClick={() => {
                   setSelectedSector('all');
                   setSelectedMaterial('all');
                   setSearchTerm('');
                 }}
-                className="mt-4 h-10 px-5 text-xs btn-navy cursor-pointer"
+                className="text-xs font-medium text-[#FF5D55] hover:underline inline-flex items-center gap-1"
               >
-                Reset filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {filtered.map((prod) => (
-                <ProductCard key={prod.sku} product={prod} onQuickView={setQuickViewProduct} />
+                <X className="w-3 h-3" /> Reset
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Expandable Sector Filter Drawer Strip */}
+        {showFilters && (
+          <div className="border-t border-[#EFEAE3] bg-[#FAF8F5]">
+            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-medium text-[#78716A] mr-2">Application Sector:</span>
+              {[
+                ['all', 'All Sectors'],
+                ['education', 'Schools & Colleges'],
+                ['corporate', 'Corporate Offices'],
+                ['industrial', 'Factories & Warehouses'],
+                ['healthcare', 'Hospitals & Clinics'],
+                ['pharma', 'Pharma Cleanrooms'],
+                ['home', 'Residential Homes'],
+              ].map(([val, label]) => (
+                <Link
+                  key={val}
+                  to={buildFilterHref(val, selectedMaterial)}
+                  onClick={() => setSelectedSector(val)}
+                  className={`px-3 py-1 border transition-colors ${
+                    selectedSector === val
+                      ? 'bg-[#4A4541] text-white border-[#4A4541]'
+                      : 'bg-white text-[#4A4541] border-[#D8D1C7] hover:border-[#FF5D55]'
+                  }`}
+                >
+                  {label}
+                </Link>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
+      </div>
+
+      {/* Exact Interio 3-Column Product Grid */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-10">
+        {filtered.length === 0 ? (
+          <div className="border border-[#D8D1C7] bg-[#FAF8F5] p-12 text-center">
+            <h2 className="text-lg font-medium text-[#4A4541]">No matching models</h2>
+            <p className="text-sm text-[#78716A] mt-1">
+              Try clearing a material or sector filter, or contact us for custom sheet-metal fabrication.
+            </p>
+            <button
+              onClick={() => {
+                setSelectedSector('all');
+                setSelectedMaterial('all');
+                setSearchTerm('');
+              }}
+              className="mt-5 h-10 px-6 text-xs btn-primary cursor-pointer"
+            >
+              Reset filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+            {filtered.map((prod) => (
+              <ProductCard key={prod.sku} product={prod} onQuickView={setQuickViewProduct} />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Category Procurement FAQ */}
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-8 pb-12">
-        <h2 className="text-xl font-medium text-[#1F1B16] mb-4">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12">
+        <h2 className="text-xl font-medium text-[#4A4541] mb-4">
           Procurement Questions — {activeCategory ? activeCategory.name : 'Complete Factory Catalog'}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="border-t border-b border-[#D8D1C7] divide-y divide-[#D8D1C7]">
           {categoryFaqs.map((faq) => (
-            <details
-              key={faq.q}
-              open
-              className="group bg-white border border-[rgba(31,27,22,0.09)] rounded-[12px] p-5"
-            >
-              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-medium text-sm text-[#1F1B16]">
+            <details key={faq.q} open className="group py-4">
+              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-medium text-sm text-[#4A4541]">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-[#7B7266] shrink-0 group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="text-xs sm:text-sm text-[#5E554A] leading-relaxed mt-2.5 pt-2.5 border-t border-[rgba(31,27,22,0.07)]">
+              <p className="text-xs sm:text-sm text-[#78716A] leading-relaxed mt-2.5 max-w-4xl">
                 {faq.a}
               </p>
             </details>

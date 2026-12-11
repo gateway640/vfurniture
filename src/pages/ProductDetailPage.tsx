@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
-  Check,
   Plus,
+  Minus,
   MessageCircle,
   Printer,
   ShieldCheck,
@@ -10,6 +10,8 @@ import {
   Layers,
   Award,
   ChevronDown,
+  ArrowRight,
+  Tag,
 } from 'lucide-react';
 import { getProductBySlug, PRODUCTS, ProductItem } from '../data/products';
 import { useQuote } from '../context/QuoteContext';
@@ -36,6 +38,8 @@ export const ProductDetailPage: React.FC = () => {
   const [selectedImgIdx, setSelectedImgIdx] = useState(0);
   const [selectedFinish, setSelectedFinish] = useState('');
   const [quantity, setQuantity] = useState(10);
+  const [pincode, setPincode] = useState('530012');
+  const [pincodeChecked, setPincodeChecked] = useState(false);
   const [customNotes, setCustomNotes] = useState('');
   const [activeTab, setActiveTab] = useState<'specs' | 'materials' | 'care'>('specs');
   const [quickViewProduct, setQuickViewProduct] = useState<ProductItem | null>(null);
@@ -60,18 +64,18 @@ export const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-24 text-center">
+      <div className="max-w-3xl mx-auto px-6 py-24 text-center">
         <SeoHead
           title="Product Model Not Found | Venkatadri Industries"
           description="Browse all 57 Venkatadri Industries steel, office, institutional, industrial, and pharma furniture models."
           canonical={buildCanonicalUrl('/products')}
           robots="noindex, follow"
         />
-        <h1 className="text-2xl font-medium text-[#1F1B16]">Product model not found</h1>
-        <p className="text-sm text-[#5E554A] mt-2">
+        <h1 className="text-2xl font-medium text-[#4A4541]">Product model not found</h1>
+        <p className="text-sm text-[#78716A] mt-2">
           Browse our full catalog of 57 Venkatadri steel furniture products.
         </p>
-        <Link to="/products" className="mt-6 h-11 px-6 text-sm btn-navy">
+        <Link to="/products" className="mt-6 h-11 px-7 text-sm btn-primary">
           Back to catalog
         </Link>
       </div>
@@ -102,7 +106,7 @@ export const ProductDetailPage: React.FC = () => {
   )}`;
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FAF8F5]">
       <SeoHead
         title={productMeta.title}
         description={productMeta.description}
@@ -111,48 +115,52 @@ export const ProductDetailPage: React.FC = () => {
         ogImage={productMeta.ogImage}
         schemas={productSchemas}
       />
-      <div className="bg-[#F7F4EE] border-b border-[rgba(31,27,22,0.09)]">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-3.5">
-          <Breadcrumbs
-            items={[
-              { name: 'Home', path: '/' },
-              { name: product.categoryLabel, path: `/category/${product.category}` },
-              { name: `${product.sku} — ${product.name}` },
-            ]}
-          />
-        </div>
+
+      {/* Top Breadcrumb */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 pt-5 pb-3">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: product.categoryLabel, path: `/category/${product.category}` },
+            { name: `${product.sku} — ${product.name}` },
+          ]}
+        />
       </div>
 
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Gallery */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="bg-white rounded-[16px] border border-[rgba(31,27,22,0.1)] aspect-[6/5] p-6 flex items-center justify-center overflow-hidden">
+      {/* Main Exact Interio 2-Column Split (Left Studio Canvas + Right Spec & Buy Desk) */}
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Left Gallery matching Interio true_pdp_top/bottom */}
+        <div className="lg:col-span-7 space-y-4">
+          <div className="relative bg-[#F6F2EC] border border-[#E6E0D8] aspect-[4/3] p-6 sm:p-10 flex items-center justify-center overflow-hidden">
+            <span className="absolute top-4 left-4 bg-[#E9E3D8] text-[#4A4541] text-xs font-medium px-2.5 py-1 font-mono">
+              {product.sku} · Direct Factory
+            </span>
             <img
               src={activeImg}
               alt={`${product.sku} ${product.name} — ${product.materialGrade}, ${product.dimensions}`}
-              width={600}
-              height={500}
+              width={640}
+              height={480}
               loading="eager"
               fetchPriority="high"
-              className="max-h-full max-w-full object-contain"
+              className="max-h-full max-w-full object-contain mix-blend-multiply"
             />
           </div>
 
           {gallery.length > 1 && (
-            <div className="flex items-center gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {gallery.map((g, i) => (
                 <button
                   key={g}
                   onClick={() => setSelectedImgIdx(i)}
-                  className={`w-24 h-20 rounded-[10px] border p-1.5 bg-white overflow-hidden cursor-pointer ${
-                    i === selectedImgIdx ? 'border-[#0E2C68]' : 'border-[rgba(31,27,22,0.12)]'
+                  className={`aspect-square border p-2 bg-[#F6F2EC] overflow-hidden cursor-pointer ${
+                    i === selectedImgIdx ? 'border-[#FF5D55]' : 'border-[#E6E0D8] hover:border-[#4A4541]'
                   }`}
                 >
                   <img
                     src={g}
                     alt={`${product.sku} ${product.name} view ${i + 1}`}
-                    width={96}
-                    height={80}
+                    width={160}
+                    height={160}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-contain"
@@ -163,71 +171,89 @@ export const ProductDetailPage: React.FC = () => {
           )}
         </div>
 
-        {/* Right Specifications & Actions */}
-        <div className="lg:col-span-6 space-y-5">
+        {/* Right Specs & Quote Panel matching Interio PDP */}
+        <div className="lg:col-span-5 space-y-5">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2 text-xs">
-              <span className="font-mono font-medium px-2 py-0.5 rounded-[4px] bg-[#F7F4EE] border border-[rgba(31,27,22,0.1)] text-[#0E2C68]">
-                {product.sku}
-              </span>
-              <span className="text-[#5E554A]">{product.categoryLabel}</span>
-              <span className="text-[#7B7266]">·</span>
-              <span className="text-[#1F1B16]">{product.subCategory}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] leading-tight tracking-[-0.015em]">
+            <p className="text-xs font-mono text-[#78716A] mb-1">
+              {product.categoryLabel} · {product.subCategory}
+            </p>
+            <h1 className="text-2xl sm:text-[28px] font-medium text-[#4A4541] leading-snug">
               {product.name}
             </h1>
+            <p className="text-xs sm:text-sm text-[#78716A] mt-1">
+              {product.gaugeSummary} · {product.materialGrade}
+            </p>
             {product.modelAlias && (
-              <p className="text-xs font-medium text-[#7B7266] mt-1">
+              <p className="text-xs text-[#78716A] mt-1">
                 Tender designation: {product.modelAlias}
               </p>
             )}
-            <p className="text-sm sm:text-base text-[#5E554A] mt-3 leading-relaxed">
-              {product.fullDescription}
+          </div>
+
+          {/* Price Line */}
+          <div className="flex flex-wrap items-baseline gap-3">
+            <span className="text-2xl sm:text-3xl font-semibold text-[#4A4541] tabular-nums">
+              ₹{indicativePrice.toLocaleString('en-IN')}
+            </span>
+            <span className="text-xs text-[#78716A]">Indicative Ex-Works Base</span>
+            <span className="text-xs font-medium text-[#FF5D55]">Bulk BOQ Pricing</span>
+          </div>
+
+          {/* Interio-style Bulk / Institutional Offer Card */}
+          <div className="bg-white border border-[#E6E0D8] p-4 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Tag className="w-4 h-4 text-[#B80B32] shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B80B32]">
+                  Institutional &amp; Bulk Tenders
+                </span>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center px-3 py-1 bg-[#B80B32] text-white text-xs font-semibold rounded-[2px] hover:opacity-90"
+              >
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <p className="text-xs text-[#78716A] leading-relaxed">
+              Direct ex-factory rates for schools, colleges, corporates &amp; PSUs with GST 37AASFV8330L2ZB compliance.
             </p>
-            <div className="mt-4 inline-flex flex-wrap items-baseline gap-2.5 px-3.5 py-2 rounded-[8px] bg-[#F7F4EE] border border-[rgba(31,27,22,0.09)]">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#7B7266]">
-                Indicative Ex-Works Base
-              </span>
-              <span className="text-lg font-mono font-medium text-[#0E2C68] tabular-nums">
-                ₹{indicativePrice.toLocaleString('en-IN')}
-              </span>
-              <span className="text-xs text-[#5E554A]">
-                (Bulk BOQ Discounts &amp; Custom Gauge Available)
-              </span>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F7F4EE] rounded-[12px] p-4 border border-[rgba(31,27,22,0.08)] text-xs">
-            <div className="flex items-start gap-2.5">
-              <Ruler className="w-4 h-4 text-[#0E2C68] shrink-0 mt-0.5" strokeWidth={1.5} />
+          {/* Description & Key Metrics */}
+          <p className="text-sm text-[#4A4541] leading-relaxed">{product.fullDescription}</p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F6F2EC] border border-[#E6E0D8] p-3.5 text-xs">
+            <div className="flex items-start gap-2">
+              <Ruler className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-[#1F1B16]">Dimensions</p>
-                <p className="text-[#5E554A] mt-0.5">{product.dimensions}</p>
+                <p className="font-medium text-[#4A4541]">Dimensions</p>
+                <p className="text-[#78716A] mt-0.5">{product.dimensions}</p>
               </div>
             </div>
-            <div className="flex items-start gap-2.5">
-              <Layers className="w-4 h-4 text-[#0E2C68] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <div className="flex items-start gap-2">
+              <Layers className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-[#1F1B16]">Material & gauge</p>
-                <p className="text-[#5E554A] mt-0.5">{product.materialGrade}</p>
+                <p className="font-medium text-[#4A4541]">Base Material</p>
+                <p className="text-[#78716A] mt-0.5">{product.materialGrade}</p>
               </div>
             </div>
           </div>
 
+          {/* Finish Color Picker */}
           <div>
-            <p className="text-xs font-medium text-[#5E554A] mb-2">
-              Finish option: <span className="text-[#1F1B16]">{activeFinish}</span>
+            <p className="text-xs font-medium text-[#4A4541] mb-2">
+              Finish Color: <span className="text-[#78716A]">{activeFinish}</span>
             </p>
             <div className="flex flex-wrap gap-2">
               {product.finishOptions.map((fin) => (
                 <button
                   key={fin}
                   onClick={() => setSelectedFinish(fin)}
-                  className={`h-9 px-3 rounded-[8px] text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-9 px-3 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                     activeFinish === fin
-                      ? 'bg-[#0E2C68] text-white border-[#0E2C68]'
-                      : 'bg-white text-[#1F1B16] border-[rgba(31,27,22,0.14)] hover:border-[#0E2C68]'
+                      ? 'bg-white text-[#4A4541] border-b-2 border-[#FF5D55] border-[#4A4541] font-semibold'
+                      : 'bg-white text-[#78716A] border-[#D8D1C7] hover:border-[#4A4541]'
                   }`}
                 >
                   {fin}
@@ -236,97 +262,150 @@ export const ProductDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
-            <div className="sm:col-span-4">
-              <label className="text-xs font-medium text-[#5E554A] block mb-1">Estimated qty</label>
-              <input
-                type="number"
-                min={1}
-                value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full h-11 px-3 rounded-[8px] border border-[rgba(31,27,22,0.16)] text-sm font-mono tabular-nums outline-none focus:border-[#0E2C68]"
-              />
-            </div>
-            <div className="sm:col-span-8">
-              <label className="text-xs font-medium text-[#5E554A] block mb-1">
-                Custom dimensions or branding note
-              </label>
+          {/* Delivery & Assembly Pincode Check (Matching Interio PDP) */}
+          <div className="bg-white border border-[#E6E0D8] p-4">
+            <p className="text-xs font-medium text-[#4A4541] mb-2">
+              Check Vizag &amp; AP delivery &amp; fitting
+            </p>
+            <div className="flex items-center gap-3">
               <input
                 type="text"
-                value={customNotes}
-                onChange={(e) => setCustomNotes(e.target.value)}
-                placeholder="18G top, institution logo cutout"
-                className="w-full h-11 px-3 rounded-[8px] border border-[rgba(31,27,22,0.16)] text-sm outline-none focus:border-[#0E2C68]"
+                maxLength={6}
+                value={pincode}
+                onChange={(e) => {
+                  setPincode(e.target.value);
+                  setPincodeChecked(false);
+                }}
+                placeholder="Enter pincode (e.g. 530012)"
+                className="flex-1 h-9 text-xs border-b border-[#C9C1B7] focus:border-[#FF5D55] outline-none text-[#4A4541]"
               />
+              <button
+                type="button"
+                onClick={() => setPincodeChecked(true)}
+                className="text-xs font-semibold text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] pb-0.5 cursor-pointer"
+              >
+                Check
+              </button>
+            </div>
+            {pincodeChecked && (
+              <p className="text-xs text-[#16A34A] mt-2">
+                {pincode.startsWith('53')
+                  ? `Direct Gajuwaka plant truck dispatch available to ${pincode} within 24–72 hrs.`
+                  : `Scheduled institutional freight & fitting team dispatch available for ${pincode}.`}
+              </p>
+            )}
+          </div>
+
+          {/* Custom Notes */}
+          <div>
+            <label className="text-xs font-medium text-[#4A4541] block mb-1">
+              Custom dimensions or laser branding note
+            </label>
+            <input
+              type="text"
+              value={customNotes}
+              onChange={(e) => setCustomNotes(e.target.value)}
+              placeholder="18G top, institution logo perforation"
+              className="w-full h-10 px-3 bg-white border border-[#D8D1C7] focus:border-[#FF5D55] text-xs outline-none text-[#4A4541]"
+            />
+          </div>
+
+          {/* Quantity Counter + Coral Asymmetric Add to Quote CTA */}
+          <div className="bg-white border border-[#D8D1C7] p-4 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center border border-[#D8D1C7] h-11 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="px-3 h-full hover:bg-[#F6F2EC] text-[#4A4541] cursor-pointer"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <input
+                  type="number"
+                  min={1}
+                  value={quantity}
+                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                  className="w-12 text-center text-sm font-mono tabular-nums outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  className="px-3 h-full hover:bg-[#F6F2EC] text-[#4A4541] cursor-pointer"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <button
+                onClick={() => addItem(product, quantity, activeFinish, customNotes)}
+                className="flex-1 min-w-[180px] h-11 px-6 text-sm btn-primary cursor-pointer"
+              >
+                <Plus className="w-4 h-4 shrink-0" />
+                <span>Add to Quote List</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={directWa}
+                target="_blank"
+                rel="noreferrer"
+                className="h-10 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors rounded-[2px]"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>WhatsApp Quote</span>
+              </a>
+              <button
+                onClick={() => window.print()}
+                className="h-10 px-4 text-xs btn-secondary cursor-pointer"
+                title="Print Spec Sheet"
+              >
+                <Printer className="w-4 h-4 shrink-0" />
+                <span>Print Spec Sheet</span>
+              </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              onClick={() => addItem(product, quantity, activeFinish, customNotes)}
-              className="flex-1 min-w-[180px] h-11 px-5 text-sm btn-primary cursor-pointer"
-            >
-              <Plus className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span>Add to quote list</span>
-            </button>
-            <a
-              href={directWa}
-              target="_blank"
-              rel="noreferrer"
-              className="h-11 px-5 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span>WhatsApp quote</span>
-            </a>
-            <button
-              onClick={() => window.print()}
-              className="h-11 px-4 text-sm btn-secondary cursor-pointer"
-              title="Print Spec Sheet"
-            >
-              <Printer className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span>Print spec</span>
-            </button>
-          </div>
-
-          <div className="pt-3 border-t border-[rgba(31,27,22,0.08)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[#5E554A]">
+          <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-[#78716A]">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#0E2C68] shrink-0" strokeWidth={1.5} />
+              <ShieldCheck className="w-4 h-4 text-[#FF5D55] shrink-0" />
               <span>ISO / BIFMA</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#0E2C68] shrink-0" strokeWidth={1.5} />
+              <Award className="w-4 h-4 text-[#FF5D55] shrink-0" />
               <span>JSW / TATA</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-[#0E2C68] shrink-0" strokeWidth={1.5} />
-              <span>40–60 μm coat</span>
+              <span>40–60 μm Coat</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-[#0E2C68] shrink-0" strokeWidth={1.5} />
-              <span className="font-mono text-[11px]">{COMPANY.gstNo}</span>
-            </div>
+            <div className="font-mono">{COMPANY.gstNo}</div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 bg-[#F7F4EE] border-y border-[rgba(31,27,22,0.09)]">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-xl sm:text-2xl font-medium text-[#1F1B16] mb-6">
+      {/* Highlights Band */}
+      <section className="py-12 bg-white border-y border-[#E6E0D8]">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+          <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] mb-6">
             Engineering highlights
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {product.highlights.map((hl, i) => (
-              <div key={hl} className="bg-white rounded-[12px] border border-[rgba(31,27,22,0.09)] p-5">
-                <span className="font-mono text-xs text-[#0E2C68]">0{i + 1}</span>
-                <p className="text-sm text-[#1F1B16] mt-1.5 leading-relaxed">{hl}</p>
+              <div key={hl} className="bg-[#FAF8F5] border border-[#E6E0D8] p-5">
+                <span className="font-mono text-xs text-[#FF5D55] font-semibold">0{i + 1}</span>
+                <p className="text-sm text-[#4A4541] mt-1.5 leading-relaxed">{hl}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-8 py-12">
-        <div className="flex items-center gap-2 border-b border-[rgba(31,27,22,0.1)] mb-6 overflow-x-auto no-scrollbar">
+      {/* Specs Tabs */}
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12">
+        <div className="flex items-center gap-2 border-b border-[#D8D1C7] mb-6 overflow-x-auto no-scrollbar">
           {[
             ['specs', 'Technical specifications'],
             ['materials', 'Approved material brands'],
@@ -335,10 +414,10 @@ export const ProductDetailPage: React.FC = () => {
             <button
               key={key}
               onClick={() => setActiveTab(key as any)}
-              className={`px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
+              className={`px-5 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === key
-                  ? 'border-[#0E2C68] text-[#0E2C68]'
-                  : 'border-transparent text-[#7B7266] hover:text-[#1F1B16]'
+                  ? 'border-[#FF5D55] text-[#4A4541]'
+                  : 'border-transparent text-[#78716A] hover:text-[#4A4541]'
               }`}
             >
               {label}
@@ -347,15 +426,15 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {activeTab === 'specs' && (
-          <div className="bg-[#F7F4EE] rounded-[12px] border border-[rgba(31,27,22,0.09)] overflow-hidden">
+          <div className="bg-white border border-[#D8D1C7] overflow-hidden">
             <table className="w-full text-sm">
               <tbody>
                 {product.specs.map((row, idx) => (
-                  <tr key={row.label} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F4EE]'}>
-                    <td className="px-5 py-3.5 font-medium text-[#1F1B16] w-1/3 border-r border-[rgba(31,27,22,0.08)]">
+                  <tr key={row.label} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F5]'}>
+                    <td className="px-5 py-3.5 font-medium text-[#4A4541] w-1/3 border-r border-[#E6E0D8]">
                       {row.label}
                     </td>
-                    <td className="px-5 py-3.5 text-[#5E554A]">{row.value}</td>
+                    <td className="px-5 py-3.5 text-[#78716A]">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -364,16 +443,16 @@ export const ProductDetailPage: React.FC = () => {
         )}
 
         {activeTab === 'materials' && (
-          <div className="bg-[#F7F4EE] rounded-[12px] border border-[rgba(31,27,22,0.09)] p-6 space-y-3 text-sm text-[#5E554A]">
-            <p><strong className="text-[#1F1B16] font-medium">Sheet Steel & Galvanized Raw Material:</strong> TATA Steel, JSW Steel, and Jindal Prime CRCA / GI / SS 316.</p>
-            <p><strong className="text-[#1F1B16] font-medium">Tubular Framing:</strong> APL Apollo Prime Square, Rectangular, and Round ERW Steel Pipes.</p>
-            <p><strong className="text-[#1F1B16] font-medium">Powder Coating & Hardware:</strong> RapidCoat Epoxy-Polyester Coating, Ebco Telescopic Channels, Unbrako Fasteners, and Godrej Cam/3-Way Locks.</p>
-            <p><strong className="text-[#1F1B16] font-medium">Pre-Laminated Boards & Plywood:</strong> Action TESA, Associate Laminates, and Greenply Plywood with 2 mm PVC Edge Lipping.</p>
+          <div className="bg-white border border-[#D8D1C7] p-6 space-y-3 text-sm text-[#78716A]">
+            <p><strong className="text-[#4A4541] font-medium">Sheet Steel &amp; Galvanized Raw Material:</strong> TATA Steel, JSW Steel, and Jindal Prime CRCA / GI / SS 316.</p>
+            <p><strong className="text-[#4A4541] font-medium">Tubular Framing:</strong> APL Apollo Prime Square, Rectangular, and Round ERW Steel Pipes.</p>
+            <p><strong className="text-[#4A4541] font-medium">Powder Coating &amp; Hardware:</strong> RapidCoat Epoxy-Polyester Coating, Ebco Telescopic Channels, Unbrako Fasteners, and Godrej Cam/3-Way Locks.</p>
+            <p><strong className="text-[#4A4541] font-medium">Pre-Laminated Boards &amp; Plywood:</strong> Action TESA, Associate Laminates, and Greenply Plywood with 2 mm PVC Edge Lipping.</p>
           </div>
         )}
 
         {activeTab === 'care' && (
-          <div className="bg-[#F7F4EE] rounded-[12px] border border-[rgba(31,27,22,0.09)] p-6 space-y-2.5 text-sm text-[#5E554A]">
+          <div className="bg-white border border-[#D8D1C7] p-6 space-y-2.5 text-sm text-[#78716A]">
             <p>• Wipe steel surfaces using a soft microfiber cloth and mild non-abrasive cleanser.</p>
             <p>• Avoid harsh acidic cleaners on 40–60 micron powder-coated finishes; SS 316 cleanroom units support hospital-grade disinfectants.</p>
             <p>• Annual bolt tightness and telescopic glide inspection services available through our Autonagar service team.</p>
@@ -382,22 +461,18 @@ export const ProductDetailPage: React.FC = () => {
       </section>
 
       {/* Product FAQs */}
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-8 pb-12">
-        <h2 className="text-xl sm:text-2xl font-medium text-[#1F1B16] mb-5">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-12">
+        <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] mb-4">
           Frequently Asked Questions — {product.sku}
         </h2>
-        <div className="space-y-3 max-w-4xl">
+        <div className="border-t border-b border-[#D8D1C7] divide-y divide-[#D8D1C7]">
           {productFaqs.map((faq) => (
-            <details
-              key={faq.q}
-              open
-              className="group bg-[#F7F4EE] border border-[rgba(31,27,22,0.09)] rounded-[12px] p-5"
-            >
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#1F1B16]">
+            <details key={faq.q} open className="group py-4 bg-white px-4">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#4A4541]">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-[#7B7266] shrink-0 group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="text-sm text-[#5E554A] leading-relaxed mt-3 pt-3 border-t border-[rgba(31,27,22,0.07)]">
+              <p className="text-sm text-[#78716A] leading-relaxed mt-3">
                 {faq.a}
               </p>
             </details>
@@ -406,12 +481,12 @@ export const ProductDetailPage: React.FC = () => {
       </section>
 
       {related.length > 0 && (
-        <section className="py-12 bg-white border-t border-[rgba(31,27,22,0.09)]">
-          <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-            <h2 className="text-2xl font-medium text-[#1F1B16] mb-6">
+        <section className="py-12 bg-white border-t border-[#E6E0D8]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <h2 className="text-2xl font-medium text-[#4A4541] mb-7">
               More in {product.categoryLabel}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {related.map((rp) => (
                 <ProductCard key={rp.sku} product={rp} onQuickView={setQuickViewProduct} />
               ))}

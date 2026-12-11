@@ -1,36 +1,36 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const SLIDES = [
   {
     id: 'workspace',
     eyebrow: 'M/s. Venkatadri Industries · Visakhapatnam',
-    title: 'Steel & sheet-metal furniture, built for institutions.',
+    title: 'Furniture engineered to last, built in steel.',
     subtitle:
-      'Modular workstations, 20G steel storewells, campus desk-cum-benches, and cleanroom lab systems fabricated at our 10,000 sq. ft. Autonagar plant.',
-    ctaPrimary: { label: 'Browse catalog', to: '/products' },
-    ctaSecondary: { label: 'Request quote', to: '/contact' },
+      'Modular workstations, 20G steel storewells, campus classroom benches, and cleanroom lab systems precision-made at IDA Autonagar.',
+    ctaPrimary: { label: 'Explore our collection', to: '/products' },
+    ctaSecondary: { label: 'For Businesses', to: '/business' },
     image: '/images/hero/hero-office-workstation.jpg',
   },
   {
     id: 'education',
-    eyebrow: 'University & school infrastructure',
+    eyebrow: 'Universities, Schools & Hostels',
     title: 'Campus benching & double-faced library stacks.',
     subtitle:
-      'Deployed at GITAM, MVGR, Andhra University, IMU, Krishna University, DIET, and Visakha Valley School with 16G galvanized tubular frames.',
-    ctaPrimary: { label: 'Educational range', to: '/category/educational' },
-    ctaSecondary: { label: 'View clients', to: '/clients' },
+      'Deployed at GITAM, MVGR, Andhra University, IMU, Krishna University, and DIET with 16G prime galvanized steel frames.',
+    ctaPrimary: { label: 'Explore Educational', to: '/category/educational' },
+    ctaSecondary: { label: 'View our clients', to: '/clients' },
     image: '/images/products/mvgr-student-bench-real.jpg',
   },
   {
     id: 'machinery',
-    eyebrow: 'Swiss Bystronic laser & Japan Amada CNC',
-    title: 'Zero-tolerance fabrication & powder coating.',
+    eyebrow: 'Swiss Bystronic Laser & Japan Amada CNC',
+    title: 'Zero-tolerance sheet metal & 40–60 μm powder finish.',
     subtitle:
-      'Precision laser slotting, mandrel pipe bending, chemical anti-corrosion treatment, and 40–60 micron curing under one roof.',
-    ctaPrimary: { label: 'Inspect machinery', to: '/machinery' },
-    ctaSecondary: { label: 'Custom works', to: '/services' },
+      'Precision fiber laser slotting, multi-bend profiles, chemical phosphating, and custom turnkey execution across Andhra Pradesh.',
+    ctaPrimary: { label: 'Explore our plant', to: '/machinery' },
+    ctaSecondary: { label: 'Request quote', to: '/contact' },
     image: '/images/products/lab-work-table.jpg',
   },
 ];
@@ -48,7 +48,7 @@ export const HeroSlider: React.FC = () => {
   const slide = SLIDES[active];
 
   return (
-    <section className="relative w-full min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex flex-col justify-between overflow-hidden bg-[#171A21]">
+    <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex flex-col justify-between overflow-hidden bg-[#2B2724]">
       {/* Scene Images */}
       {SLIDES.map((s, idx) => (
         <div
@@ -67,64 +67,63 @@ export const HeroSlider: React.FC = () => {
             decoding="async"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1322]/90 via-[#0C1322]/65 to-[#0C1322]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2A2521]/80 via-[#2A2521]/45 to-transparent" />
         </div>
       ))}
 
-      {/* Main Content Area (Leaves calm space above bottom slider bar at all viewports) */}
-      <div className="relative z-20 flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-8 pt-14 pb-24 sm:pt-20 sm:pb-24 flex items-center">
-        <div className="max-w-2xl text-white">
-          <p className="text-sm font-medium text-[#E8C57B] mb-3">
+      {/* Main Content Over Photo (Clean Left Alignment matching Interio Hero) */}
+      <div className="relative z-20 flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-12 pt-16 pb-20 sm:pt-24 sm:pb-24 flex items-center">
+        <div className="max-w-xl text-white">
+          <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-white/90 mb-3">
             {slide.eyebrow}
           </p>
-          <h1 className="text-[36px] sm:text-[48px] lg:text-[56px] font-medium leading-[1.08] tracking-[-0.02em]">
+          <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-medium leading-[1.1] tracking-[-0.015em] text-white">
             {slide.title}
           </h1>
-          <p className="text-[15px] sm:text-[17px] text-white/85 mt-4 leading-relaxed max-w-xl">
+          <p className="text-[14px] sm:text-[16px] text-white/90 mt-4 leading-relaxed max-w-lg">
             {slide.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to={slide.ctaPrimary.to} className="h-11 px-6 text-[14px] btn-primary">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link to={slide.ctaPrimary.to} className="h-12 px-8 text-[15px] btn-primary">
               <span>{slide.ctaPrimary.label}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             </Link>
-            <Link to={slide.ctaSecondary.to} className="h-11 px-6 text-[14px] btn-ghost-dark">
+            <Link to={slide.ctaSecondary.to} className="h-12 px-6 text-[14px] btn-ghost-dark">
               {slide.ctaSecondary.label}
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Bottom Controls Bar (Dedicated row — never collides with hero CTAs) */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 lg:px-8 pb-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      {/* Bottom Interio Coral Pill Slider Indicator */}
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-6 lg:px-12 pb-6 flex items-center justify-between">
+        <div className="w-16 hidden sm:block" />
+        <div className="flex items-center gap-2 mx-auto sm:mx-0">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
               onClick={() => setActive(idx)}
-              className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
-                idx === active ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/75'
+              aria-label={`Slide ${idx + 1}: ${s.eyebrow}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                idx === active ? 'w-8 bg-[#FF5D55]' : 'w-2 bg-white/80 hover:bg-white'
               }`}
-              aria-label={`Show slide ${idx + 1}`}
             />
           ))}
         </div>
-
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setActive((active - 1 + SLIDES.length) % SLIDES.length)}
-            className="h-9 w-9 inline-flex items-center justify-center rounded-[8px] bg-white/12 hover:bg-white/25 text-white border border-white/20 transition-colors cursor-pointer"
+            onClick={() => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
             aria-label="Previous slide"
+            className="w-9 h-9 bg-black/30 hover:bg-black/55 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
           </button>
           <button
-            onClick={() => setActive((active + 1) % SLIDES.length)}
-            className="h-9 w-9 inline-flex items-center justify-center rounded-[8px] bg-white/12 hover:bg-white/25 text-white border border-white/20 transition-colors cursor-pointer"
+            onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
             aria-label="Next slide"
+            className="w-9 h-9 bg-black/30 hover:bg-black/55 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+            <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
           </button>
         </div>
       </div>

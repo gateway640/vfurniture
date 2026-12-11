@@ -68,7 +68,7 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
   );
 
   return (
-    <div className="bg-[#F7F4EE] min-h-screen">
+    <div className="bg-[#F6F2EC] min-h-screen">
       <SeoHead
         title={title}
         description={description}
@@ -79,7 +79,7 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
       />
 
       {/* Local Hero Header */}
-      <section className="bg-white border-b border-[rgba(31,27,22,0.09)]">
+      <section className="bg-white border-b border-[#D8D1C7]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-10 sm:py-12">
           <Breadcrumbs
             items={[
@@ -92,49 +92,49 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
             className="mb-4"
           />
 
-          <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#0E2C68]">
+          <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#4A4541]">
             {page.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#1F1B16] tracking-[-0.02em] leading-[1.15] mt-2 max-w-4xl">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#4A4541] tracking-[-0.02em] leading-[1.15] mt-2 max-w-4xl">
             {page.h1}
           </h1>
-          <p className="text-base text-[#5E554A] leading-relaxed mt-4 max-w-3xl">
+          <p className="text-base text-[#78716A] leading-relaxed mt-4 max-w-3xl">
             {page.lead}
           </p>
 
           {/* Service & Factory Key Facts */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-[#F7F4EE] border border-[rgba(31,27,22,0.08)] rounded-[12px] p-4 flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-[#C93B32] shrink-0 mt-0.5" strokeWidth={1.6} />
+            <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-4 flex items-start gap-3">
+              <MapPin className="w-5 h-5 text-[#FF5D55] shrink-0 mt-0.5" strokeWidth={1.6} />
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-[#7B7266]">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#78716A]">
                   Factory Showroom
                 </p>
-                <p className="text-sm text-[#1F1B16] font-medium mt-1">
+                <p className="text-sm text-[#4A4541] font-medium mt-1">
                   IDA Autonagar, Gajuwaka, Visakhapatnam 530012
                 </p>
               </div>
             </div>
 
-            <div className="bg-[#F7F4EE] border border-[rgba(31,27,22,0.08)] rounded-[12px] p-4 flex items-start gap-3">
-              <Truck className="w-5 h-5 text-[#0E2C68] shrink-0 mt-0.5" strokeWidth={1.6} />
+            <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-4 flex items-start gap-3">
+              <Truck className="w-5 h-5 text-[#4A4541] shrink-0 mt-0.5" strokeWidth={1.6} />
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-[#7B7266]">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#78716A]">
                   Dispatch &amp; Fitting
                 </p>
-                <p className="text-sm text-[#1F1B16] font-medium mt-1">
+                <p className="text-sm text-[#4A4541] font-medium mt-1">
                   {page.deliveryTimeline}
                 </p>
               </div>
             </div>
 
-            <div className="bg-[#F7F4EE] border border-[rgba(31,27,22,0.08)] rounded-[12px] p-4 flex items-start gap-3">
+            <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-4 flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" strokeWidth={1.6} />
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-[#7B7266]">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#78716A]">
                   Verified Supply Standards
                 </p>
-                <p className="text-sm text-[#1F1B16] font-medium mt-1">
+                <p className="text-sm text-[#4A4541] font-medium mt-1">
                   ISO · BIFMA · GreenGuard · MSME · GST 37AASFV8330L2ZB
                 </p>
               </div>
@@ -143,11 +143,11 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
 
           {/* Neighborhood Tags */}
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono text-[#7B7266] mr-1">Service Areas:</span>
+            <span className="text-xs font-mono text-[#78716A] mr-1">Service Areas:</span>
             {page.neighborhoodsCovered.map((zone) => (
               <span
                 key={zone}
-                className="text-xs px-3 py-1 rounded-[6px] bg-[#F7F4EE] border border-[rgba(31,27,22,0.08)] text-[#1F1B16]"
+                className="text-xs px-3 py-1 rounded-[2px] bg-[#F6F2EC] border border-[#D8D1C7] text-[#4A4541]"
               >
                 {zone}
               </span>
@@ -155,7 +155,7 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
           </div>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-navy h-11 px-5 text-sm">
+            <Link to="/contact" className="btn-primary h-11 px-6 text-sm">
               <span>Request Free Factory Quote</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
@@ -163,7 +163,7 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
               href={`tel:${COMPANY.contacts[0].phoneRaw}`}
               className="btn-secondary h-11 px-5 text-sm"
             >
-              <PhoneCall className="w-4 h-4 shrink-0 text-[#0E2C68]" />
+              <PhoneCall className="w-4 h-4 shrink-0 text-[#4A4541]" />
               <span>Call {COMPANY.contacts[0].phoneDisplay}</span>
             </a>
           </div>
@@ -174,16 +174,16 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
       <section className="max-w-[1440px] mx-auto px-4 lg:px-8 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#7B7266]">
+            <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#78716A]">
               Factory-Direct Selection
             </p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] tracking-tight mt-1">
               Curated Furniture Models for {page.locationLabel}
             </h2>
           </div>
           <Link
             to="/products"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0E2C68] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4A4541] hover:underline whitespace-nowrap"
           >
             <span>Browse All {PRODUCTS.length} SKUs</span>
             <ArrowRight className="w-4 h-4" />
@@ -202,33 +202,33 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
       </section>
 
       {/* Deep Localized Technical Sections & Category Links */}
-      <section className="bg-white border-y border-[rgba(31,27,22,0.09)] py-12">
+      <section className="bg-white border-y border-[#D8D1C7] py-12">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
             {page.deepSections.map((sec) => (
               <div key={sec.heading}>
-                <h2 className="text-xl sm:text-2xl font-medium text-[#1F1B16] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight">
                   {sec.heading}
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#5E554A] leading-relaxed mt-2.5">
+                <p className="text-sm sm:text-[15px] text-[#78716A] leading-relaxed mt-2.5">
                   {sec.body}
                 </p>
               </div>
             ))}
 
-            <div className="bg-[#F7F4EE] border border-[rgba(31,27,22,0.09)] rounded-[12px] p-5">
-              <h3 className="text-sm font-medium text-[#1F1B16]">
+            <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-5">
+              <h3 className="text-sm font-medium text-[#4A4541]">
                 Factory Showroom &amp; Sample Inspection
               </h3>
-              <p className="text-sm text-[#5E554A] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#78716A] mt-1.5 leading-relaxed">
                 {page.showroomDetails}
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-[#F7F4EE] border border-[rgba(31,27,22,0.09)] rounded-[14px] p-6">
-              <h2 className="text-lg font-medium text-[#1F1B16] mb-3">
+            <div className="bg-[#F6F2EC] border border-[#D8D1C7] rounded-[2px] p-6">
+              <h2 className="text-lg font-medium text-[#4A4541] mb-3">
                 Shop Relevant Categories
               </h2>
               <div className="space-y-2.5">
@@ -236,33 +236,33 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
                   <Link
                     key={cat.slug}
                     to={`/category/${cat.slug}`}
-                    className="flex items-center justify-between gap-3 bg-white border border-[rgba(31,27,22,0.08)] hover:border-[#0E2C68] rounded-[10px] px-4 py-3 transition-colors"
+                    className="flex items-center justify-between gap-3 bg-white border border-[#D8D1C7] hover:border-[#4A4541] rounded-[2px] px-4 py-3 transition-colors"
                   >
                     <div>
-                      <p className="text-sm font-medium text-[#1F1B16]">{cat.name}</p>
-                      <p className="text-xs text-[#7B7266]">{cat.tagline}</p>
+                      <p className="text-sm font-medium text-[#4A4541]">{cat.name}</p>
+                      <p className="text-xs text-[#78716A]">{cat.tagline}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#0E2C68] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#4A4541] shrink-0" />
                   </Link>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[#0E2C68] text-white rounded-[14px] p-6">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#B6C7E8]">
+            <div className="bg-[#4A4541] text-white rounded-[2px] p-6">
+              <p className="text-xs font-mono uppercase tracking-wider text-[#FFB8B4]">
                 Direct Sales Desk
               </p>
               <h3 className="text-lg font-medium mt-1">
                 Bulk BOQ &amp; Custom Gauge Fabrication
               </h3>
-              <p className="text-sm text-[#DCE4F5] mt-2 leading-relaxed">
+              <p className="text-sm text-white/85 mt-2 leading-relaxed">
                 Speak directly with Managing Partner {COMPANY.contacts[0].name} (
                 {COMPANY.contacts[0].phoneDisplay}) or {COMPANY.contacts[1].name} (
                 {COMPANY.contacts[1].phoneDisplay}) for same-day plant quotes.
               </p>
               <Link
                 to="/contact"
-                className="mt-4 inline-flex items-center gap-2 bg-white text-[#0E2C68] font-medium text-xs px-4 py-2.5 rounded-[8px] hover:bg-[#F7F4EE] transition-colors"
+                className="mt-4 h-10 px-5 text-xs btn-primary"
               >
                 <span>Open Enquiry Form</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
 
       {/* Local FAQ Section */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-8 py-12">
-        <h2 className="text-2xl font-medium text-[#1F1B16] tracking-tight mb-6">
+        <h2 className="text-2xl font-medium text-[#4A4541] tracking-tight mb-6">
           Frequently Asked Questions — {page.locationLabel}
         </h2>
         <div className="space-y-3 max-w-4xl">
@@ -282,13 +282,13 @@ export const LocalLandingPage: React.FC<LocalLandingPageProps> = ({ pageSlug }) 
             <details
               key={item.q}
               open
-              className="group bg-white border border-[rgba(31,27,22,0.09)] rounded-[12px] p-5"
+              className="group bg-white border border-[#D8D1C7] rounded-[2px] p-5"
             >
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#1F1B16]">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#4A4541]">
                 <span>{item.q}</span>
-                <ChevronDown className="w-4 h-4 text-[#7B7266] shrink-0 group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="text-sm text-[#5E554A] leading-relaxed mt-3 pt-3 border-t border-[rgba(31,27,22,0.07)]">
+              <p className="text-sm text-[#78716A] leading-relaxed mt-3 pt-3 border-t border-[#D8D1C7]">
                 {item.a}
               </p>
             </details>

@@ -15,81 +15,106 @@ export const SmartFinderBanner: React.FC = () => {
   };
 
   return (
-    <section className="py-10 bg-[#F7F4EE]">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-        <div className="rounded-[16px] bg-[#0E2C68] text-white p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="text-sm font-medium text-[#E8C57B] mb-1.5">Smart specification finder</p>
-            <h2 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] leading-tight">
-              Find the right steel furniture for your facility
-            </h2>
-            <p className="text-sm text-white/80 mt-2 leading-relaxed">
-              Filter our 57 models by sector and steel grade — fabricated from TATA, JSW, and Jindal raw materials.
-            </p>
+    <section className="py-12 lg:py-16 bg-white">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+        {/* Centered Headline Block matching Interio "Upmods. Your Sofa, Your Way!" Editorial Strip */}
+        <h2 className="text-center text-[28px] sm:text-[36px] font-medium text-[#4A4541] tracking-[-0.015em] mb-7">
+          Modular Steel. Your Spec, Your Way!
+        </h2>
+
+        <div className="relative overflow-hidden bg-[#2F2A26] aspect-[16/7] max-h-[460px] w-full flex items-end">
+          <img
+            src="/images/machinery/dne-laser-cutting.jpg"
+            alt="Precision Bystronic fiber laser steel furniture fabrication at Venkatadri Industries Autonagar"
+            width={1280}
+            height={560}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#26211D]/85 via-transparent to-transparent" />
+          <div className="relative z-10 p-6 sm:p-10 w-full flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
+            <div>
+              <p className="text-xs uppercase tracking-[0.14em] text-[#FF5D55] font-semibold">
+                In-house CNC fabrication · Autonagar, Visakhapatnam
+              </p>
+              <p className="text-lg sm:text-2xl font-medium mt-1">
+                Custom dimensions, 14G–22G sheet gauges &amp; RAL powder coats built to order
+              </p>
+            </div>
+            <Link to="/machinery" className="h-11 px-7 text-xs btn-primary shrink-0 self-start md:self-auto">
+              Inspect CNC plant
+            </Link>
+          </div>
+        </div>
+
+        {/* Clean Specification Finder Bar underneath */}
+        <form
+          onSubmit={handleFind}
+          className="mt-6 bg-[#F6F2EC] border border-[#DFD8CE] p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
+        >
+          <div className="md:col-span-4">
+            <label className="block text-xs font-medium text-[#4A4541] mb-1.5">
+              Select Facility / Space
+            </label>
+            <select
+              value={sector}
+              onChange={(e) => setSector(e.target.value)}
+              className="w-full h-10 px-3 bg-white border border-[#C9C1B7] text-sm text-[#4A4541] outline-none focus:border-[#FF5D55]"
+            >
+              <option value="educational">School or Engineering College</option>
+              <option value="office">Corporate Office &amp; Admin</option>
+              <option value="industrial">Factory &amp; Warehouse</option>
+              <option value="hospital-pharma">Hospital or Pharma Cleanroom</option>
+              <option value="seating">Auditorium &amp; Terminal Seating</option>
+              <option value="residential">Home Wardrobes &amp; Steel Kitchen</option>
+              <option value="customized">Pressed Doors &amp; Fire Cabinets</option>
+            </select>
           </div>
 
-          <form onSubmit={handleFind} className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto lg:min-w-[540px]">
-            <div>
-              <label className="block text-xs text-white/75 mb-1.5">Facility / Space</label>
-              <select
-                value={sector}
-                onChange={(e) => setSector(e.target.value)}
-                className="w-full h-11 px-3 rounded-[8px] bg-white text-[#1F1B16] text-sm font-medium outline-none"
-              >
-                <option value="educational">School or College</option>
-                <option value="office">Corporate Office</option>
-                <option value="industrial">Factory or Warehouse</option>
-                <option value="hospital-pharma">Hospital or Pharma Lab</option>
-                <option value="seating">Auditorium Seating</option>
-                <option value="residential">Home & Modular</option>
-                <option value="customized">Doors & Fire Safety</option>
-              </select>
-            </div>
+          <div className="md:col-span-4">
+            <label className="block text-xs font-medium text-[#4A4541] mb-1.5">
+              Preferred Steel / Material Grade
+            </label>
+            <select
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+              className="w-full h-10 px-3 bg-white border border-[#C9C1B7] text-sm text-[#4A4541] outline-none focus:border-[#FF5D55]"
+            >
+              <option value="all">All Grades (GI / CRCA / SS)</option>
+              <option value="galvanized">Galvanized Iron (Coastal Rust-Proof)</option>
+              <option value="ss">SS 316 / 304 Stainless Steel</option>
+              <option value="crca">Prime TATA / JSW CRCA</option>
+              <option value="plb">Steel + Action TESA PLB Top</option>
+            </select>
+          </div>
 
-            <div>
-              <label className="block text-xs text-white/75 mb-1.5">Material Grade</label>
-              <select
-                value={material}
-                onChange={(e) => setMaterial(e.target.value)}
-                className="w-full h-11 px-3 rounded-[8px] bg-white text-[#1F1B16] text-sm font-medium outline-none"
-              >
-                <option value="all">Any Steel / Grade</option>
-                <option value="galvanized">Galvanized Iron (GI)</option>
-                <option value="ss">SS 316 / 304 Stainless</option>
-                <option value="crca">CRCA Sheet Steel</option>
-                <option value="plb">Pre-Laminated Top</option>
-              </select>
-            </div>
+          <div className="md:col-span-4 flex items-center gap-3">
+            <button type="submit" className="w-full h-10 px-6 text-sm btn-primary cursor-pointer">
+              <span>Find Matching SKUs</span>
+              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+            </button>
+          </div>
 
-            <div className="flex items-end">
-              <button type="submit" className="w-full h-11 px-5 text-sm btn-primary cursor-pointer">
-                <span>Match models</span>
-                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5E554A]">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[#7B7266]">
-            Direct Space Hubs:
-          </span>
-          <Link to="/shop-by-space/educational-campuses" className="hover:text-[#0E2C68] underline underline-offset-2">
-            Educational Campuses
-          </Link>
-          <Link to="/shop-by-space/corporate-workspaces" className="hover:text-[#0E2C68] underline underline-offset-2">
-            Corporate Workspaces
-          </Link>
-          <Link to="/shop-by-space/industrial-warehouses" className="hover:text-[#0E2C68] underline underline-offset-2">
-            Industrial Warehouses
-          </Link>
-          <Link to="/shop-by-space/hospital-and-pharma-cleanrooms" className="hover:text-[#0E2C68] underline underline-offset-2">
-            SS 316 Pharma &amp; Hospitals
-          </Link>
-          <Link to="/furniture-in-vizag" className="hover:text-[#0E2C68] underline underline-offset-2">
-            Furniture in Vizag
-          </Link>
-        </div>
+          <div className="md:col-span-12 pt-2 border-t border-[#DFD8CE] flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#78716A]">
+            <span className="font-medium text-[#4A4541]">Direct Hubs:</span>
+            <Link to="/shop-by-space/educational-campuses" className="hover:text-[#FF5D55] underline underline-offset-2">
+              Educational Campuses
+            </Link>
+            <Link to="/shop-by-space/corporate-workspaces" className="hover:text-[#FF5D55] underline underline-offset-2">
+              Corporate Workspaces
+            </Link>
+            <Link to="/shop-by-space/industrial-warehouses" className="hover:text-[#FF5D55] underline underline-offset-2">
+              Industrial Warehouses
+            </Link>
+            <Link to="/shop-by-space/hospital-and-pharma-cleanrooms" className="hover:text-[#FF5D55] underline underline-offset-2">
+              SS 316 Pharma &amp; Hospitals
+            </Link>
+            <Link to="/furniture-in-vizag" className="hover:text-[#FF5D55] underline underline-offset-2">
+              Furniture in Vizag
+            </Link>
+          </div>
+        </form>
       </div>
     </section>
   );

@@ -1,84 +1,128 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Eye } from 'lucide-react';
+import { Eye, Plus } from 'lucide-react';
 import { ProductItem } from '../../data/products';
 import { useQuote } from '../../context/QuoteContext';
+import { getIndicativePrice } from '../../lib/seo/schemas';
 
 interface ProductCardProps {
   product: ProductItem;
   onQuickView?: (product: ProductItem) => void;
 }
 
+const SWATCH_COLORS: Record<string, string> = {
+  'dark grey': '#4A4D52',
+  'da grey': '#4A4D52',
+  'slate grey': '#5B6470',
+  'light grey': '#C8CBCF',
+  ivory: '#EDE7DB',
+  white: '#F4F4F2',
+  'royal blue': '#1F4B99',
+  navy: '#1B366B',
+  black: '#232325',
+  teak: '#8C5B38',
+  walnut: '#593722',
+  maple: '#C49A6C',
+  oak: '#B98F62',
+};
+
+function resolveSwatchHex(label: string, idx: number): string {
+  const lower = label.toLowerCase();
+  for (const [key, hex] of Object.entries(SWATCH_COLORS)) {
+    if (lower.includes(key)) return hex;
+  }
+  return ['#4A4541', '#1F4B99', '#8C5B38'][idx % 3];
+}
+
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
   const { addItem } = useQuote();
+  const indicativePrice = getIndicativePrice(product.sku);
 
   return (
-    <article className="group bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] hover:border-[rgba(14,44,104,0.28)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-200 flex flex-col p-3">
-      {/* Unobstructed Studio Furniture Frame (nested radius 14 - 6 = 8px) */}
-      <Link
-        to={`/product/${product.slug}`}
-        className="bg-white rounded-[8px] aspect-[6/5] overflow-hidden p-4 flex items-center justify-center border border-[rgba(31,27,22,0.06)]"
-      >
-        <img
-          src={product.image}
-          alt={`${product.sku} ${product.name} — ${product.materialGrade}, ${product.dimensions}`}
-          width={480}
-          height={400}
-          loading="lazy"
-          decoding="async"
-          className="max-h-full max-w-full object-contain"
-        />
-      </Link>
-
-      {/* Quiet Metadata & Info */}
-      <div className="pt-3.5 px-1 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#7B7266]">
-          <span className="font-mono font-medium text-[#0E2C68]">{product.sku}</span>
-          <span className="truncate">{product.subCategory}</span>
-        </div>
-
+    <article className="group flex flex-col bg-transparent">
+      {/* Unbordered Warm Sand Interio Square Studio Canvas */}
+      <div className="relative aspect-square bg-[#F6F2EC] overflow-hidden flex items-center justify-center p-5">
         <Link
           to={`/product/${product.slug}`}
-          className="text-[15px] font-medium text-[#1F1B16] hover:text-[#0E2C68] transition-colors mt-1.5 line-clamp-1"
+          className="w-full h-full flex items-center justify-center"
         >
-          {product.name}
+          <img
+            src={product.image}
+            alt={`${product.sku} ${product.name} — ${product.materialGrade}, ${product.dimensions}`}
+            width={480}
+            height={480}
+            loading="lazy"
+            decoding="async"
+            className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
+          />
         </Link>
 
-        <p className="text-[13px] text-[#5E554A] mt-1 line-clamp-2 leading-relaxed flex-1">
-          {product.shortSpec}
-        </p>
+        {/* Top-left Interio-style subtle tag */}
+        <span className="absolute top-3 left-3 bg-[#E9E3D8] text-[#4A4541] text-[11px] font-medium px-2 py-0.5 rounded-[2px] font-mono">
+          {product.sku}
+        </span>
 
-        <p className="mt-3 pt-2.5 border-t border-[rgba(31,27,22,0.08)] text-xs text-[#7B7266] truncate">
-          {product.gaugeSummary}
-        </p>
-
-        {/* Aligned Action Row */}
-        <div className="mt-3 flex items-center gap-2">
-          <button
-            onClick={() => addItem(product, 1)}
-            className="flex-1 h-10 px-3 text-[13px] btn-secondary cursor-pointer"
-          >
-            <Plus className="w-4 h-4 text-[#5E554A] shrink-0" strokeWidth={1.5} />
-            <span>Add to quote</span>
-          </button>
-          {onQuickView ? (
+        {/* Bottom-right floating circular actions */}
+        <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+          {onQuickView && (
             <button
+              type="button"
               onClick={() => onQuickView(product)}
-              className="h-10 w-10 inline-flex items-center justify-center rounded-[8px] border border-[rgba(31,27,22,0.14)] bg-[#F7F4EE] hover:bg-[#EFE9DF] text-[#1F1B16] transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full bg-white text-[#4A4541] hover:text-[#FF5D55] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
               aria-label={`Quick view ${product.name}`}
               title="Quick specs"
             >
-              <Eye className="w-4 h-4" strokeWidth={1.5} />
+              <Eye className="w-3.5 h-3.5" strokeWidth={1.6} />
             </button>
-          ) : (
-            <Link
-              to={`/product/${product.slug}`}
-              className="h-10 px-3 text-[13px] btn-navy shrink-0"
-            >
-              Specs
-            </Link>
           )}
+          <button
+            type="button"
+            onClick={() => addItem(product, 1)}
+            className="w-8 h-8 rounded-full bg-white text-[#4A4541] hover:bg-[#FF5D55] hover:text-white shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+            aria-label={`Add ${product.name} to quote list`}
+            title="Add to quote list"
+          >
+            <Plus className="w-4 h-4" strokeWidth={1.75} />
+          </button>
         </div>
+      </div>
+
+      {/* Borderless Metadata Strip Underneath (Exact Interio PLP / Slider Match) */}
+      <div className="pt-3 flex-1 flex flex-col">
+        <div className="flex items-start justify-between gap-3">
+          <Link
+            to={`/product/${product.slug}`}
+            className="text-[14px] font-medium text-[#4A4541] hover:text-[#FF5D55] transition-colors leading-snug line-clamp-2 flex-1"
+          >
+            {product.name}
+          </Link>
+          <span className="text-[14px] font-semibold text-[#4A4541] tabular-nums shrink-0">
+            ₹{indicativePrice.toLocaleString('en-IN')}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 mt-1">
+          <p className="text-[12px] text-[#78716A] truncate">{product.gaugeSummary}</p>
+          <span className="text-[11px] font-medium text-[#FF5D55] whitespace-nowrap shrink-0">
+            Ex-Works Base
+          </span>
+        </div>
+
+        {/* Finish Swatches matching Interio PLP */}
+        {product.finishOptions.length > 0 && (
+          <div className="mt-2.5 flex items-center gap-2">
+            {product.finishOptions.slice(0, 4).map((fin, i) => (
+              <span
+                key={fin}
+                title={fin}
+                className={`w-3.5 h-3.5 rounded-full inline-block border border-black/15 ${
+                  i === 0 ? 'ring-1 ring-offset-2 ring-[#4A4541]' : ''
+                }`}
+                style={{ backgroundColor: resolveSwatchHex(fin, i) }}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );

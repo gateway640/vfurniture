@@ -1,59 +1,60 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 export const DualSolutionsBanner: React.FC = () => {
   return (
-    <section className="py-8 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="relative rounded-[16px] overflow-hidden min-h-[300px] bg-[#1F1B16]">
+    <section className="py-10 bg-white">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="relative overflow-hidden aspect-[16/11] bg-[#4A4541]">
           <img
             src="/images/products/vrf-003.jpg"
             alt="Modular steel kitchens and metal wall cupboards in Visakhapatnam"
-            width={640}
-            height={420}
+            width={680}
+            height={468}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover opacity-85"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171411]/95 via-[#171411]/55 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
-            <p className="text-xs font-medium text-[#E8C57B]">Residential & custom steel</p>
-            <h2 className="text-2xl font-medium mt-1 leading-snug">
-              Modular kitchens & wall cupboards
-            </h2>
-            <p className="text-sm text-white/80 mt-2 max-w-md">
-              Built in JSW and TATA galvanized steel with Ebco soft-close hardware and rayal-peg installation.
+          <div className="absolute inset-x-6 bottom-6 sm:inset-x-12 sm:bottom-8 bg-[#4A4541]/68 backdrop-blur-[2px] text-white px-6 py-7 text-center max-w-md mx-auto">
+            <p className="text-xs font-medium tracking-wide text-white/90">
+              Modular Steel Kitchens
             </p>
-            <Link to="/category/residential" className="mt-4 h-10 px-5 text-xs btn-primary">
-              <span>Explore residential</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+            <h2 className="text-2xl sm:text-[28px] font-medium mt-1.5 leading-snug">
+              Looking for a termite-proof kitchen?
+            </h2>
+            <Link
+              to="/category/residential"
+              className="mt-5 inline-flex flex-col items-center text-xs sm:text-sm font-semibold text-white hover:text-[#FF5D55] transition-colors"
+            >
+              <span>Book a consultation</span>
+              <span className="block w-8 h-[1.5px] bg-white mt-1.5" />
             </Link>
           </div>
         </div>
 
-        <div className="relative rounded-[16px] overflow-hidden min-h-[300px] bg-[#0E2C68]">
+        <div className="relative overflow-hidden aspect-[16/11] bg-[#4A4541]">
           <img
             src="/images/products/lab-work-table.jpg"
-            alt="Custom SS 316 pharma lab workbenches and hospital ward furniture"
-            width={640}
-            height={420}
+            alt="Custom SS 316 pharma lab workbenches and institutional turnkey spaces"
+            width={680}
+            height={468}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover opacity-85"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09152E]/95 via-[#09152E]/60 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
-            <p className="text-xs font-medium text-[#E8C57B]">Pharma, hospital & OEM</p>
-            <h2 className="text-2xl font-medium mt-1 leading-snug">
-              SS 316 lab benches & bulk turnkey
-            </h2>
-            <p className="text-sm text-white/80 mt-2 max-w-md">
-              Share your CAD drawing or tender BOQ for custom lab workbenches, hospital cots, and pressed doors.
+          <div className="absolute inset-x-6 bottom-6 sm:inset-x-12 sm:bottom-8 bg-[#4A4541]/68 backdrop-blur-[2px] text-white px-6 py-7 text-center max-w-md mx-auto">
+            <p className="text-xs font-medium tracking-wide text-white/90">
+              Campus, Plant &amp; Lab Turnkey
             </p>
-            <Link to="/category/hospital-pharma" className="mt-4 h-10 px-5 text-xs btn-primary">
-              <span>Explore hospital & pharma</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+            <h2 className="text-2xl sm:text-[28px] font-medium mt-1.5 leading-snug">
+              Looking to outfit your workspace?
+            </h2>
+            <Link
+              to="/contact"
+              className="mt-5 inline-flex flex-col items-center text-xs sm:text-sm font-semibold text-white hover:text-[#FF5D55] transition-colors"
+            >
+              <span>Request site measurement</span>
+              <span className="block w-8 h-[1.5px] bg-white mt-1.5" />
             </Link>
           </div>
         </div>

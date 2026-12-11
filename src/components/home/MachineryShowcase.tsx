@@ -1,64 +1,98 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { MACHINERY } from '../../data/machinery';
-import { SectionHeader } from '../common/SectionHeader';
 
 export const MachineryShowcase: React.FC = () => {
   return (
-    <section className="py-16 lg:py-20 bg-[#F7F4EE]">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-        <SectionHeader
-          eyebrow="Our premium machinery"
-          title="Swiss laser cutting & Japanese CNC precision"
-          subtitle="Our 10,000 sq. ft. facility runs automated fiber laser cutting, press brake bending, mandrel pipe bending, and powder curing."
-          ctaLabel="Inspect plant & process"
-          ctaTo="/machinery"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MACHINERY.map((m) => (
-            <div
-              key={m.id}
-              className="bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] overflow-hidden grid grid-cols-1 sm:grid-cols-12"
+    <section className="py-12 lg:py-16 bg-white">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-12">
+        {/* Interio Split Promo Strip (Image Left + Warm Sand Block Right with Outlined Button) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#F6F2EC] overflow-hidden">
+          <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-[#E9E3D8] overflow-hidden">
+            <img
+              src="/images/products/vrf-003.jpg"
+              alt="Custom modular steel furniture and wardrobes manufactured at Venkatadri Industries Visakhapatnam"
+              width={680}
+              height={420}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center items-start">
+            <h2 className="text-[26px] sm:text-[32px] font-medium text-[#4A4541] leading-[1.2] tracking-[-0.015em]">
+              Upgrade Your Facility, Custom Steel Built to Spec
+            </h2>
+            <p className="text-sm sm:text-[15px] text-[#78716A] mt-3 leading-relaxed max-w-md">
+              From single storewells to 500-desk campus tenders — order custom 14–22G sheet thicknesses, laser-perforated logos, and 40–60 micron powder coat colors directly from our Autonagar plant.
+            </p>
+            <Link
+              to="/machinery"
+              className="mt-7 h-11 px-8 text-xs font-semibold btn-secondary shadow-sm"
             >
-              <div className="sm:col-span-5 bg-white p-4 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[rgba(31,27,22,0.08)]">
-                <img
-                  src={m.image}
-                  alt={`${m.name} (${m.origin}) at Venkatadri Industries Visakhapatnam`}
-                  width={360}
-                  height={240}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-48 w-full object-contain"
-                />
-              </div>
-              <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-medium text-[#5E554A]">{m.origin}</p>
-                  <h3 className="text-lg font-medium text-[#1F1B16] mt-1">{m.name}</h3>
-                  <p className="text-xs font-medium text-[#0E2C68] mt-0.5">{m.highlight}</p>
+              Explore Now
+            </Link>
+          </div>
+        </div>
 
-                  <ul className="mt-3.5 space-y-1.5">
-                    {m.specs.map((sp) => (
-                      <li key={sp} className="flex items-start gap-2 text-xs text-[#5E554A]">
-                        <Check className="w-3.5 h-3.5 text-[#0E2C68] shrink-0 mt-0.5" strokeWidth={1.5} />
-                        <span>{sp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  to="/machinery"
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#0E2C68] hover:text-[#C93B32] whitespace-nowrap"
-                >
-                  <span>View machine spec</span>
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                </Link>
-              </div>
+        {/* Crisp 4-Machine Precision Line */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="text-xs font-medium text-[#FF5D55]">
+                In-house production infrastructure
+              </p>
+              <h3 className="text-2xl sm:text-[28px] font-medium text-[#4A4541] mt-0.5">
+                Swiss Bystronic laser &amp; Japanese Amada CNC precision
+              </h3>
             </div>
-          ))}
+            <Link
+              to="/machinery"
+              className="text-xs font-medium text-[#4A4541] hover:text-[#FF5D55] border-b border-[#4A4541] pb-0.5 self-start sm:self-auto whitespace-nowrap"
+            >
+              Inspect machinery specs
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {MACHINERY.map((m) => (
+              <Link
+                key={m.id}
+                to="/machinery"
+                className="group border border-[#D8D1C7] hover:border-[#FF5D55] bg-white transition-colors flex flex-col"
+              >
+                <div className="aspect-[4/3] bg-[#F6F2EC] p-4 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={m.image}
+                    alt={`${m.name} (${m.origin}) at Venkatadri Industries Visakhapatnam`}
+                    width={320}
+                    height={240}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[11px] font-mono text-[#78716A]">{m.origin}</p>
+                    <p className="text-sm font-medium text-[#4A4541] group-hover:text-[#FF5D55] mt-1">
+                      {m.name}
+                    </p>
+                    <span className="block w-6 h-[2px] bg-[#FF5D55] mt-1.5 mb-2.5" />
+                    <ul className="space-y-1">
+                      {m.specs.slice(0, 2).map((sp) => (
+                        <li key={sp} className="flex items-start gap-1.5 text-xs text-[#78716A]">
+                          <Check className="w-3.5 h-3.5 text-[#FF5D55] shrink-0 mt-0.5" strokeWidth={1.6} />
+                          <span className="line-clamp-1">{sp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -43,7 +43,7 @@ export const BusinessPage: React.FC = () => {
         ogImage={meta.ogImage}
         schemas={schemas}
       />
-      <section className="relative bg-[#091E4A] text-white py-16 lg:py-24 overflow-hidden">
+      <section className="relative bg-[#3A3531] text-white py-16 lg:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img
             src="/images/hero/hero-office-workstation.jpg"
@@ -62,7 +62,7 @@ export const BusinessPage: React.FC = () => {
               items={[{ name: 'Home', path: '/' }, { name: 'For Businesses & Tenders' }]}
               className="mb-4"
             />
-            <p className="text-sm font-medium text-[#E8C57B] mb-3">
+            <p className="text-sm font-medium text-[#FF5D55] mb-3">
               B2B & institutional procurement
             </p>
             <h1 className="text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
@@ -82,8 +82,8 @@ export const BusinessPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white/8 border border-white/15 rounded-[16px] p-6 space-y-3">
-            <h2 className="text-base font-medium text-[#E8C57B]">4-stage B2B execution</h2>
+          <div className="lg:col-span-5 bg-white/8 border border-white/15 rounded-[2px] p-6 space-y-3">
+            <h2 className="text-base font-medium text-[#FF5D55]">4-stage B2B execution</h2>
             {[
               'Site feasibility, layout measurements, and prototype samples',
               'Bystronic fiber laser cutting & Amada CNC press brake forming',
@@ -91,7 +91,7 @@ export const BusinessPage: React.FC = () => {
               'On-site rayal-peg wall mounting, compactor tracks & handover',
             ].map((item) => (
               <div key={item} className="flex items-start gap-2.5 text-sm text-white/85">
-                <Check className="w-4 h-4 text-[#E8C57B] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <Check className="w-4 h-4 text-[#FF5D55] shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>{item}</span>
               </div>
             ))}
@@ -99,9 +99,9 @@ export const BusinessPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 bg-[#F7F4EE]">
+      <section className="py-16 bg-[#F6F2EC]">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] mb-8 tracking-[-0.015em]">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mb-8 tracking-[-0.015em]">
             Solutions for every institutional sector
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -109,9 +109,9 @@ export const BusinessPage: React.FC = () => {
               <Link
                 key={sec.id}
                 to={`/solutions/${sec.slug}`}
-                className="group bg-white rounded-[14px] border border-[rgba(31,27,22,0.09)] overflow-hidden flex flex-col hover:border-[#0E2C68]/40 transition-colors p-3"
+                className="group bg-white rounded-[2px] border border-[#D8D1C7] overflow-hidden flex flex-col hover:border-[#4A4541]/40 transition-colors p-3"
               >
-                <div className="aspect-[16/10] bg-white rounded-[8px] overflow-hidden">
+                <div className="aspect-[16/10] bg-white rounded-[2px] overflow-hidden">
                   <img
                     src={sec.heroImage}
                     alt={`${sec.title} — ${sec.subtitle}`}
@@ -124,12 +124,12 @@ export const BusinessPage: React.FC = () => {
                 </div>
                 <div className="p-2.5 pt-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-medium text-[#1F1B16] group-hover:text-[#0E2C68]">
+                    <h3 className="text-base font-medium text-[#4A4541] group-hover:text-[#4A4541]">
                       {sec.title}
                     </h3>
-                    <p className="text-xs text-[#5E554A] mt-1.5 leading-relaxed">{sec.summary}</p>
+                    <p className="text-xs text-[#78716A] mt-1.5 leading-relaxed">{sec.summary}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0E2C68]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#4A4541]">
                     <span>Explore solution</span>
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </span>
@@ -144,12 +144,12 @@ export const BusinessPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-sm font-medium text-[#5E554A]">Tender-grade specs</p>
-              <h2 className="text-2xl sm:text-3xl font-medium text-[#1F1B16] mt-1 tracking-[-0.015em]">
+              <p className="text-sm font-medium text-[#78716A]">Tender-grade specs</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#4A4541] mt-1 tracking-[-0.015em]">
                 High-volume B2B models
               </h2>
             </div>
-            <Link to="/products" className="text-sm font-medium text-[#0E2C68] hover:text-[#C93B32] whitespace-nowrap">
+            <Link to="/products" className="text-sm font-medium text-[#4A4541] hover:text-[#FF5D55] whitespace-nowrap">
               All products →
             </Link>
           </div>

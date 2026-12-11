@@ -65,7 +65,7 @@ export const GuideDetailPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F7F4EE] min-h-screen">
+    <div className="bg-[#F6F2EC] min-h-screen">
       <SeoHead
         title={title}
         description={description}
@@ -77,7 +77,7 @@ export const GuideDetailPage: React.FC = () => {
 
       {/* Article Header */}
       <article>
-        <header className="bg-white border-b border-[rgba(31,27,22,0.09)]">
+        <header className="bg-white border-b border-[#D8D1C7]">
           <div className="max-w-[1040px] mx-auto px-4 lg:px-8 py-10">
             <Breadcrumbs
               items={[
@@ -88,8 +88,8 @@ export const GuideDetailPage: React.FC = () => {
               className="mb-4"
             />
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#7B7266] mb-3">
-              <span className="inline-flex items-center gap-1.5 text-[#0E2C68]">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#78716A] mb-3">
+              <span className="inline-flex items-center gap-1.5 text-[#4A4541]">
                 <BookOpen className="w-3.5 h-3.5" />
                 {guide.categoryTag}
               </span>
@@ -103,15 +103,15 @@ export const GuideDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-medium text-[#1F1B16] tracking-[-0.02em] leading-[1.18]">
+            <h1 className="text-3xl sm:text-4xl font-medium text-[#4A4541] tracking-[-0.02em] leading-[1.18]">
               {guide.h1}
             </h1>
 
-            <p className="text-base text-[#5E554A] leading-relaxed mt-4">
+            <p className="text-base text-[#78716A] leading-relaxed mt-4">
               {guide.summary}
             </p>
 
-            <div className="mt-7 rounded-[14px] overflow-hidden border border-[rgba(31,27,22,0.09)] bg-[#F7F4EE] aspect-[16/9] max-h-[420px] w-full">
+            <div className="mt-7 rounded-[2px] overflow-hidden border border-[#D8D1C7] bg-[#F6F2EC] aspect-[16/9] max-h-[420px] w-full">
               <img
                 src={guide.heroImage}
                 alt={guide.h1}
@@ -130,18 +130,18 @@ export const GuideDetailPage: React.FC = () => {
           {guide.sections.map((section) => (
             <section
               key={section.heading}
-              className="bg-white border border-[rgba(31,27,22,0.09)] rounded-[14px] p-6 sm:p-8"
+              className="bg-white border border-[#D8D1C7] rounded-[2px] p-6 sm:p-8"
             >
-              <h2 className="text-xl sm:text-2xl font-medium text-[#1F1B16] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-medium text-[#4A4541] tracking-tight">
                 {section.heading}
               </h2>
-              <div className="mt-3 space-y-3 text-sm sm:text-[15px] text-[#5E554A] leading-relaxed">
+              <div className="mt-3 space-y-3 text-sm sm:text-[15px] text-[#78716A] leading-relaxed">
                 {section.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
               {section.bullets && section.bullets.length > 0 && (
-                <ul className="mt-4 space-y-2 list-disc pl-5 text-sm sm:text-[15px] text-[#1F1B16]">
+                <ul className="mt-4 space-y-2 list-disc pl-5 text-sm sm:text-[15px] text-[#4A4541]">
                   {section.bullets.map((b, idx) => (
                     <li key={idx} className="leading-relaxed">
                       {b}
@@ -154,13 +154,13 @@ export const GuideDetailPage: React.FC = () => {
 
           {/* Comparison Table */}
           {guide.comparisonRows && guide.comparisonHeaders && (
-            <section className="bg-white border border-[rgba(31,27,22,0.09)] rounded-[14px] p-6 sm:p-8 overflow-x-auto">
-              <h2 className="text-xl font-medium text-[#1F1B16] mb-4">
+            <section className="bg-white border border-[#D8D1C7] rounded-[2px] p-6 sm:p-8 overflow-x-auto">
+              <h2 className="text-xl font-medium text-[#4A4541] mb-4">
                 Side-by-Side Technical Comparison
               </h2>
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[rgba(31,27,22,0.12)] text-xs font-mono uppercase text-[#7B7266]">
+                  <tr className="border-b border-[#D8D1C7] text-xs font-mono uppercase text-[#78716A]">
                     {guide.comparisonHeaders.map((col) => (
                       <th key={col} className="py-3 pr-4">
                         {col}
@@ -172,11 +172,11 @@ export const GuideDetailPage: React.FC = () => {
                   {guide.comparisonRows.map((row) => (
                     <tr
                       key={row.factor}
-                      className="border-b border-[rgba(31,27,22,0.06)] last:border-0"
+                      className="border-b border-[#D8D1C7] last:border-0"
                     >
-                      <td className="py-3 pr-4 font-medium text-[#1F1B16]">{row.factor}</td>
-                      <td className="py-3 pr-4 text-[#0E2C68] font-medium">{row.primary}</td>
-                      <td className="py-3 pr-4 text-[#5E554A]">{row.secondary}</td>
+                      <td className="py-3 pr-4 font-medium text-[#4A4541]">{row.factor}</td>
+                      <td className="py-3 pr-4 text-[#4A4541] font-medium">{row.primary}</td>
+                      <td className="py-3 pr-4 text-[#78716A]">{row.secondary}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -185,9 +185,9 @@ export const GuideDetailPage: React.FC = () => {
           )}
 
           {/* Related Categories Strip */}
-          <section className="bg-[#0E2C68] text-white rounded-[14px] p-6 sm:p-7">
+          <section className="bg-[#4A4541] text-white rounded-[2px] p-6 sm:p-7">
             <h2 className="text-lg font-medium">Explore Matching Product Categories</h2>
-            <p className="text-sm text-[#DCE4F5] mt-1">
+            <p className="text-sm text-white/85 mt-1">
               Jump straight from specifications to active Venkatadri Industries factory SKUs.
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -195,7 +195,7 @@ export const GuideDetailPage: React.FC = () => {
                 <Link
                   key={cat.slug}
                   to={`/category/${cat.slug}`}
-                  className="inline-flex items-center gap-1.5 bg-white text-[#0E2C68] text-xs font-medium px-4 py-2.5 rounded-[8px] hover:bg-[#F7F4EE] transition-colors"
+                  className="inline-flex items-center gap-1.5 bg-white text-[#4A4541] text-xs font-medium px-4 py-2.5 rounded-[2px] hover:bg-[#F6F2EC] transition-colors"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -206,18 +206,18 @@ export const GuideDetailPage: React.FC = () => {
 
           {/* Guide FAQ */}
           <section className="space-y-3">
-            <h2 className="text-xl font-medium text-[#1F1B16]">Frequently Asked Questions</h2>
+            <h2 className="text-xl font-medium text-[#4A4541]">Frequently Asked Questions</h2>
             {guide.faqs.map((faq) => (
               <details
                 key={faq.q}
                 open
-                className="group bg-white border border-[rgba(31,27,22,0.09)] rounded-[12px] p-5"
+                className="group bg-white border border-[#D8D1C7] rounded-[2px] p-5"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#1F1B16]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-sm sm:text-base text-[#4A4541]">
                   <span>{faq.q}</span>
-                  <ChevronDown className="w-4 h-4 text-[#7B7266] shrink-0 group-open:rotate-180 transition-transform" />
+                  <ChevronDown className="w-4 h-4 text-[#78716A] shrink-0 group-open:rotate-180 transition-transform" />
                 </summary>
-                <p className="text-sm text-[#5E554A] leading-relaxed mt-3 pt-3 border-t border-[rgba(31,27,22,0.07)]">
+                <p className="text-sm text-[#78716A] leading-relaxed mt-3 pt-3 border-t border-[#D8D1C7]">
                   {faq.a}
                 </p>
               </details>
@@ -228,7 +228,7 @@ export const GuideDetailPage: React.FC = () => {
 
       {/* Recommended Products Linked from Guide */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-8 pb-12">
-        <h2 className="text-2xl font-medium text-[#1F1B16] tracking-tight mb-6">
+        <h2 className="text-2xl font-medium text-[#4A4541] tracking-tight mb-6">
           Recommended Factory Models
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

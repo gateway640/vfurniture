@@ -652,7 +652,7 @@ export const BUYING_GUIDES: BuyingGuideArticle[] = [
     h1: 'CRCA vs. Galvanized GI vs. SS 316: Selecting the Right Steel Grade for Furniture',
     summary:
       'Picking the right base alloy protects your procurement budget without over-specifying stainless everywhere—or under-specifying mild steel in corrosive zones.',
-    heroImage: '/images/machinery/CNC-Laser-Cutting-Machine-Fiber.jpg',
+    heroImage: '/images/machinery/dne-laser-cutting.jpg',
     sections: [
       {
         heading: 'CRCA (Cold Rolled Close Annealed) — Best for Precision Interior Cabinets & Workstations',

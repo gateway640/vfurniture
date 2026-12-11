@@ -1,83 +1,84 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Unslop Warm Architectural Ramp + Venkatadri Steel Navy & Accessible Accent */
-  --color-canvas: #F7F4EE;
-  --color-surface: #FFFFFF;
-  --color-raised: #EFE9DF;
-  --color-ink: #1F1B16;
-  --color-ink-secondary: #5E554A;
-  --color-ink-muted: #7B7266;
-  --color-hairline: rgba(31, 27, 22, 0.09);
+  /* Interio.com Signature Palette */
+  --color-canvas: #FFFFFF;
+  --color-sand: #F6F2EC;
+  --color-sand-deep: #ECE6DD;
+  --color-ink: #4A4541;
+  --color-ink-muted: #78716A;
+  --color-line: #D8D1C7;
 
-  --color-navy: #0E2C68;
-  --color-navy-deep: #091E4A;
-  --color-accent: #C93B32;
-  --color-accent-hover: #B02F27;
-  --color-gold: #B6842A;
+  --color-coral: #FF5D55;
+  --color-coral-hover: #EA4C44;
+  --color-crimson: #B80B32;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #1F1B16;
-    background-color: #F7F4EE;
+    color: #4A4541;
+    background-color: #FFFFFF;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    font-feature-settings: "cv02", "cv03", "cv04";
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Unified Button System — 8px radius, crisp 4.5:1 contrast, never wraps */
+  /* Signature Interio Coral Asymmetric CTA (rounded top-left 20px, sharp 2px elsewhere) */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     white-space: nowrap;
-    background-color: #C93B32;
+    background-color: #FF5D55;
     color: #FFFFFF;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 20px 2px 2px 2px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(255, 93, 85, 0.22);
+    transition: background-color 160ms ease, transform 140ms ease;
   }
   .btn-primary:hover {
-    background-color: #B02F27;
+    background-color: #EA4C44;
   }
   .btn-primary:active {
     transform: scale(0.98);
   }
 
+  /* Charcoal Architectural Primary Action */
   .btn-navy {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     white-space: nowrap;
-    background-color: #0E2C68;
+    background-color: #4A4541;
     color: #FFFFFF;
-    border-radius: 8px;
-    font-weight: 500;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 2px;
+    font-weight: 600;
+    transition: background-color 160ms ease, transform 140ms ease;
   }
   .btn-navy:hover {
-    background-color: #091E4A;
+    background-color: #36322F;
   }
   .btn-navy:active {
     transform: scale(0.98);
   }
 
+  /* Crisp Outlined White Button */
   .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -85,15 +86,14 @@
     gap: 8px;
     white-space: nowrap;
     background-color: #FFFFFF;
-    color: #1F1B16;
-    border: 1px solid rgba(31, 27, 22, 0.16);
-    border-radius: 8px;
+    color: #4A4541;
+    border: 1px solid #4A4541;
+    border-radius: 2px;
     font-weight: 500;
-    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 160ms ease, border-color 160ms ease;
   }
   .btn-secondary:hover {
-    background-color: #EFE9DF;
-    border-color: rgba(31, 27, 22, 0.28);
+    background-color: #F6F2EC;
   }
 
   .btn-ghost-dark {
@@ -102,24 +102,23 @@
     justify-content: center;
     gap: 8px;
     white-space: nowrap;
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(74, 69, 65, 0.55);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 8px;
-    font-weight: 500;
-    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 2px;
+    font-weight: 600;
+    transition: background-color 160ms ease;
   }
   .btn-ghost-dark:hover {
-    background-color: rgba(255, 255, 255, 0.22);
+    background-color: rgba(74, 69, 65, 0.8);
   }
 
-  /* Focus accessibility */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0E2C68;
+    outline: 2px solid #FF5D55;
     outline-offset: 2px;
   }
 }
