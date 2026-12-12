@@ -56,7 +56,7 @@ export const AboutPage: React.FC = () => {
           />
           <p className="text-sm font-medium text-[#E5C17B]">About {COMPANY.firmName}</p>
           <h1 className="text-3xl sm:text-5xl font-medium mt-2 max-w-3xl leading-[1.08] tracking-[-0.02em]">
-            Designed for durability. Crafted with steel precision.
+            We undertake all types of customized &amp; tailor-made steel furniture products
           </h1>
           <p className="text-sm sm:text-base text-white/80 mt-4 max-w-2xl leading-relaxed">
             {COMPANY.motto}
@@ -172,7 +172,7 @@ export const AboutPage: React.FC = () => {
                     className="flex items-center gap-2 text-xs text-[#5C626E] hover:text-[#1E222B]"
                   >
                     <Mail className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
-                    <span>{COMPANY.email}</span>
+                    <span>{COMPANY.email} (www.vfurniture.in)</span>
                   </a>
                 </div>
               </div>

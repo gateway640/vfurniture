@@ -19,8 +19,8 @@ export const QuoteDrawer: React.FC = () => {
     )
     .join('\n');
 
-  const whatsappUrl = `https://wa.me/${COMPANY.contacts[0].whatsappRaw}?text=${encodeURIComponent(
-    `Hello Venkatadri Industries,\nPlease share a quotation for the following furniture requirement:\n\n${formattedText}`
+  const whatsappUrl = `https://wa.me/${COMPANY.whatsappRaw}?text=${encodeURIComponent(
+    `Hello M/s. Venkatadri Industries,\nPlease share a quotation for the following furniture requirement:\n\n${formattedText}`
   )}`;
 
   const mailtoUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent(

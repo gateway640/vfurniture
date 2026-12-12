@@ -122,10 +122,10 @@ export const Navbar: React.FC = () => {
         className="sticky top-0 z-40 bg-white border-b border-[#E1E5EB]"
         onMouseLeave={() => setActiveMenu(null)}
       >
-        {/* Row 1 Desktop (3-Col Balanced Interio Architecture) / Mobile Top Bar */}
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-14 lg:h-16 grid grid-cols-12 items-center gap-2">
-          {/* Left: Desktop For Homes | For Businesses Switcher OR Mobile Hamburger */}
-          <div className="col-span-4 flex items-center gap-2">
+        {/* Row 1 Desktop Header Bar */}
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-16 lg:h-20 flex items-center justify-between gap-4">
+          {/* Mobile Hamburger + Left: Brand Logo */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden h-9 w-9 inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] cursor-pointer"
@@ -134,90 +134,68 @@ export const Navbar: React.FC = () => {
               {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.6} /> : <Menu className="w-5 h-5" strokeWidth={1.6} />}
             </button>
 
-            <div className="hidden lg:flex items-center gap-1">
-              <button
-                onClick={() => handleModeSwitch('home')}
-                className={`px-3.5 py-1.5 text-[12px] font-semibold rounded-[2px] whitespace-nowrap transition-colors cursor-pointer ${
-                  !isBusinessRoute
-                    ? 'bg-[#082462] text-white'
-                    : 'text-[#1E222B] hover:text-[#082462]'
-                }`}
-              >
-                For Homes
-              </button>
-              <button
-                onClick={() => handleModeSwitch('business')}
-                className={`px-3.5 py-1.5 text-[12px] font-semibold rounded-[2px] whitespace-nowrap transition-colors cursor-pointer ${
-                  isBusinessRoute
-                    ? 'bg-[#082462] text-white'
-                    : 'text-[#1E222B] hover:text-[#082462]'
-                }`}
-              >
-                For Businesses
-              </button>
-            </div>
-          </div>
-
-          {/* Center: Centered Brand Wordmark */}
-          <div className="col-span-4 flex items-center justify-center">
             <Link to="/" className="inline-flex items-center shrink-0">
               <img
-                src="/images/brand/venkatadri-logo.png"
+                src="/images/brand/venkatadri-logo-clean.png"
                 alt="M/s. Venkatadri Industries — vfurniture.in"
-                width={200}
-                height={42}
+                width={280}
+                height={95}
                 loading="eager"
-                className="h-8 sm:h-10 w-auto object-contain"
+                className="h-11 sm:h-14 lg:h-16 w-auto object-contain"
               />
             </Link>
           </div>
 
-          {/* Right: Clean Hairline Interio Action Icons */}
-          <div className="col-span-4 flex items-center justify-end gap-4 sm:gap-5">
+          {/* Right: Search Bar + Text-Labeled Header Navigation Icons */}
+          <div className="flex items-center gap-3 sm:gap-6">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden xl:flex w-52 xl:w-64 h-9 px-3 bg-[#F6F4EF] border border-[#D1D6DE] rounded-[3px] items-center gap-2 text-xs text-[#5C626E] hover:border-[#082462] transition-colors text-left cursor-pointer"
+              aria-label="Search catalog"
+              title="Search SKUs, benches, almirahs, racks"
+            >
+              <Search className="w-3.5 h-3.5 text-[#082462] shrink-0" strokeWidth={1.8} />
+              <span className="truncate">Search SKUs, benches, racks...</span>
+            </button>
+
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden lg:inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] hover:scale-110 active:scale-95 transition-all duration-150 cursor-pointer"
+              className="xl:hidden inline-flex items-center gap-1.5 text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer text-xs font-medium"
               aria-label="Search catalog"
-              title="Search SKUs"
             >
-              <Search className="w-[19px] h-[19px]" strokeWidth={1.5} />
+              <Search className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <span className="hidden md:inline">Search</span>
             </button>
 
             <Link
               to="/clients"
-              className="hidden sm:inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] hover:scale-110 active:scale-95 transition-all duration-150"
-              aria-label="Clients & Institutions"
-              title="Institutional Clients"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors"
+              title="Our Clients & Institutions"
             >
-              <Building2 className="w-[19px] h-[19px]" strokeWidth={1.5} />
+              <Building2 className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <span className="hidden sm:inline">Our Clients</span>
             </Link>
 
             <Link
               to="/contact"
-              className="hidden lg:inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] hover:scale-110 active:scale-95 transition-all duration-150"
-              aria-label="Request Bulk Quote"
-              title="Contact & Bulk BOQ"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors"
+              title="Contact Us"
             >
-              <ClipboardList className="w-[19px] h-[19px]" strokeWidth={1.5} />
+              <Phone className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <span className="hidden sm:inline">Contact</span>
             </Link>
-
-            <a
-              href={`tel:${COMPANY.contacts[0].phoneRaw}`}
-              className="lg:hidden inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] transition-colors"
-              aria-label="Call Venkatadri Industries"
-            >
-              <Phone className="w-[19px] h-[19px]" strokeWidth={1.5} />
-            </a>
 
             <button
               onClick={openDrawer}
-              className="relative inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] hover:scale-110 active:scale-95 transition-all duration-150 cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer"
               aria-label="Open quote basket"
               title="BOQ Quote List"
             >
-              <ShoppingBag className="w-[19px] h-[19px]" strokeWidth={1.5} />
+              <ShoppingBag className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <span>Quote</span>
               {totalUnits > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#082462] text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
+                <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-[#082462] text-white text-[10px] font-bold tabular-nums">
                   {totalUnits}
                 </span>
               )}
@@ -237,49 +215,37 @@ export const Navbar: React.FC = () => {
           </button>
         </div>
 
-        {/* Row 2 Desktop: Centered Category Mega-Menu Bar */}
+        {/* Row 2 Desktop: Centered Main Navigation */}
         <nav
-          className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 h-10 border-t border-[#ECEEE2] max-w-[1440px] mx-auto px-6"
+          className="hidden lg:flex items-center justify-center gap-8 xl:gap-10 h-11 border-t border-[#ECEEE2] max-w-[1440px] mx-auto px-6"
           aria-label="Main Navigation"
         >
-          {NAV_GROUPS.map((item) => (
-            <div
-              key={item.slug}
-              className="relative h-full flex items-center"
-              onMouseEnter={() => setActiveMenu(item.slug)}
-            >
+          {[
+            { label: 'Home', path: '/' },
+            { label: 'About Us', path: '/about' },
+            { label: 'Products', path: '/products' },
+            { label: 'Our Work', path: '/clients' },
+            { label: 'Contact Us', path: '/contact' },
+            { label: 'Machinery', path: '/machinery' },
+          ].map((item) => {
+            const isActive =
+              item.path === '/'
+                ? pathname === '/'
+                : pathname.startsWith(item.path);
+            return (
               <Link
+                key={item.path}
                 to={item.path}
-                className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
-                  activeMenu === item.slug || pathname === item.path
+                className={`text-[14px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
+                  isActive
                     ? 'text-[#082462] border-[#082462]'
                     : 'text-[#1E222B] border-transparent hover:text-[#082462]'
                 }`}
               >
                 {item.label}
               </Link>
-            </div>
-          ))}
-          <Link
-            to="/products"
-            className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
-              pathname === '/products'
-                ? 'text-[#082462] border-[#082462]'
-                : 'text-[#1E222B] border-transparent hover:text-[#082462]'
-            }`}
-          >
-            All Products
-          </Link>
-          <Link
-            to="/guides"
-            className={`text-[13.5px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
-              pathname.startsWith('/guides')
-                ? 'text-[#082462] border-[#082462]'
-                : 'text-[#1E222B] border-transparent hover:text-[#082462]'
-            }`}
-          >
-            Buying Guides
-          </Link>
+            );
+          })}
         </nav>
 
         {/* Clean White Interio Mega-Menu Dropdown with Smooth Reveal & Image Hover Swap */}
@@ -409,13 +375,12 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="pt-4 border-t border-[#E1E5EB] grid grid-cols-2 gap-3 text-xs font-medium text-[#1E222B]">
-              <Link to="/products" onClick={() => setMobileOpen(false)}>All Products</Link>
-              <Link to="/furniture-in-vizag" onClick={() => setMobileOpen(false)}>Furniture in Vizag</Link>
-              <Link to="/machinery" onClick={() => setMobileOpen(false)}>CNC Machinery</Link>
-              <Link to="/clients" onClick={() => setMobileOpen(false)}>Our Clients</Link>
-              <Link to="/services" onClick={() => setMobileOpen(false)}>Services</Link>
-              <Link to="/guides" onClick={() => setMobileOpen(false)}>Buying Guides</Link>
+              <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
               <Link to="/about" onClick={() => setMobileOpen(false)}>About Us</Link>
+              <Link to="/products" onClick={() => setMobileOpen(false)}>Products</Link>
+              <Link to="/clients" onClick={() => setMobileOpen(false)}>Our Work</Link>
+              <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
+              <Link to="/machinery" onClick={() => setMobileOpen(false)}>Machinery</Link>
             </div>
 
             <Link

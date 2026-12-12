@@ -101,8 +101,8 @@ export const ProductDetailPage: React.FC = () => {
     (p) => p.category === product.category && p.sku !== product.sku
   ).slice(0, 4);
 
-  const directWa = `https://wa.me/${COMPANY.contacts[0].whatsappRaw}?text=${encodeURIComponent(
-    `Hello Venkatadri Industries,\nI need a quotation for:\nModel: ${product.sku} — ${product.name}\nQuantity: ${quantity} units\nFinish: ${activeFinish}\n${customNotes ? `Custom Note: ${customNotes}` : ''}`
+  const directWa = `https://wa.me/${COMPANY.whatsappRaw}?text=${encodeURIComponent(
+    `Hello M/s. Venkatadri Industries,\nI need a quotation for:\nModel: ${product.sku} — ${product.name}\nQuantity: ${quantity} units\nFinish: ${activeFinish}\n${customNotes ? `Custom Note: ${customNotes}` : ''}`
   )}`;
 
   return (

@@ -35,20 +35,22 @@ export const COMPANY = {
   },
   contacts: [
     {
+      name: 'P. Madhu',
+      role: 'Sales & Operations',
+      phoneDisplay: '+91 80740 62117',
+      phoneRaw: '8074062117',
+      whatsappRaw: '919393126969',
+    },
+    {
       name: 'N.V. Narasimharao',
       role: 'Managing Partner',
       phoneDisplay: '+91 91773 84096',
       phoneRaw: '9177384096',
-      whatsappRaw: '919177384096',
-    },
-    {
-      name: 'P. Madhu',
-      role: 'Partner — Sales & Operations',
-      phoneDisplay: '+91 80740 62117',
-      phoneRaw: '8074062117',
-      whatsappRaw: '918074062117',
+      whatsappRaw: '919393126969',
     },
   ],
+  whatsappDisplay: '+91 93931 26969',
+  whatsappRaw: '919393126969',
   email: 'venkatadriindustries999@gmail.com',
   gstNo: '37AASFV8330L2ZB',
   certifications: [
@@ -93,6 +95,6 @@ export const FAQS = [
   },
   {
     q: 'How can I request a bulk quotation or technical specification sheet?',
-    a: 'Use the "Add to Quote" button on any product card to build your Bill of Quantities (BOQ), or visit our Contact page to submit custom dimensions. You can send your enquiry list directly via email to venkatadriindustries999@gmail.com or connect immediately on WhatsApp with N.V. Narasimharao (+91 91773 84096) or P. Madhu (+91 80740 62117).',
+    a: 'Use the "Add to Quote" button on any product card to build your Bill of Quantities (BOQ), or visit our Contact page to submit custom dimensions. You can send your enquiry list directly via email to venkatadriindustries999@gmail.com (www.vfurniture.in) or connect immediately on WhatsApp at +91 93931 26969 with P. Madhu (+91 80740 62117) or N.V. Narasimharao (+91 91773 84096).',
   },
 ];

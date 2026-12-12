@@ -29,19 +29,19 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/25">
           {/* Brand Column */}
           <div className="lg:col-span-3 space-y-5">
-            <div className="inline-block bg-white px-3.5 py-2 rounded-[2px]">
+            <div className="inline-block bg-white px-4 py-2.5 rounded-[2px]">
               <img
-                src="/images/brand/venkatadri-logo.png"
+                src="/images/brand/venkatadri-logo-clean.png"
                 alt="M/s. Venkatadri Industries steel furniture manufacturer Visakhapatnam"
-                width={200}
-                height={48}
+                width={280}
+                height={95}
                 loading="lazy"
                 decoding="async"
-                className="h-9 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
             </div>
             <p className="text-xs text-white/80 leading-relaxed max-w-xs">
-              {COMPANY.firmName} — CNC &amp; fiber-laser steel furniture manufacturing plant in
+              {COMPANY.firmName} — CNC &amp; fiber-laser steel furniture manufacturer in
               Autonagar, Gajuwaka, Visakhapatnam.
             </p>
             <div>
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-[13px] text-white/80">
               <li><Link to="/about" className="hover:text-white transition-colors">About us</Link></li>
               <li><Link to="/about#philosophy" className="hover:text-white transition-colors">Design philosophy</Link></li>
-              <li><Link to="/machinery" className="hover:text-white transition-colors">CNC plant &amp; process</Link></li>
+              <li><Link to="/machinery" className="hover:text-white transition-colors">CNC &amp; machinery</Link></li>
               <li><Link to="/clients" className="hover:text-white transition-colors">Institutional clients</Link></li>
               <li><Link to="/clients#partners" className="hover:text-white transition-colors">Brand partners</Link></li>
               <li><Link to="/business" className="hover:text-white transition-colors">For businesses</Link></li>
@@ -129,8 +129,28 @@ export const Footer: React.FC = () => {
               ))}
             </div>
             <p className="text-xs">
+              WhatsApp:{' '}
+              <a
+                href={`https://wa.me/${COMPANY.whatsappRaw}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white hover:underline font-medium"
+              >
+                {COMPANY.whatsappDisplay}
+              </a>
+            </p>
+            <p className="text-xs">
               <a href={`mailto:${COMPANY.email}`} className="hover:text-white">
                 {COMPANY.email}
+              </a>
+              <span className="text-white/50"> · </span>
+              <a
+                href={COMPANY.websiteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white hover:underline font-medium"
+              >
+                {COMPANY.domain}
               </a>
             </p>
             <a
@@ -194,7 +214,7 @@ export const Footer: React.FC = () => {
 
           <div className="space-y-3">
             <p className="text-base font-medium text-white mb-3">
-              Popular searches &amp; delivery hubs in Andhra Pradesh
+              Popular searches &amp; delivery hubs in <span className="whitespace-nowrap">Andhra Pradesh</span>
             </p>
             <p>
               <Link to="/furniture-in-vizag" className="hover:text-white">Furniture in Vizag</Link> |{' '}

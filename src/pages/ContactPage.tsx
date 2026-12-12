@@ -31,7 +31,7 @@ export const ContactPage: React.FC = () => {
   const meta = getStaticPageMeta(
     '/contact',
     'Contact Venkatadri Industries — Autonagar, Visakhapatnam',
-    'Request bulk institutional quotes, custom CAD fabrication & plant visits at Plot 125, D Block, IDA Autonagar, Gajuwaka, Visakhapatnam. Call 9177384096.'
+    'Request bulk institutional quotes & custom CAD fabrication at Plot 125, D Block, IDA Autonagar, Gajuwaka, Visakhapatnam. Call 8074062117 or WhatsApp 9393126969.'
   );
   const schemas = useMemo(
     () => [
@@ -50,7 +50,7 @@ export const ContactPage: React.FC = () => {
   };
 
   const whatsappBody = `Hello Venkatadri Industries,\nEnquiry Type: ${enquiryType.toUpperCase()}\nName: ${fullName}\nOrganization: ${organization}\nPhone: ${phone}\nCity: ${city}\nDetails:\n${message}`;
-  const whatsappLink = `https://wa.me/${COMPANY.contacts[0].whatsappRaw}?text=${encodeURIComponent(whatsappBody)}`;
+  const whatsappLink = `https://wa.me/${COMPANY.whatsappRaw}?text=${encodeURIComponent(whatsappBody)}`;
   const emailLink = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
     `[vfurniture.in] ${enquiryType.toUpperCase()} Enquiry from ${organization || fullName}`
   )}&body=${encodeURIComponent(whatsappBody)}`;
@@ -72,14 +72,11 @@ export const ContactPage: React.FC = () => {
             items={[{ name: 'Home', path: '/' }, { name: 'Contact & Quote Desk' }]}
             className="mb-4"
           />
-          <p className="text-sm font-medium text-[#E5C17B]">
-            Direct factory quotation & plant visit
-          </p>
           <h1 className="text-3xl sm:text-5xl font-medium mt-2 tracking-[-0.02em]">
-            Contact {COMPANY.shortName}
+            Contact {COMPANY.firmName}
           </h1>
           <p className="text-sm sm:text-base text-white/80 mt-2 max-w-2xl">
-            Reach our managing partners for bulk institutional quotes, custom CAD fabrication, hospital/pharma tenders, or plant visits in Autonagar, Visakhapatnam.
+            Reach us for bulk institutional quotes, custom CAD fabrication, or showroom visits in Autonagar, Visakhapatnam.
           </p>
         </div>
       </section>
@@ -164,7 +161,7 @@ export const ContactPage: React.FC = () => {
                     type="text"
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    placeholder="College, hospital, plant, or home"
+                    placeholder="College, hospital, office, or home"
                     className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
                   />
                 </div>
@@ -260,7 +257,7 @@ export const ContactPage: React.FC = () => {
                 <div key={ct.phoneRaw} className="flex items-center justify-between gap-2">
                   <div>
                     <p className="font-medium text-[#1E222B]">{ct.name}</p>
-                    <p className="text-xs text-[#5C626E]">{ct.role}</p>
+                    {ct.role && <p className="text-xs text-[#5C626E]">{ct.role}</p>}
                   </div>
                   <a
                     href={`tel:${ct.phoneRaw}`}
@@ -275,9 +272,29 @@ export const ContactPage: React.FC = () => {
 
             <div className="border-t border-[#D1D6DE] pt-4 text-sm space-y-2">
               <div className="flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-[#16A34A] shrink-0" strokeWidth={1.5} />
+                <a
+                  href={`https://wa.me/${COMPANY.whatsappRaw}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[#1E222B] hover:underline"
+                >
+                  WhatsApp: {COMPANY.whatsappDisplay}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
                 <Mail className="w-4 h-4 text-[#1E222B] shrink-0" strokeWidth={1.5} />
                 <a href={`mailto:${COMPANY.email}`} className="font-medium text-[#1E222B] hover:underline">
                   {COMPANY.email}
+                </a>
+                <span className="text-[#5C626E]">·</span>
+                <a
+                  href={COMPANY.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[#082462] hover:underline"
+                >
+                  {COMPANY.domain}
                 </a>
               </div>
               <div className="flex items-center gap-2 text-xs text-[#5C626E] font-mono">

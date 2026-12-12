@@ -21,7 +21,7 @@ export const FactoryVisitCTA: React.FC = () => {
         {/* Exact Interio Translucent Frosted Overlay Card */}
         <div className="w-full max-w-md bg-[#1E222B]/78 backdrop-blur-[3px] text-white px-7 py-9 sm:px-9 sm:py-10 text-center">
           <h2 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.015em]">
-            Visit our plant near you
+            Visit our showroom near you
           </h2>
           <p className="text-xs sm:text-sm text-white/90 mt-3 leading-relaxed">
             {COMPANY.address.full}. Inspect gauge thicknesses, 40–60 μm powder coat swatches, and active CNC fabrication with our partners (+91 {COMPANY.contacts[0].phoneRaw}).
