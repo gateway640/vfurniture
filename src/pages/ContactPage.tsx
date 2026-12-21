@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { MapPin, Phone, Mail, ShieldCheck, MessageCircle, ExternalLink, Check } from 'lucide-react';
 import { COMPANY } from '../data/company';
+import { SOCIAL_CHANNELS } from '../components/common/SocialIcons';
 import { useQuote } from '../context/QuoteContext';
 import { SeoHead } from '../components/seo/SeoHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
@@ -150,7 +151,22 @@ export const ContactPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5 text-[13.5px] text-[#5C626E]">
                 <ShieldCheck className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.65} />
-                <span>GST {COMPANY.gstNo} · {COMPANY.workingHours}</span>
+                <span><strong className="font-bold text-[#1E222B]">GST {COMPANY.gstNo}</strong> · {COMPANY.workingHours}</span>
+              </div>
+              <div className="pt-2 flex flex-wrap items-center gap-2">
+                {SOCIAL_CHANNELS.filter((c) => c.id !== 'phone' && c.id !== 'whatsapp').map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${item.label} — Venkatadri Industries`}
+                    title={item.label}
+                    className={`w-10 h-10 rounded-[2px] ${item.bgClass} text-white flex items-center justify-center transition-transform hover:scale-105`}
+                  >
+                    {item.renderIcon('w-5 h-5')}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

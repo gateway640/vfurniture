@@ -83,7 +83,14 @@ export function buildFurnitureStoreSchema(): Record<string, unknown> {
         availableLanguage: ['English', 'Telugu', 'Hindi'],
       },
     ],
-    sameAs: [COMPANY.address.googleMapsShareUrl, `${SITE_URL}/`],
+    sameAs: [
+      COMPANY.address.googleMapsShareUrl,
+      `${SITE_URL}/`,
+      COMPANY.socials.facebookUrl,
+      COMPANY.socials.instagramUrl,
+      COMPANY.socials.youtubeUrl,
+      COMPANY.socials.twitterUrl,
+    ],
   };
 }
 

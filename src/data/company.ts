@@ -54,8 +54,11 @@ export const COMPANY = {
   email: 'venkatadriindustries999@gmail.com',
   gstNo: '37AASFV8330L2ZB',
   socials: {
-    youtubeUrl: 'https://www.youtube.com/',
-    instagramUrl: 'https://www.instagram.com/',
+    facebookUrl: 'https://www.facebook.com/venkatadriindustries/',
+    instagramUrl: 'https://www.instagram.com/venkatadriindustries/',
+    youtubeUrl: 'https://www.youtube.com/@venkatadriindustries999',
+    twitterUrl: 'https://x.com/venkatadri02',
+    linkedinUrl: 'https://www.linkedin.com/',
   },
   certifications: [
     { code: 'GSTIN', label: 'GST Registered', value: '37AASFV8330L2ZB' },

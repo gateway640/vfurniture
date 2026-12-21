@@ -206,7 +206,7 @@ export const ProductDetailPage: React.FC = () => {
               </Link>
             </div>
             <p className="text-xs text-[#5C626E] leading-relaxed">
-              Factory-direct manufacturing for schools, colleges, corporates, hospitals &amp; industrial buyers with GST {COMPANY.gstNo} compliance.
+              Factory-direct manufacturing for schools, colleges, corporates, hospitals &amp; industrial buyers with <strong className="font-bold text-[#1E222B]">GST {COMPANY.gstNo}</strong> compliance.
             </p>
           </div>
 
@@ -371,7 +371,7 @@ export const ProductDetailPage: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span>40–60 μm Coat</span>
             </div>
-            <div className="font-mono">{COMPANY.gstNo}</div>
+            <div className="font-bold text-[#1E222B]">GST {COMPANY.gstNo}</div>
           </div>
         </div>
       </section>

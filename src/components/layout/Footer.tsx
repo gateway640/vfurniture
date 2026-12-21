@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, ExternalLink } from 'lucide-react';
 import { COMPANY } from '../../data/company';
+import { SOCIAL_CHANNELS } from '../common/SocialIcons';
 
 const SERVICE_CITIES = [
   { name: 'Visakhapatnam', to: '/furniture-in-vizag' },
@@ -24,7 +25,7 @@ const SERVICE_CITIES = [
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#1E222B] text-[#E6E1DA] pt-14 pb-8">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-14 lg:px-20">
         {/* Upper 5-Column Directory matching Interio Footer Geometry */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/25">
           {/* Brand Column */}
@@ -45,15 +46,8 @@ export const Footer: React.FC = () => {
               Autonagar, Gajuwaka, Visakhapatnam.
             </p>
             <div>
-              <p className="text-xs font-semibold text-white mb-2.5">Direct channels</p>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`tel:${COMPANY.contacts[0].phoneRaw}`}
-                  aria-label="Call Venkatadri Industries"
-                  className="w-9 h-9 border border-white/45 flex items-center justify-center hover:border-[#C29A53] hover:text-[#E5C17B] transition-colors"
-                >
-                  <Phone className="w-4 h-4" strokeWidth={1.5} />
-                </a>
+              <p className="text-xs font-semibold text-white mb-2.5">Direct channels &amp; socials</p>
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${COMPANY.email}`}
                   aria-label="Email Venkatadri Industries"
@@ -70,6 +64,19 @@ export const Footer: React.FC = () => {
                 >
                   <MapPin className="w-4 h-4" strokeWidth={1.5} />
                 </a>
+                {SOCIAL_CHANNELS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    aria-label={`${item.label} — Venkatadri Industries`}
+                    title={item.label}
+                    className={`w-9 h-9 border border-white/45 flex items-center justify-center transition-colors ${item.hoverFooterClass}`}
+                  >
+                    {item.renderIcon('w-4 h-4')}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -240,7 +247,7 @@ export const Footer: React.FC = () => {
         {/* Legal Row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>
-            © {new Date().getFullYear()} {COMPANY.firmName} ({COMPANY.domain}) · GSTIN {COMPANY.gstNo}
+            © {new Date().getFullYear()} {COMPANY.firmName} ({COMPANY.domain}) · <strong className="font-bold text-white">GSTIN {COMPANY.gstNo}</strong>
           </p>
           <div className="flex items-center gap-6">
             <Link to="/about" className="hover:text-white">About Us</Link>

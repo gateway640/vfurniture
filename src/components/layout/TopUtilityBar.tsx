@@ -8,7 +8,7 @@ export const TopUtilityBar: React.FC = () => {
     <div className="hidden lg:block bg-white border-b border-[#D1D6DE] text-[#1E222B] text-[13.5px] xl:text-[15px] font-medium">
       <div className="max-w-[1440px] mx-auto px-6 xl:px-10 h-12 flex items-center justify-between gap-4">
         <span className="text-[#1E222B] whitespace-nowrap">
-          {COMPANY.firmName} · GST {COMPANY.gstNo}
+          {COMPANY.firmName} · <strong className="font-bold">GST {COMPANY.gstNo}</strong>
         </span>
 
         <div className="flex items-center gap-5 xl:gap-8">
