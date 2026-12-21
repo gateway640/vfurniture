@@ -66,7 +66,7 @@ export const ContactPage: React.FC = () => {
         schemas={schemas}
       />
       <section className="bg-[#1E222B] text-white py-14">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14">
           <Breadcrumbs
             theme="dark"
             items={[{ name: 'Home', path: '/' }, { name: 'Contact & Quote Desk' }]}
@@ -81,7 +81,7 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Company Details + Map */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white rounded-[2px] border border-[#D1D6DE] p-6 sm:p-7 space-y-5">

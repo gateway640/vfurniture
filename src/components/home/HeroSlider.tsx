@@ -73,8 +73,8 @@ export const HeroSlider: React.FC = () => {
         </div>
       ))}
 
-      {/* Main Content Over Photo (Clean Left Alignment matching Interio Hero) */}
-      <div className="relative z-20 flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-12 pt-16 pb-20 sm:pt-24 sm:pb-24 flex items-center">
+      {/* Main Content Over Photo (Clean Left Alignment with clearance for Left Sticky Bar) */}
+      <div className="relative z-20 flex-1 max-w-[1440px] w-full mx-auto pl-12 pr-5 sm:pl-16 sm:pr-8 lg:px-16 pt-16 pb-20 sm:pt-24 sm:pb-24 flex items-center">
         <div key={slide.id} className="max-w-xl text-white animate-panel-enter">
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#E5C17B] mb-3">
             {slide.eyebrow}

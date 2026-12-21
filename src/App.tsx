@@ -6,6 +6,7 @@ import { ScrollToTop } from './components/common/ScrollToTop';
 import { Navbar } from './components/layout/Navbar';
 import { QuoteDrawer } from './components/layout/QuoteDrawer';
 import { Footer } from './components/layout/Footer';
+import { StickyLeftActions } from './components/layout/StickyLeftActions';
 
 import { HomePage } from './pages/HomePage';
 import { BusinessPage } from './pages/BusinessPage';
@@ -63,6 +64,7 @@ export function AppShell() {
             </Routes>
           </main>
           <Footer />
+          <StickyLeftActions />
           <QuoteDrawer />
         </div>
       </QuoteProvider>

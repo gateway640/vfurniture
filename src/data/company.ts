@@ -53,6 +53,10 @@ export const COMPANY = {
   whatsappRaw: '919393126969',
   email: 'venkatadriindustries999@gmail.com',
   gstNo: '37AASFV8330L2ZB',
+  socials: {
+    youtubeUrl: 'https://www.youtube.com/',
+    instagramUrl: 'https://www.instagram.com/',
+  },
   certifications: [
     { code: 'GSTIN', label: 'GST Registered', value: '37AASFV8330L2ZB' },
     { code: 'ISO', label: 'ISO Certified', value: 'Quality Management System' },
