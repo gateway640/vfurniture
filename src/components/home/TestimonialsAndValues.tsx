@@ -70,7 +70,7 @@ export const TestimonialsAndValues: React.FC = () => {
 
   return (
     <section className="py-14 bg-white overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-14">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-14 lg:px-20 space-y-14">
         {/* Header & Direct Google Reviews Link */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E1E5EB] pb-5">
           <div>

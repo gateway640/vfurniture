@@ -170,7 +170,7 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {/* Exact Interio Horizontal Filter Bar matching Screenshot pdp_top.png */}
-      <div className="border-y border-[#E1E5EB] bg-white lg:sticky lg:top-[148px] z-20">
+      <div className="border-y border-[#E1E5EB] bg-white lg:sticky lg:top-[160px] z-20">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <button

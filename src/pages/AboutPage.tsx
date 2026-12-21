@@ -64,7 +64,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="bg-[#F6F4EF] border-b border-[#D1D6DE] sticky top-20 lg:top-[148px] z-30">
+      <div className="bg-[#F6F4EF] border-b border-[#D1D6DE] sticky top-20 lg:top-[160px] z-30">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium text-[#5C626E]">
           <a href="#story" className="hover:text-[#1E222B] whitespace-nowrap">Company story</a>
           <a href="#philosophy" className="hover:text-[#1E222B] whitespace-nowrap">Core values</a>

@@ -199,7 +199,7 @@ export const Navbar: React.FC = () => {
 
         {/* Row 2 Desktop: Centered Main Navigation */}
         <nav
-          className="hidden lg:flex items-center justify-center gap-8 xl:gap-10 h-11 border-t border-[#ECEEE2] max-w-[1440px] mx-auto px-6"
+          className="hidden lg:flex items-center justify-center gap-8 xl:gap-12 h-14 border-t border-[#ECEEE2] max-w-[1440px] mx-auto px-6"
           aria-label="Main Navigation"
         >
           {[
@@ -218,7 +218,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-[14px] font-medium whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
+                className={`text-[16px] xl:text-[17.5px] font-semibold tracking-[-0.01em] whitespace-nowrap h-full inline-flex items-center border-b-2 transition-colors ${
                   isActive
                     ? 'text-[#082462] border-[#082462]'
                     : 'text-[#1E222B] border-transparent hover:text-[#082462]'
@@ -331,13 +331,13 @@ export const Navbar: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-4 border-t border-[#E1E5EB] grid grid-cols-2 gap-3 text-xs font-medium text-[#1E222B]">
-              <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
-              <Link to="/about" onClick={() => setMobileOpen(false)}>About Us</Link>
-              <Link to="/products" onClick={() => setMobileOpen(false)}>Products</Link>
-              <Link to="/clients" onClick={() => setMobileOpen(false)}>Our Work</Link>
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
-              <Link to="/machinery" onClick={() => setMobileOpen(false)}>Machinery</Link>
+            <div className="pt-4 border-t border-[#E1E5EB] grid grid-cols-2 gap-3 text-sm font-semibold text-[#1E222B]">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="py-1">Home</Link>
+              <Link to="/about" onClick={() => setMobileOpen(false)} className="py-1">About Us</Link>
+              <Link to="/products" onClick={() => setMobileOpen(false)} className="py-1">Products</Link>
+              <Link to="/clients" onClick={() => setMobileOpen(false)} className="py-1">Our Work</Link>
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-1">Contact Us</Link>
+              <Link to="/machinery" onClick={() => setMobileOpen(false)} className="py-1">Machinery</Link>
             </div>
 
             <Link
