@@ -27,7 +27,6 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildProductSchema,
-  getIndicativePrice,
 } from '../lib/seo/schemas';
 
 export const ProductDetailPage: React.FC = () => {
@@ -85,7 +84,6 @@ export const ProductDetailPage: React.FC = () => {
   const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const activeImg = gallery[selectedImgIdx] || product.image;
   const activeFinish = selectedFinish || product.finishOptions[0] || 'Standard Powder Coat';
-  const indicativePrice = getIndicativePrice(product.sku);
   const productMeta = getProductMeta(product);
   const productSchemas = [
     buildProductSchema(product),
@@ -191,22 +189,13 @@ export const ProductDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* Price Line */}
-          <div className="flex flex-wrap items-baseline gap-3">
-            <span className="text-2xl sm:text-3xl font-semibold text-[#1E222B] tabular-nums">
-              ₹{indicativePrice.toLocaleString('en-IN')}
-            </span>
-            <span className="text-xs text-[#5C626E]">Indicative Ex-Works Base</span>
-            <span className="text-xs font-medium text-[#082462]">Bulk BOQ Pricing</span>
-          </div>
-
-          {/* Interio-style Bulk / Institutional Offer Card */}
+          {/* Institutional & Bulk Quotation Highlight Card (No Prices Shown) */}
           <div className="bg-white border border-[#E1E5EB] p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Tag className="w-4 h-4 text-[#082462] shrink-0" />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#082462]">
-                  Institutional &amp; Bulk Tenders
+                  Custom Fabrication &amp; Bulk Quote
                 </span>
               </div>
               <Link
@@ -217,7 +206,7 @@ export const ProductDetailPage: React.FC = () => {
               </Link>
             </div>
             <p className="text-xs text-[#5C626E] leading-relaxed">
-              Direct ex-factory rates for schools, colleges, corporates &amp; PSUs with GST 37AASFV8330L2ZB compliance.
+              Factory-direct manufacturing for schools, colleges, corporates, hospitals &amp; industrial buyers with GST {COMPANY.gstNo} compliance.
             </p>
           </div>
 

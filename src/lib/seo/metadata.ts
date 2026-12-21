@@ -21,7 +21,7 @@ export function getHomeMeta(): RouteMeta {
   return {
     title: formatSeoTitle('Furniture in Vizag | Venkatadri Industries Visakhapatnam'),
     description: formatSeoDescription(
-      'Buy factory-direct steel, office, institutional, hospital & home furniture in Visakhapatnam from Venkatadri Industries, Autonagar Gajuwaka. Custom sizes, bulk pricing & delivery.'
+      'Factory-direct steel, office, institutional, hospital & home furniture in Visakhapatnam from M/s. Venkatadri Industries, Autonagar Gajuwaka. Custom sizes & PAN-AP delivery.'
     ),
     canonical: buildCanonicalUrl('/'),
     ogImage: DEFAULT_OG_IMAGE,
@@ -60,7 +60,7 @@ export function getCategoryMeta(cat: CategoryMeta): RouteMeta {
   return {
     title: formatSeoTitle(`${cat.name} in Visakhapatnam | Buy Factory Direct`),
     description: formatSeoDescription(
-      `Buy ${cat.name.toLowerCase()} in Vizag directly from Venkatadri Industries. ${cat.tagline}. Custom gauges, bulk pricing & installation across Andhra Pradesh.`
+      `Buy ${cat.name.toLowerCase()} in Vizag directly from Venkatadri Industries. ${cat.tagline}. Custom gauges, tailored sizes & installation across Andhra Pradesh.`
     ),
     canonical: buildCanonicalUrl(`/category/${cat.slug}`),
     ogImage: toAbsoluteImageUrl(cat.heroImage),
@@ -71,7 +71,7 @@ export function getCategoryMeta(cat: CategoryMeta): RouteMeta {
 
 export function getProductMeta(product: ProductItem): RouteMeta {
   return {
-    title: formatSeoTitle(`${product.name} (${product.sku}) | Price & Spec Vizag`),
+    title: formatSeoTitle(`${product.name} (${product.sku}) | Spec & Quote Vizag`),
     description: formatSeoDescription(
       `Buy ${product.name} (${product.sku}) in Visakhapatnam. ${product.materialGrade}. Size: ${product.dimensions}. Direct factory quote & delivery in Vizag and Andhra Pradesh.`
     ),

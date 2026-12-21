@@ -76,7 +76,7 @@ export const LOCAL_SEO_PAGES: LocalSeoPage[] = [
     seoDescription:
       'Direct CNC steel furniture manufacturer in Vizag. Buy office tables, classroom desks, almirahs, lockers & racks with fast Gajuwaka factory delivery.',
     h1: 'Direct-Factory Steel, Office & Institutional Furniture in Vizag',
-    eyebrow: 'Visakhapatnam Manufacturing Plant · Direct Ex-Works Pricing',
+    eyebrow: 'Visakhapatnam Manufacturing Plant · Direct Factory Supply',
     lead:
       'M/s. Venkatadri Industries manufactures heavy-gauge TATA, JSW, and Jindal steel furniture at our 10,000 sq. ft. CNC production facility in IDA Autonagar, Gajuwaka — supplying offices, schools, steel plants, pharma parks, and homes across Vizag.',
     neighborhoodsCovered: [

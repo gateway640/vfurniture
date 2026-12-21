@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Check, Eye, Plus } from 'lucide-react';
 import { ProductItem } from '../../data/products';
 import { useQuote } from '../../context/QuoteContext';
-import { getIndicativePrice } from '../../lib/seo/schemas';
 
 interface ProductCardProps {
   product: ProductItem;
@@ -39,7 +38,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
   const [selectedSwatchIdx, setSelectedSwatchIdx] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
 
-  const indicativePrice = getIndicativePrice(product.sku);
   const hoverImg = product.hoverImage || product.gallery?.[1];
   const selectedFinish = product.finishOptions[selectedSwatchIdx] || product.finishOptions[0] || 'Standard';
 
@@ -129,26 +127,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         )}
       </div>
 
-      {/* Borderless Metadata Strip Underneath */}
+      {/* Borderless Metadata Strip Underneath (Specs & Quote Only — No Prices) */}
       <div className="pt-3 flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <Link
-            to={`/product/${product.slug}`}
-            className="text-[14px] font-medium text-[#1E222B] group-hover:text-[#082462] transition-colors duration-200 leading-snug line-clamp-2 flex-1"
-          >
-            {product.name}
-          </Link>
-          <span className="text-[14px] font-semibold text-[#1E222B] tabular-nums shrink-0">
-            ₹{indicativePrice.toLocaleString('en-IN')}
-          </span>
-        </div>
+        <Link
+          to={`/product/${product.slug}`}
+          className="text-[14px] font-medium text-[#1E222B] group-hover:text-[#082462] transition-colors duration-200 leading-snug line-clamp-2"
+        >
+          {product.name}
+        </Link>
 
-        <div className="flex items-center justify-between gap-2 mt-1">
-          <p className="text-[12px] text-[#5C626E] truncate">{product.gaugeSummary}</p>
-          <span className="text-[11px] font-medium text-[#082462] whitespace-nowrap shrink-0">
-            Ex-Works Base
-          </span>
-        </div>
+        <p className="text-[12px] text-[#5C626E] truncate mt-1">{product.gaugeSummary}</p>
 
         {/* Interactive Finish Swatches */}
         {product.finishOptions.length > 0 && (

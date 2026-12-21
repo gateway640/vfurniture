@@ -2,70 +2,6 @@ import { COMPANY } from '../../data/company';
 import { ProductItem } from '../../data/products';
 import { SITE_URL, toAbsoluteImageUrl } from './config';
 
-export const INDICATIVE_PRICE_MAP: Record<string, number> = {
-  'VEF 001': 6850,
-  'VEF 002': 7200,
-  'VEF 003': 6400,
-  'VEF 004': 4450,
-  'VEF 005': 5900,
-  'VEF 006': 7600,
-  'VEF 007': 7400,
-  'VEF 008': 7950,
-  'VEF 009': 6900,
-  'VSS 001': 2850,
-  'VSS 002': 3650,
-  'VSS 003': 2450,
-  'VSS 004': 3800,
-  'VSS 005': 4650,
-  'VSS 006': 3950,
-  'VSS 007': 4350,
-  'VSS 008': 3900,
-  'VSS 009': 4150,
-  'VSS 010': 8800,
-  'VSS 011': 14500,
-  'VSS 012': 16800,
-  'VOF 001': 12800,
-  'VOF 002': 14900,
-  'VOF 003': 16400,
-  'VOF 004': 11200,
-  'VOF 005': 68500,
-  'VOF 006': 18500,
-  'VOF 007': 4250,
-  'VOF 008': 6850,
-  'VOF 009': 11900,
-  'VOF 010': 78000,
-  'VIF 001': 4950,
-  'VIF 002': 8900,
-  'VIF 003': 14200,
-  'VIF 004': 19800,
-  'VIF 005': 26500,
-  'VIF 006': 3850,
-  'VIF 007': 16200,
-  'VIF 008': 13800,
-  'VIF 009': 7250,
-  'VRF 001': 15800,
-  'VRF 002': 14500,
-  'VRF 003': 45000,
-  'VRF 004': 5400,
-  'VRF 005': 19500,
-  'VRF 006': 36000,
-  'VCF 001': 15500,
-  'VCF 002': 24500,
-  'VCF 003': 9800,
-  'VCF 004': 14800,
-  'VCF 005': 11400,
-  'VCF 006': 5650,
-  'VHF 001': 2250,
-  'VHF 002': 8900,
-  'VPH 001': 28500,
-  'VPH 002': 11200,
-  'VCF 007': 14600,
-};
-
-export function getIndicativePrice(sku: string): number {
-  return INDICATIVE_PRICE_MAP[sku] || 7500;
-}
-
 export function buildFurnitureStoreSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -86,11 +22,8 @@ export function buildFurnitureStoreSchema(): Record<string, unknown> {
     email: COMPANY.email,
     taxID: COMPANY.gstNo,
     foundingDate: '2022',
-    priceRange: '₹₹',
     openingHours: 'Mo-Sa 09:00-18:30',
     hasMap: COMPANY.address.googleMapsShareUrl,
-    currenciesAccepted: 'INR',
-    paymentAccepted: 'Cash, NEFT, RTGS, UPI, Institutional Purchase Order',
     knowsAbout: [
       'Steel Furniture Manufacturing',
       'Modular Office Workstations',
@@ -187,7 +120,6 @@ export function buildProductSchema(product: ProductItem): Record<string, unknown
     Boolean
   ) as string[];
   const images = Array.from(new Set(rawList)).map(toAbsoluteImageUrl);
-  const price = getIndicativePrice(product.sku);
 
   return {
     '@context': 'https://schema.org',
@@ -216,60 +148,6 @@ export function buildProductSchema(product: ProductItem): Record<string, unknown
       { '@type': 'PropertyValue', name: 'Gauge / Specification', value: product.gaugeSummary },
       { '@type': 'PropertyValue', name: 'Finish Options', value: product.finishOptions.join(', ') },
     ],
-    offers: {
-      '@type': 'Offer',
-      url: `${SITE_URL}/product/${product.slug}`,
-      priceCurrency: 'INR',
-      price: price.toString(),
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: COMPANY.firmName,
-      },
-      areaServed: {
-        '@type': 'State',
-        name: 'Andhra Pradesh',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0',
-          currency: 'INR',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'IN',
-          addressRegion: ['AP', 'TS', 'OR'],
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 5,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 7,
-            unitCode: 'DAY',
-          },
-        },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'IN',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 7,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
-    },
   };
 }
 

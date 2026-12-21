@@ -17,7 +17,7 @@ export const FlagshipSectors: React.FC = () => {
               We enhance modern businesses and working environments
             </h2>
             <p className="text-sm sm:text-[15px] text-[#5C626E] mt-3 leading-relaxed max-w-md">
-              Your campus, hospital, office, or plant demands dependable engineering. We manufacture ISO, BIFMA, and GreenGuard compliant systems at factory-direct pricing.
+              Your campus, hospital, office, or plant demands dependable engineering. We manufacture ISO, BIFMA, and GreenGuard compliant systems with factory-direct custom fabrication.
             </p>
             <Link to="/business" className="mt-7 h-12 px-8 text-sm btn-primary">
               <span>Go to business</span>
