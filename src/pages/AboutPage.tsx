@@ -64,7 +64,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="bg-[#F6F4EF] border-b border-[#D1D6DE] sticky top-16 z-30">
+      <div className="bg-[#F6F4EF] border-b border-[#D1D6DE] sticky top-20 lg:top-[148px] z-30">
         <div className="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium text-[#5C626E]">
           <a href="#story" className="hover:text-[#1E222B] whitespace-nowrap">Company story</a>
           <a href="#philosophy" className="hover:text-[#1E222B] whitespace-nowrap">Core values</a>
@@ -80,7 +80,7 @@ export const AboutPage: React.FC = () => {
               Established {COMPANY.establishedYear} · {COMPANY.experienceYears} years management experience
             </p>
             <h2 className="text-2xl sm:text-3xl font-medium text-[#1E222B] tracking-[-0.015em]">
-              Sheet-metal manufacturing in Autonagar, Visakhapatnam
+              Steel furniture manufacturing in Autonagar, Visakhapatnam
             </h2>
             <p>
               Established in {COMPANY.establishedYear}, <strong className="font-medium text-[#1E222B]">{COMPANY.firmName}</strong> is a steel furniture manufacturing company committed to delivering high-quality, durable, and long-lasting furniture solutions. Backed by a management team with over <strong className="font-medium text-[#1E222B]">25 years of industry experience</strong>, we combine technical expertise, manufacturing excellence, and customer-focused service.

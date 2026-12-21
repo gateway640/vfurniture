@@ -82,9 +82,93 @@ export const ContactPage: React.FC = () => {
       </section>
 
       <div className="max-w-[1440px] mx-auto px-4 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 bg-white rounded-[2px] border border-[#D1D6DE] p-6 sm:p-8">
-          <h2 className="text-xl font-medium text-[#1E222B] mb-4">What are you looking for?</h2>
-          <div className="flex flex-wrap gap-2 mb-6">
+        {/* Left Column: Company Details + Map */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="bg-white rounded-[2px] border border-[#D1D6DE] p-6 sm:p-7 space-y-5">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#1E222B]">{COMPANY.firmName}</h2>
+            <div className="flex items-start gap-3 text-[15px] text-[#5C626E] leading-relaxed">
+              <MapPin className="w-5 h-5 text-[#082462] shrink-0 mt-1" strokeWidth={1.65} />
+              <div>
+                <p className="font-medium text-[#1E222B]">{COMPANY.address.line1}</p>
+                <p>{COMPANY.address.line2}</p>
+                <a
+                  href={COMPANY.address.googleMapsShareUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#082462] hover:underline mt-2.5"
+                >
+                  <span>Google Business Profile &amp; directions</span>
+                  <ExternalLink className="w-4 h-4" strokeWidth={1.65} />
+                </a>
+              </div>
+            </div>
+
+            <div className="border-t border-[#D1D6DE] pt-5 space-y-3 text-base">
+              {COMPANY.contacts.map((ct) => (
+                <div key={ct.phoneRaw} className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-[#1E222B] text-base">{ct.name}</p>
+                    {ct.role && <p className="text-sm text-[#5C626E]">{ct.role}</p>}
+                  </div>
+                  <a
+                    href={`tel:${ct.phoneRaw}`}
+                    className="h-10 px-3.5 rounded-[2px] bg-[#F6F4EF] text-sm font-medium text-[#1E222B] hover:bg-[#082462] hover:text-white inline-flex items-center gap-1.5 tabular-nums whitespace-nowrap transition-colors"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" strokeWidth={1.65} />
+                    <span>+91 {ct.phoneRaw}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <div className="border-t border-[#D1D6DE] pt-5 text-[15px] space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <MessageCircle className="w-4 h-4 text-[#16A34A] shrink-0" strokeWidth={1.75} />
+                <a
+                  href={`https://wa.me/${COMPANY.whatsappRaw}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[#1E222B] hover:text-[#082462] hover:underline"
+                >
+                  WhatsApp: {COMPANY.whatsappDisplay}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <Mail className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.75} />
+                <a href={`mailto:${COMPANY.email}`} className="font-medium text-[#1E222B] hover:text-[#082462] hover:underline">
+                  {COMPANY.email}
+                </a>
+                <span className="text-[#5C626E]">·</span>
+                <a
+                  href={COMPANY.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#082462] hover:underline"
+                >
+                  {COMPANY.domain}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 text-[13.5px] text-[#5C626E]">
+                <ShieldCheck className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.65} />
+                <span>GST {COMPANY.gstNo} · {COMPANY.workingHours}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[2px] border border-[#D1D6DE] overflow-hidden">
+            <iframe
+              title="Venkatadri Industries Autonagar Visakhapatnam Map"
+              src="https://www.google.com/maps?q=Venkatadri+Industries+Plot+125+D+Block+Autonagar+Gajuwaka+Visakhapatnam+530012&output=embed"
+              className="w-full h-72 border-0"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+
+        {/* Right Column: Enquiry Form Box */}
+        <div className="lg:col-span-7 bg-white rounded-[2px] border border-[#D1D6DE] p-6 sm:p-9">
+          <h2 className="text-2xl font-semibold text-[#1E222B] mb-5">What are you looking for?</h2>
+          <div className="flex flex-wrap gap-2.5 mb-7">
             {[
               ['bulk', 'Bulk / Institutional quote'],
               ['custom', 'Custom sheet-metal / lab'],
@@ -95,9 +179,9 @@ export const ContactPage: React.FC = () => {
                 key={key}
                 type="button"
                 onClick={() => setEnquiryType(key as EnquiryType)}
-                className={`h-9 px-3.5 rounded-[2px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`h-10 px-4 rounded-[2px] text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   enquiryType === key
-                    ? 'bg-[#1E222B] text-white'
+                    ? 'bg-[#082462] text-white'
                     : 'bg-[#F6F4EF] text-[#1E222B] hover:bg-[#EAE4DA]'
                 }`}
               >
@@ -107,54 +191,54 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {submitted ? (
-            <div className="rounded-[2px] bg-[#F6F4EF] border border-[#D1D6DE] p-6 space-y-4 text-center">
-              <div className="w-10 h-10 rounded-full bg-[#16A34A] text-white mx-auto flex items-center justify-center">
+            <div className="rounded-[2px] bg-[#F6F4EF] border border-[#D1D6DE] p-7 space-y-4 text-center">
+              <div className="w-11 h-11 rounded-full bg-[#16A34A] text-white mx-auto flex items-center justify-center">
                 <Check className="w-5 h-5" strokeWidth={1.75} />
               </div>
-              <h3 className="text-xl font-medium text-[#1E222B]">
+              <h3 className="text-2xl font-medium text-[#1E222B]">
                 Quotation details ready to send
               </h3>
-              <p className="text-sm text-[#5C626E]">
-                Send your requirement directly to our Managing Partner via WhatsApp or Email below.
+              <p className="text-base text-[#5C626E]">
+                Send your requirement directly to us via WhatsApp or Email below.
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <a
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="h-11 px-5 rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                  className="h-12 px-6 rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white text-[15px] font-semibold inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                  <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   <span>Send on WhatsApp</span>
                 </a>
-                <a href={emailLink} className="h-11 px-5 text-sm btn-navy">
-                  <Mail className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                <a href={emailLink} className="h-12 px-6 text-[15px] btn-navy">
+                  <Mail className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   <span>Open email client</span>
                 </a>
               </div>
               <button
                 onClick={() => setSubmitted(false)}
-                className="text-xs font-medium text-[#1E222B] hover:underline pt-2 cursor-pointer"
+                className="text-sm font-medium text-[#1E222B] hover:underline pt-2 cursor-pointer"
               >
                 Edit form details
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-[#5C626E] block mb-1">Full name *</label>
+                  <label className="text-sm font-medium text-[#1E222B] block mb-1.5">Full name *</label>
                   <input
                     required
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                    className="w-full h-12 px-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-[#5C626E] block mb-1">
+                  <label className="text-sm font-medium text-[#1E222B] block mb-1.5">
                     Institution or company
                   </label>
                   <input
@@ -162,47 +246,47 @@ export const ContactPage: React.FC = () => {
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder="College, hospital, office, or home"
-                    className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                    className="w-full h-12 px-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-[#5C626E] block mb-1">Mobile number *</label>
+                  <label className="text-sm font-medium text-[#1E222B] block mb-1.5">Mobile number *</label>
                   <input
                     required
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98..."
-                    className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                    className="w-full h-12 px-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-[#5C626E] block mb-1">Email address</label>
+                  <label className="text-sm font-medium text-[#1E222B] block mb-1.5">Email address</label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                    className="w-full h-12 px-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-[#5C626E] block mb-1">Delivery city</label>
+                  <label className="text-sm font-medium text-[#1E222B] block mb-1.5">Delivery city</label>
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                    className="w-full h-12 px-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#5C626E] block mb-1">
-                  Product SKUs, quantities & custom specs *
+                <label className="text-sm font-medium text-[#1E222B] block mb-1.5">
+                  Product SKUs, quantities &amp; custom specs *
                 </label>
                 <textarea
                   required
@@ -210,108 +294,26 @@ export const ContactPage: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share SKU codes (for example, 100x VEF 001 Student Benches, 20x VOF 001 Plain Almirahs) or custom sizes"
-                  className="w-full p-3.5 rounded-[2px] border border-[#D1D6DE] text-sm outline-none focus:border-[#1E222B]"
+                  className="w-full p-4 rounded-[2px] border border-[#D1D6DE] text-[15px] outline-none focus:border-[#082462]"
                 />
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <button type="submit" className="h-11 px-6 text-sm btn-primary cursor-pointer">
+                <button type="submit" className="h-12 px-7 text-[15px] font-semibold btn-primary cursor-pointer">
                   Prepare quotation
                 </button>
                 <a
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="h-11 px-5 rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                  className="h-12 px-6 rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white text-[15px] font-semibold inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                  <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   <span>Direct WhatsApp</span>
                 </a>
               </div>
             </form>
           )}
-        </div>
-
-        <div className="lg:col-span-5 space-y-5">
-          <div className="bg-white rounded-[2px] border border-[#D1D6DE] p-6 space-y-4">
-            <h3 className="text-lg font-medium text-[#1E222B]">{COMPANY.firmName}</h3>
-            <div className="flex items-start gap-3 text-sm text-[#5C626E]">
-              <MapPin className="w-5 h-5 text-[#1E222B] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <div>
-                <p className="font-medium text-[#1E222B]">{COMPANY.address.line1}</p>
-                <p>{COMPANY.address.line2}</p>
-                <a
-                  href={COMPANY.address.googleMapsShareUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E222B] hover:text-[#082462] mt-2"
-                >
-                  <span>Google Business Profile & directions</span>
-                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-                </a>
-              </div>
-            </div>
-
-            <div className="border-t border-[#D1D6DE] pt-4 space-y-2.5 text-sm">
-              {COMPANY.contacts.map((ct) => (
-                <div key={ct.phoneRaw} className="flex items-center justify-between gap-2">
-                  <div>
-                    <p className="font-medium text-[#1E222B]">{ct.name}</p>
-                    {ct.role && <p className="text-xs text-[#5C626E]">{ct.role}</p>}
-                  </div>
-                  <a
-                    href={`tel:${ct.phoneRaw}`}
-                    className="h-9 px-3 rounded-[2px] bg-[#F6F4EF] text-xs font-medium text-[#1E222B] hover:bg-[#1E222B] hover:text-white inline-flex items-center gap-1.5 tabular-nums whitespace-nowrap transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
-                    <span>{ct.phoneRaw}</span>
-                  </a>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-[#D1D6DE] pt-4 text-sm space-y-2">
-              <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-                <a
-                  href={`https://wa.me/${COMPANY.whatsappRaw}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#1E222B] hover:underline"
-                >
-                  WhatsApp: {COMPANY.whatsappDisplay}
-                </a>
-              </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <Mail className="w-4 h-4 text-[#1E222B] shrink-0" strokeWidth={1.5} />
-                <a href={`mailto:${COMPANY.email}`} className="font-medium text-[#1E222B] hover:underline">
-                  {COMPANY.email}
-                </a>
-                <span className="text-[#5C626E]">·</span>
-                <a
-                  href={COMPANY.websiteUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#082462] hover:underline"
-                >
-                  {COMPANY.domain}
-                </a>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-[#5C626E] font-mono">
-                <ShieldCheck className="w-4 h-4 text-[#1E222B] shrink-0" strokeWidth={1.5} />
-                <span>GST {COMPANY.gstNo} · {COMPANY.workingHours}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-[2px] border border-[#D1D6DE] overflow-hidden">
-            <iframe
-              title="Venkatadri Industries Autonagar Visakhapatnam Map"
-              src="https://www.google.com/maps?q=Venkatadri+Industries+Plot+125+D+Block+Autonagar+Gajuwaka+Visakhapatnam+530012&output=embed"
-              className="w-full h-64 border-0"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
         </div>
       </div>
     </div>

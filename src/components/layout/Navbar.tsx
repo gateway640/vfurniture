@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Search,
   ShoppingBag,
@@ -8,13 +8,10 @@ import {
   ArrowRight,
   Building2,
   Phone,
-  ClipboardList,
 } from 'lucide-react';
 import { CATEGORIES } from '../../data/categories';
 import { PRODUCTS } from '../../data/products';
-import { COMPANY } from '../../data/company';
 import { useQuote } from '../../context/QuoteContext';
-import { useViewMode } from '../../context/ModeContext';
 import { TopUtilityBar } from './TopUtilityBar';
 import { SearchOverlay } from './SearchOverlay';
 
@@ -93,27 +90,12 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { totalUnits, openDrawer } = useQuote();
-  const { mode, setMode } = useViewMode();
-  const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const isBusinessRoute =
-    pathname.startsWith('/business') ||
-    pathname.startsWith('/solutions') ||
-    (mode === 'business' && pathname !== '/');
   const activeCategory = CATEGORIES.find((c) => c.slug === activeMenu);
   const activePreviews = activeMenu
     ? PRODUCTS.filter((p) => p.category === activeMenu).slice(0, 3)
     : [];
-
-  const handleModeSwitch = (nextMode: 'home' | 'business') => {
-    setMode(nextMode);
-    if (nextMode === 'business') {
-      navigate('/business');
-    } else {
-      navigate('/');
-    }
-  };
 
   return (
     <>
@@ -123,9 +105,9 @@ export const Navbar: React.FC = () => {
         onMouseLeave={() => setActiveMenu(null)}
       >
         {/* Row 1 Desktop Header Bar */}
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-16 lg:h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-20 sm:h-24 lg:h-[104px] flex items-center justify-between gap-3 sm:gap-4">
           {/* Mobile Hamburger + Left: Brand Logo */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden h-9 w-9 inline-flex items-center justify-center text-[#1E222B] hover:text-[#082462] cursor-pointer"
@@ -138,61 +120,61 @@ export const Navbar: React.FC = () => {
               <img
                 src="/images/brand/venkatadri-logo-clean.png"
                 alt="M/s. Venkatadri Industries — vfurniture.in"
-                width={280}
-                height={95}
+                width={320}
+                height={108}
                 loading="eager"
-                className="h-11 sm:h-14 lg:h-16 w-auto object-contain"
+                className="h-14 sm:h-[68px] lg:h-[80px] xl:h-[88px] w-auto object-contain"
               />
             </Link>
           </div>
 
           {/* Right: Search Bar + Text-Labeled Header Navigation Icons */}
-          <div className="flex items-center gap-3 sm:gap-6">
+          <div className="flex items-center gap-3.5 sm:gap-5 xl:gap-6">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden xl:flex w-52 xl:w-64 h-9 px-3 bg-[#F6F4EF] border border-[#D1D6DE] rounded-[3px] items-center gap-2 text-xs text-[#5C626E] hover:border-[#082462] transition-colors text-left cursor-pointer"
+              className="hidden xl:flex w-60 2xl:w-72 h-10 px-3.5 bg-[#F6F4EF] border border-[#D1D6DE] rounded-[3px] items-center gap-2 text-[13px] text-[#5C626E] hover:border-[#082462] transition-colors text-left cursor-pointer"
               aria-label="Search catalog"
               title="Search SKUs, benches, almirahs, racks"
             >
-              <Search className="w-3.5 h-3.5 text-[#082462] shrink-0" strokeWidth={1.8} />
+              <Search className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.85} />
               <span className="truncate">Search SKUs, benches, racks...</span>
             </button>
 
             <button
               onClick={() => setSearchOpen(true)}
-              className="xl:hidden inline-flex items-center gap-1.5 text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer text-xs font-medium"
+              className="hidden lg:inline-flex xl:hidden items-center gap-1.5 text-[14px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer"
               aria-label="Search catalog"
             >
-              <Search className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
-              <span className="hidden md:inline">Search</span>
+              <Search className="w-4 h-4 text-[#082462]" strokeWidth={1.8} />
+              <span>Search</span>
             </button>
 
             <Link
               to="/clients"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors whitespace-nowrap"
               title="Our Clients & Institutions"
             >
-              <Building2 className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <Building2 className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.8} />
               <span className="hidden sm:inline">Our Clients</span>
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors whitespace-nowrap"
               title="Contact Us"
             >
-              <Phone className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <Phone className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.8} />
               <span className="hidden sm:inline">Contact</span>
             </Link>
 
             <button
               onClick={openDrawer}
-              className="relative inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1E222B] hover:text-[#082462] transition-colors cursor-pointer whitespace-nowrap"
               aria-label="Open quote basket"
               title="BOQ Quote List"
             >
-              <ShoppingBag className="w-4 h-4 text-[#082462]" strokeWidth={1.75} />
+              <ShoppingBag className="w-4 h-4 text-[#082462] shrink-0" strokeWidth={1.8} />
               <span>Quote</span>
               {totalUnits > 0 && (
                 <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-[#082462] text-white text-[10px] font-bold tabular-nums">
@@ -335,31 +317,6 @@ export const Navbar: React.FC = () => {
         {/* Mobile Slide-Down Navigation */}
         {mobileOpen && (
           <div className="lg:hidden border-t border-[#E1E5EB] bg-white max-h-[82vh] overflow-y-auto px-4 py-5 space-y-5">
-            <div className="flex border border-[#D1D6DE]">
-              <button
-                onClick={() => {
-                  handleModeSwitch('home');
-                  setMobileOpen(false);
-                }}
-                className={`flex-1 py-2 text-xs font-semibold cursor-pointer ${
-                  !isBusinessRoute ? 'bg-[#082462] text-white' : 'bg-[#F6F4EF] text-[#1E222B]'
-                }`}
-              >
-                For Homes
-              </button>
-              <button
-                onClick={() => {
-                  handleModeSwitch('business');
-                  setMobileOpen(false);
-                }}
-                className={`flex-1 py-2 text-xs font-semibold cursor-pointer ${
-                  isBusinessRoute ? 'bg-[#082462] text-white' : 'bg-[#F6F4EF] text-[#1E222B]'
-                }`}
-              >
-                For Businesses
-              </button>
-            </div>
-
             <div className="grid grid-cols-2 gap-2">
               {CATEGORIES.map((c) => (
                 <Link

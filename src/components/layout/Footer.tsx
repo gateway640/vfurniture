@@ -29,15 +29,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/25">
           {/* Brand Column */}
           <div className="lg:col-span-3 space-y-5">
-            <div className="inline-block bg-white px-4 py-2.5 rounded-[2px]">
+            <div className="inline-block bg-white px-5 py-3 rounded-[2px]">
               <img
                 src="/images/brand/venkatadri-logo-clean.png"
                 alt="M/s. Venkatadri Industries steel furniture manufacturer Visakhapatnam"
-                width={280}
-                height={95}
+                width={320}
+                height={108}
                 loading="lazy"
                 decoding="async"
-                className="h-14 w-auto object-contain"
+                className="h-16 sm:h-20 w-auto object-contain"
               />
             </div>
             <p className="text-xs text-white/80 leading-relaxed max-w-xs">

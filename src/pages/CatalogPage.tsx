@@ -129,57 +129,48 @@ export const CatalogPage: React.FC = () => {
             className="mb-6"
           />
 
+          {/* Prominent Category Filter Boxes Placed Above Heading */}
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <Link
+              to="/products"
+              className={`px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-[15px] font-semibold rounded-[3px] border transition-colors whitespace-nowrap ${
+                !slug
+                  ? 'bg-[#082462] border-[#082462] text-white'
+                  : 'bg-[#F6F4EF] border-[#C4CBD5] text-[#1E222B] hover:border-[#082462] hover:text-[#082462]'
+              }`}
+            >
+              All
+            </Link>
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`/category/${cat.slug}`}
+                className={`px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-[15px] font-semibold rounded-[3px] border transition-colors whitespace-nowrap ${
+                  slug === cat.slug
+                    ? 'bg-[#082462] border-[#082462] text-white'
+                    : 'bg-[#F6F4EF] border-[#C4CBD5] text-[#1E222B] hover:border-[#082462] hover:text-[#082462]'
+                }`}
+              >
+                {cat.shortName}
+              </Link>
+            ))}
+          </div>
+
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex flex-wrap items-baseline justify-center gap-3">
-              <h1 className="text-3xl sm:text-[42px] font-medium text-[#1E222B] tracking-[-0.015em]">
-                {activeCategory ? activeCategory.name : 'All steel & sheet-metal furniture'}
-              </h1>
-              <span className="text-sm text-[#5C626E] tabular-nums">
-                {filtered.length} Product{filtered.length === 1 ? '' : 's'}
-              </span>
-            </div>
-            <p className="text-sm text-[#5C626E] mt-3 leading-relaxed">
+            <h1 className="text-3xl sm:text-[42px] font-medium text-[#1E222B] tracking-[-0.015em]">
+              {activeCategory ? activeCategory.name : 'Steel Furniture Manufacturing'}
+            </h1>
+            <p className="text-sm sm:text-base text-[#5C626E] mt-3 leading-relaxed">
               {activeCategory
                 ? activeCategory.description
                 : 'Our engineered steel furniture range crafted with prime TATA, JSW, Jindal, and APL Apollo steel for schools, offices, industries, hospitals, and homes.'}
             </p>
           </div>
-
-          {/* Exact Interio Centered Partitioned Sub-Category Bar */}
-          <div className="mt-8 overflow-x-auto no-scrollbar">
-            <div className="inline-flex min-w-full justify-start lg:justify-center">
-              <div className="inline-flex border border-[#C4CBD5] divide-x divide-[#C4CBD5]">
-                <Link
-                  to="/products"
-                  className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
-                    !slug
-                      ? 'bg-[#EBECE7] text-[#1E222B] font-semibold'
-                      : 'bg-white text-[#1E222B] hover:bg-[#FAF8F5]'
-                  }`}
-                >
-                  All ({PRODUCTS.length})
-                </Link>
-                {CATEGORIES.map((cat) => (
-                  <Link
-                    key={cat.slug}
-                    to={`/category/${cat.slug}`}
-                    className={`px-4 py-3 text-xs font-medium whitespace-nowrap transition-colors ${
-                      slug === cat.slug
-                        ? 'bg-[#EBECE7] text-[#1E222B] font-semibold'
-                        : 'bg-white text-[#1E222B] hover:bg-[#FAF8F5]'
-                    }`}
-                  >
-                    {cat.shortName}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
       {/* Exact Interio Horizontal Filter Bar matching Screenshot pdp_top.png */}
-      <div className="border-y border-[#E1E5EB] bg-white lg:sticky lg:top-[104px] z-20">
+      <div className="border-y border-[#E1E5EB] bg-white lg:sticky lg:top-[148px] z-20">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <button
